@@ -1,13 +1,11 @@
-"""GLASOVNA STANICA (radi na korisnikovom PC-u sa NVIDIA karticom).
+"""GLASOVNA STANICA (Google Colab T4 ili PC sa NVIDIA karticom).
 
-Za svaku epizodu koja ima episodes/<ep>/script.json a nema episodes/<ep>/voice/done.json:
-generiše glas (Chatterbox, glas br. 4) po scenama i taktovima, i upisuje:
-  episodes/<ep>/voice/scene_000.flac ...  +  episodes/<ep>/voice/manifest.json  +  done.json
-Pokreće se iz glas.bat (koji radi git pull / push u petlji).
+Za svaku epizodu sa episodes/<ep>/script.json a bez episodes/<ep>/voice/done.json:
+generiše glas (Chatterbox standard = glas br. 4) po scenama i taktovima, u VIŠE PARALELNIH PROCESA
+na istoj kartici (T4 16 GB -> 3 procesa), i upisuje scene_XXX.flac + manifest.json + done.json.
 """
 import glob, json, os, sys, time
 import numpy as np
-import torch, torchaudio as ta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from textsplit import split_beats
@@ -18,63 +16,74 @@ EXAG, CFG = 0.55, 0.5          # podešavanja glasa br. 4
 
 
 def trim(wav, sr, thr=0.012, pad=0.06):
-    a = np.abs(wav)
-    idx = np.where(a > thr)[0]
+    idx = np.where(np.abs(wav) > thr)[0]
     if not len(idx):
         return wav
-    s = max(0, idx[0] - int(pad * sr)); e = min(len(wav), idx[-1] + int(pad * sr))
-    return wav[s:e]
+    return wav[max(0, idx[0] - int(pad * sr)): min(len(wav), idx[-1] + int(pad * sr))]
 
 
-def pending():
-    out = []
-    for sp in sorted(glob.glob(os.path.join(ROOT, "episodes", "*", "script.json"))):
-        ep = os.path.dirname(sp)
-        if not os.path.exists(os.path.join(ep, "voice", "done.json")):
-            out.append(ep)
-    return out
+def worker(rank, ep, jobs, dev):
+    import torch, torchaudio as ta
+    from chatterbox.tts import ChatterboxTTS
+    torch.manual_seed(1234 + rank)
+    m = ChatterboxTTS.from_pretrained(device=dev)
+    m.prepare_conditionals(REF, exaggeration=EXAG)
+    sr, vd = m.sr, os.path.join(ep, "voice")
+    for si, say in jobs:
+        parts, beats, t = [], [], 0.0
+        for b in split_beats(say):
+            if b["pre"]:
+                parts.append(np.zeros(int(b["pre"] * sr), np.float32)); t += b["pre"]
+            w = m.generate(b["text"], exaggeration=min(0.9, EXAG + (0.15 if b["emph"] else 0)), cfg_weight=CFG)
+            w = trim(w.squeeze(0).cpu().numpy().astype(np.float32), sr)
+            beats.append({"text": b["text"], "start": round(t, 3), "end": round(t + len(w) / sr, 3)})
+            parts.append(w); t += len(w) / sr
+            parts.append(np.zeros(int(b["post"] * sr), np.float32)); t += b["post"]
+        audio = np.concatenate(parts)
+        fn = f"scene_{si:03d}.flac"
+        ta.save(os.path.join(vd, fn), torch.from_numpy(audio).unsqueeze(0), sr)
+        json.dump({"file": fn, "dur": round(len(audio) / sr, 3), "beats": beats, "sr": sr},
+                  open(os.path.join(vd, f"scene_{si:03d}.json"), "w"))
+        print(f"  [proces {rank + 1}] scena {si + 1} gotova ({len(audio) / sr:.0f} s)", flush=True)
 
 
 def main():
-    eps = pending()
+    import torch, torch.multiprocessing as mp
+    eps = [os.path.dirname(p) for p in sorted(glob.glob(os.path.join(ROOT, "episodes", "*", "script.json")))
+           if not os.path.exists(os.path.join(os.path.dirname(p), "voice", "done.json"))]
     if not eps:
-        return 0
+        print("Nema novih skripti.")
+        return
     dev = "cuda" if torch.cuda.is_available() else "cpu"
-    if dev == "cpu":
-        print("UPOZORENJE: grafička kartica nije pronađena, radim na procesoru (sporo).")
-    from chatterbox.tts import ChatterboxTTS
-    m = ChatterboxTTS.from_pretrained(device=dev)
-    m.prepare_conditionals(REF, exaggeration=EXAG)
-    sr = m.sr
+    vram = torch.cuda.get_device_properties(0).total_memory / 2**30 if dev == "cuda" else 0
+    n = max(1, min(3, int(vram // 4.5))) if dev == "cuda" else 1
+    print(f"Kartica: {torch.cuda.get_device_name(0) if dev == 'cuda' else 'NEMA (procesor, sporo!)'} | paralelno: {n}")
+    ctx = mp.get_context("spawn")
     for ep in eps:
         S = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
-        vd = os.path.join(ep, "voice"); os.makedirs(vd, exist_ok=True)
-        man, t_start, total = {"sr": sr, "scenes": []}, time.time(), 0.0
+        os.makedirs(os.path.join(ep, "voice"), exist_ok=True)
+        t0 = time.time()
+        # podela scena na procese po dužini teksta (najduže prve)
+        order = sorted(range(len(S["scenes"])), key=lambda i: -len(S["scenes"][i]["say"]))
+        loads, jobs = [0] * n, [[] for _ in range(n)]
+        for i in order:
+            k = loads.index(min(loads)); jobs[k].append((i, S["scenes"][i]["say"])); loads[k] += len(S["scenes"][i]["say"])
         print(f"\n== {os.path.basename(ep)}: {len(S['scenes'])} scena")
-        for si, sc in enumerate(S["scenes"]):
-            parts, beats, t = [], [], 0.0
-            for b in split_beats(sc["say"]):
-                if b["pre"]:
-                    parts.append(np.zeros(int(b["pre"] * sr), np.float32)); t += b["pre"]
-                w = m.generate(b["text"], exaggeration=min(0.9, EXAG + (0.15 if b["emph"] else 0)), cfg_weight=CFG)
-                w = trim(w.squeeze(0).cpu().numpy().astype(np.float32), sr)
-                beats.append({"text": b["text"], "start": round(t, 3), "end": round(t + len(w) / sr, 3)})
-                parts.append(w); t += len(w) / sr
-                parts.append(np.zeros(int(b["post"] * sr), np.float32)); t += b["post"]
-            audio = np.concatenate(parts)
-            fn = f"scene_{si:03d}.flac"
-            ta.save(os.path.join(vd, fn), torch.from_numpy(audio).unsqueeze(0), sr)
-            man["scenes"].append({"file": fn, "dur": round(len(audio) / sr, 3), "beats": beats})
-            total += len(audio) / sr
-            print(f"  scena {si + 1}/{len(S['scenes'])}  ({total / 60:.1f} min glasa, {time.time() - t_start:.0f} s)")
+        ps = [ctx.Process(target=worker, args=(r, ep, jobs[r], dev)) for r in range(n) if jobs[r]]
+        for p in ps:
+            p.start()
+        for p in ps:
+            p.join()
+        vd = os.path.join(ep, "voice")
+        parts = [json.load(open(os.path.join(vd, f"scene_{i:03d}.json"))) for i in range(len(S["scenes"]))]
+        man = {"sr": parts[0]["sr"], "scenes": [{k: v for k, v in p.items() if k != "sr"} for p in parts]}
         json.dump(man, open(os.path.join(vd, "manifest.json"), "w"), indent=1)
-        el = time.time() - t_start
-        json.dump({"device": dev, "gpu": torch.cuda.get_device_name(0) if dev == "cuda" else "cpu",
+        total, el = sum(p["dur"] for p in parts), time.time() - t0
+        json.dump({"device": dev, "gpu": torch.cuda.get_device_name(0) if dev == "cuda" else "cpu", "workers": n,
                    "audio_min": round(total / 60, 2), "seconds": round(el), "rtf": round(el / max(total, 1), 2)},
                   open(os.path.join(vd, "done.json"), "w"), indent=1)
         print(f"GOTOVO: {total / 60:.1f} min glasa za {el / 60:.1f} min")
-    return len(eps)
 
 
 if __name__ == "__main__":
-    sys.exit(0 if main() >= 0 else 1)
+    main()
