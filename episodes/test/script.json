@@ -1,45 +1,211 @@
 {
-  "title": "Pipeline test",
-  "voice": "am_fenrir",
-  "scenes": [
-    {"label": "THE CLAIM", "chapter": 1, "layout": "row",
-     "say": "Last week, one headline went everywhere: memory prices are up forty percent. But the company behind it said something different.",
-     "els": [
-       {"t": "headline", "at": "one headline", "source": "TECH WIRE", "date": "NOV 28, 2026", "text": "Memory prices jump 40% overnight", "hl": "40% overnight", "hlCue": "forty percent"},
-       {"t": "quote", "at": "the company", "label": "FROM THE EARNINGS CALL", "text": "Contract prices rose moderately this quarter.", "hl": "moderately", "hlCue": "different", "source": "Q3 earnings call, Nov 20"},
-       {"t": "stamp", "on": 0, "kind": "unproven", "at": "different"}
-     ]},
-    {"label": "THE NUMBERS", "chapter": 2, "layout": "col",
-     "say": "Here is what the price trackers actually show. DDR5 went up twelve percent, and DDR4 only six.",
-     "els": [
-       {"t": "bars", "at": "price trackers", "title": "PRICE CHANGE · LAST 30 DAYS", "unit": "%", "items": [
-         {"label": "DDR5", "sub": "32GB KIT", "v": 12, "at": "DDR5"},
-         {"label": "DDR4", "sub": "32GB KIT", "v": 6, "at": "DDR4", "c": "teal"}]}
-     ]},
-    {"label": "THE NUMBERS", "chapter": 2, "layout": "col",
-     "say": "So the real number is closer to twelve. Not forty.",
-     "els": [
-       {"t": "stat", "at": "real number", "num": 12, "suffix": "%", "caption": "Actual DDR5 increase, 30 days"},
-       {"t": "mascot", "at": "Not forty", "pose": "shrug", "mood": "sus", "say": "Not 40%."}
-     ]},
-    {"label": "TIMELINE", "chapter": 3, "layout": "col",
-     "say": "And the order matters. The rumor started on November twentieth, the article came out on the twenty eighth, and the correction came two days later.",
-     "els": [
-       {"t": "timeline", "at": "order matters", "title": "HOW IT SPREAD", "items": [
-         {"date": "NOV 20", "label": "Forum rumor", "at": "rumor started"},
-         {"date": "NOV 28", "label": "Viral article", "at": "article came out"},
-         {"date": "NOV 30", "label": "Correction", "at": "correction", "c": "teal"}]}
-     ]},
-    {"label": "VERDICT", "chapter": 4, "layout": "row",
-     "say": "So, does the headline hold up? Is the forty percent real? No. | Did prices rise? Yes.",
-     "els": [
-       {"t": "checklist", "at": "hold up", "title": "THE HEADLINE, CHECKED", "items": [
-         {"text": "Forty percent increase", "ok": false, "at": "No"},
-         {"text": "Prices went up", "ok": true, "at": "Yes"}]},
-       {"t": "mascot", "at": "Yes", "pose": "point", "mood": "happy"}
-     ]},
-    {"layout": "col",
-     "say": "That's the difference between a claim and proof.",
-     "els": [{"t": "title", "at": "That's", "kicker": "PROOF MODE", "text": "A claim is not proof.", "hl": ["proof."]}]}
-  ]
+ "title": "Pipeline test",
+ "voice": "am_fenrir",
+ "scenes": [
+  {
+   "label": "THE CLAIM",
+   "chapter": 1,
+   "layout": "row",
+   "say": "Last week, one headline went everywhere: memory prices are up forty percent. But the company behind it said something different.",
+   "els": [
+    {
+     "t": "headline",
+     "at": "one headline",
+     "source": "TECH WIRE",
+     "date": "NOV 28, 2026",
+     "text": "Memory prices jump 40% overnight",
+     "hl": "40% overnight",
+     "hlCue": "forty percent"
+    },
+    {
+     "t": "quote",
+     "at": "the company",
+     "label": "FROM THE EARNINGS CALL",
+     "text": "Contract prices rose moderately this quarter.",
+     "hl": "moderately",
+     "hlCue": "different",
+     "source": "Q3 earnings call, Nov 20"
+    },
+    {
+     "t": "stamp",
+     "on": 0,
+     "kind": "unproven",
+     "at": "different"
+    }
+   ]
+  },
+  {
+   "label": "THE NUMBERS",
+   "chapter": 2,
+   "layout": "col",
+   "say": "Here is what the price trackers actually show. DDR5 went up twelve percent, and DDR4 only six.",
+   "els": [
+    {
+     "t": "bars",
+     "at": "price trackers",
+     "title": "PRICE CHANGE \u00b7 LAST 30 DAYS",
+     "unit": "%",
+     "items": [
+      {
+       "label": "DDR5",
+       "sub": "32GB KIT",
+       "v": 12,
+       "at": "DDR5"
+      },
+      {
+       "label": "DDR4",
+       "sub": "32GB KIT",
+       "v": 6,
+       "at": "DDR4",
+       "c": "teal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "THE NUMBERS",
+   "chapter": 2,
+   "layout": "col",
+   "say": "So the real number is closer to twelve. Not forty.",
+   "els": [
+    {
+     "t": "stat",
+     "at": "real number",
+     "num": 12,
+     "suffix": "%",
+     "caption": "Actual DDR5 increase, 30 days"
+    },
+    {
+     "t": "mascot",
+     "at": "Not forty",
+     "pose": "shrug",
+     "mood": "sus",
+     "say": "Not 40%."
+    }
+   ]
+  },
+  {
+   "label": "THE CAUSE",
+   "chapter": 3,
+   "layout": "row",
+   "say": "Three things push prices up: AI data centers, server memory, and factories that can't keep up.",
+   "els": [
+    {
+     "t": "icons",
+     "at": "Three things",
+     "items": [
+      {
+       "icon": "server",
+       "label": "AI DATA CENTERS",
+       "at": "AI data centers"
+      },
+      {
+       "icon": "cpu",
+       "label": "SERVER MEMORY",
+       "at": "server memory",
+       "c": "teal"
+      },
+      {
+       "icon": "building-factory",
+       "label": "FACTORIES",
+       "at": "factories",
+       "c": "amber"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "TIMELINE",
+   "chapter": 4,
+   "layout": "col",
+   "say": "And the order matters. The rumor started on November twentieth, the article came out on the twenty eighth, and the correction came two days later.",
+   "els": [
+    {
+     "t": "timeline",
+     "at": "order matters",
+     "title": "HOW IT SPREAD",
+     "items": [
+      {
+       "date": "NOV 20",
+       "label": "Forum rumor",
+       "at": "rumor started"
+      },
+      {
+       "date": "NOV 28",
+       "label": "Viral article",
+       "at": "article came out"
+      },
+      {
+       "date": "NOV 30",
+       "label": "Correction",
+       "at": "correction",
+       "c": "teal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "VERDICT",
+   "chapter": 5,
+   "layout": "row",
+   "say": "So, does the headline hold up? Is the forty percent real? No. | Did prices rise? Yes.",
+   "els": [
+    {
+     "t": "checklist",
+     "at": "hold up",
+     "title": "THE HEADLINE, CHECKED",
+     "items": [
+      {
+       "text": "Forty percent increase",
+       "ok": false,
+       "at": "No"
+      },
+      {
+       "text": "Prices went up",
+       "ok": true,
+       "at": "Yes"
+      }
+     ]
+    },
+    {
+     "t": "punch",
+     "at": "No",
+     "text": "NO.",
+     "c": "red",
+     "dur": 0.9
+    },
+    {
+     "t": "punch",
+     "at": "Yes",
+     "text": "YES.",
+     "c": "teal",
+     "dur": 0.9
+    },
+    {
+     "t": "mascot",
+     "at": "Yes",
+     "pose": "point",
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "layout": "col",
+   "say": "That's the difference between a claim and proof.",
+   "els": [
+    {
+     "t": "title",
+     "at": "That's",
+     "kicker": "PROOF MODE",
+     "text": "A claim is not proof.",
+     "hl": [
+      "proof."
+     ]
+    }
+   ]
+  }
+ ]
 }

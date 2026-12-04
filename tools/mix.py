@@ -47,6 +47,8 @@ MAP = {
     "checklist": [(0, S("swishes-and-zips", "swish-soft"), -12)],
     "title": [(0, S("whooshes", "whoosh-medium-soft"), -13)],
     "mascot": [(3, S("pops", "pop-medium-in"), -8)],
+    "punch": [(0, S("impacts", "impact-heavy-hard"), -7)],
+    "icons": [(0, S("pops", "pop-small-in"), -11)],
 }
 ev = []
 for si, sc in enumerate(P["scenes"]):
@@ -62,6 +64,8 @@ for si, sc in enumerate(P["scenes"]):
                 continue
             if e["t"] == "timeline":
                 ev.append((it["at"], S("interface", "click-tap-medium"), -10))
+            elif e["t"] == "icons":
+                ev.append((it["at"], S("pops", "pop-medium-in"), -12))
             elif e["t"] == "checklist":
                 ok = it.get("ok")
                 ev.append((it["at"], S("interface", "click-toggle-on-soft" if ok else "click-toggle-off-medium"), -8))

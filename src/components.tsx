@@ -3,6 +3,9 @@ import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, F, KIND, colorOf} from './brand';
 import {clamp, prog, useEnter} from './anim';
 import {El} from './types';
+import * as TI from '@tabler/icons-react';
+
+const iconOf = (name: string) => (TI as any)['Icon' + String(name).split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('')] ?? (TI as any).IconPoint;
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -223,8 +226,29 @@ export const Title: React.FC<{el: El}> = ({el}) => {
   );
 };
 
+// Red ikonica sa natpisima (ilustracija pojmova)
+export const Icons: React.FC<{el: El}> = ({el}) => {
+  const f = useCurrentFrame(); const {fps} = useVideoConfig(); const items = el.items ?? [];
+  return (
+    <div style={{display: 'flex', gap: 34, justifyContent: 'center'}}>
+      {items.map((it, i) => {
+        const a = it.at ?? el.at + i * 6; const s = spring({frame: f - a, fps, config: {damping: 12, stiffness: 190}});
+        const Ic = iconOf(it.icon); const col = colorOf(it.c ?? (i === 0 ? 'orange' : 'teal'));
+        return (
+          <div key={i} style={{width: el.size ?? 230, textAlign: 'center', opacity: f < a ? 0 : 1, transform: `scale(${0.6 + 0.4 * s}) translateY(${(1 - s) * 30}px)`}}>
+            <div style={{...panel, height: el.size ?? 230, display: 'flex', alignItems: 'center', justifyContent: 'center', borderColor: col + '55'}}>
+              <Ic size={(el.size ?? 230) * 0.46} stroke={1.5} color={col} />
+            </div>
+            {it.label && <div style={{...monoLabel(C.white, 22), marginTop: 18, letterSpacing: 2}}>{it.label}</div>}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 export const REGISTRY: Record<string, React.FC<{el: El}>> = {
-  headline: Headline, quote: Quote, note: Note, timeline: Timeline, bars: Bars, stat: Stat, checklist: Checklist, title: Title,
+  headline: Headline, quote: Quote, icons: Icons, note: Note, timeline: Timeline, bars: Bars, stat: Stat, checklist: Checklist, title: Title,
   stamp: ({el}) => <Stamp el={el} abs={false} />,
 };
 export const useEl = useEnter;

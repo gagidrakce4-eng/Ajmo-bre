@@ -51,6 +51,17 @@
   },
   {
    "file": "scene_003.flac",
+   "dur": 6.72,
+   "beats": [
+    {
+     "text": "Three things push prices up: AI data centers, server memory, and factories that can't keep up.",
+     "start": 0.0,
+     "end": 6.6
+    }
+   ]
+  },
+  {
+   "file": "scene_004.flac",
    "dur": 9.24,
    "beats": [
     {
@@ -66,7 +77,7 @@
    ]
   },
   {
-   "file": "scene_004.flac",
+   "file": "scene_005.flac",
    "dur": 11.19,
    "beats": [
     {
@@ -97,7 +108,7 @@
    ]
   },
   {
-   "file": "scene_005.flac",
+   "file": "scene_006.flac",
    "dur": 2.895,
    "beats": [
     {
