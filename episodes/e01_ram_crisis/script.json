@@ -1,0 +1,1274 @@
+{
+ "title": "The RAM Crisis: Every Claim, Checked",
+ "scenes": [
+  {
+   "layout": "col",
+   "say": "You've probably seen these headlines. | RAM prices are exploding. | Graphics cards will cost a fortune. | And the shortage won't end until 2030. | If you're planning to build or upgrade a PC, | you need to know which of these is real.",
+   "els": [
+    {
+     "t": "headline",
+     "at": "RAM prices",
+     "source": "VIRAL CLAIM",
+     "date": "2026",
+     "text": "RAM prices are exploding",
+     "hl": "exploding",
+     "hlCue": "exploding",
+     "w": 760,
+     "size": 44
+    },
+    {
+     "t": "headline",
+     "at": "Graphics cards",
+     "source": "VIRAL CLAIM",
+     "date": "2026",
+     "text": "GPUs will cost a fortune",
+     "hl": "a fortune",
+     "hlCue": "fortune",
+     "w": 760,
+     "size": 44
+    },
+    {
+     "t": "headline",
+     "at": "the shortage",
+     "source": "VIRAL CLAIM",
+     "date": "2026",
+     "text": "Shortage won't end until 2030",
+     "hl": "2030",
+     "hlCue": "2030",
+     "w": 760,
+     "size": 44
+    },
+    {
+     "t": "mascot",
+     "at": "build or upgrade",
+     "pose": "think",
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "layout": "row",
+   "say": "Some of this is true. | Some of it is a forecast. | And some of it is just noise. || So in this video, every claim gets a stamp.",
+   "els": [
+    {
+     "t": "stamp",
+     "at": "true",
+     "kind": "verified",
+     "rot": -6,
+     "size": 54
+    },
+    {
+     "t": "stamp",
+     "at": "forecast",
+     "kind": "reported",
+     "rot": 4,
+     "size": 54
+    },
+    {
+     "t": "stamp",
+     "at": "noise",
+     "kind": "unproven",
+     "rot": -3,
+     "size": 54
+    },
+    {
+     "t": "mascot",
+     "at": "every claim",
+     "pose": "point",
+     "mood": "happy"
+    }
+   ]
+  },
+  {
+   "layout": "col",
+   "say": "Verified means it's in a document, or someone said it on the record, with their name on it. | Reported means serious outlets or analysts are saying it, but it isn't confirmed. | And unproven means it's going around without solid evidence.",
+   "els": [
+    {
+     "t": "note",
+     "at": "Verified means",
+     "label": "VERIFIED",
+     "c": "teal",
+     "text": "In a document, or on the record with a name.",
+     "w": 900
+    },
+    {
+     "t": "note",
+     "at": "Reported means",
+     "label": "REPORTED",
+     "c": "amber",
+     "text": "Serious outlets or analysts say it. Not confirmed.",
+     "w": 900
+    },
+    {
+     "t": "note",
+     "at": "unproven means",
+     "label": "UNPROVEN",
+     "c": "red",
+     "text": "Going around without solid evidence.",
+     "w": 900
+    }
+   ]
+  },
+  {
+   "label": "HOW WE GOT HERE",
+   "layout": "col",
+   "say": "But first, how did we get here? | In 2023, the AI boom took off. | In 2024, memory makers started pouring their factories into high bandwidth memory for AI chips. | In December 2025, Micron pulled out of consumer memory. | And through 2026, prices kept climbing.",
+   "els": [
+    {
+     "t": "timeline",
+     "at": "how did we",
+     "title": "HOW WE GOT HERE",
+     "items": [
+      {
+       "date": "2023",
+       "label": "AI boom takes off",
+       "at": "In 2023"
+      },
+      {
+       "date": "2024",
+       "label": "Factories shift to HBM",
+       "at": "In 2024"
+      },
+      {
+       "date": "DEC 2025",
+       "label": "Micron exits consumer",
+       "at": "In December"
+      },
+      {
+       "date": "2026",
+       "label": "Prices keep climbing",
+       "at": "through 2026",
+       "c": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "MICRON QUIT",
+   "chapter": 1,
+   "layout": "col",
+   "say": "Claim one. | Micron stopped selling RAM to regular buyers. | That matters, because Micron is one of just three companies that make most of the world's memory. | Samsung, SK Hynix, and Micron.",
+   "els": [
+    {
+     "t": "title",
+     "at": "Claim one",
+     "kicker": "CLAIM 01",
+     "text": "Micron quit consumer RAM.",
+     "hl": [
+      "quit"
+     ]
+    },
+    {
+     "t": "icons",
+     "at": "three companies",
+     "size": 170,
+     "items": [
+      {
+       "icon": "cpu",
+       "label": "SAMSUNG",
+       "c": "white",
+       "at": "Samsung"
+      },
+      {
+       "icon": "cpu",
+       "label": "SK HYNIX",
+       "c": "white",
+       "at": "SK Hynix"
+      },
+      {
+       "icon": "cpu",
+       "label": "MICRON",
+       "c": "orange",
+       "at": "and Micron"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "MICRON QUIT",
+   "chapter": 1,
+   "layout": "col",
+   "say": "This one has a paper trail. | On December third, 2025, Micron announced it would exit its Crucial consumer business. | That's the brand a lot of you have inside your PC right now. | A brand that sold memory to regular people for almost thirty years.",
+   "els": [
+    {
+     "t": "headline",
+     "at": "December third",
+     "source": "MICRON PRESS RELEASE",
+     "date": "DEC 3, 2025",
+     "text": "Micron to exit the Crucial consumer business",
+     "hl": "exit",
+     "hlCue": "exit its",
+     "w": 900
+    },
+    {
+     "t": "stamp",
+     "on": 0,
+     "kind": "verified",
+     "at": "That's the brand"
+    },
+    {
+     "t": "stat",
+     "at": "almost thirty",
+     "num": 29,
+     "suffix": " YEARS",
+     "size": 150,
+     "caption": "CRUCIAL \u00b7 1996 \u2013 2025"
+    }
+   ]
+  },
+  {
+   "label": "MICRON QUIT",
+   "chapter": 1,
+   "layout": "col",
+   "say": "Shipments to stores continued until the end of February 2026. | Warranties on existing Crucial products are still honored. | And Micron itself didn't stop making memory. | It just sent it somewhere else.",
+   "els": [
+    {
+     "t": "timeline",
+     "at": "Shipments",
+     "title": "THE CRUCIAL EXIT",
+     "items": [
+      {
+       "date": "DEC 3, 2025",
+       "label": "Exit announced",
+       "at": "Shipments"
+      },
+      {
+       "date": "FEB 2026",
+       "label": "Last shipments to stores",
+       "at": "end of February"
+      },
+      {
+       "date": "AFTER",
+       "label": "Warranties still honored",
+       "at": "Warranties",
+       "c": "teal"
+      }
+     ]
+    },
+    {
+     "t": "mascot",
+     "at": "somewhere else",
+     "pose": "think",
+     "mood": "sus",
+     "say": "Sent it where?"
+    }
+   ]
+  },
+  {
+   "label": "MICRON QUIT",
+   "chapter": 1,
+   "layout": "col",
+   "say": "Where? | Micron told us itself. | Its chief business officer, Sumit Sadana, said this. | The AI driven growth in the data center has led to a surge in demand for memory and storage.",
+   "els": [
+    {
+     "t": "quote",
+     "at": "said this",
+     "label": "MICRON \u00b7 SUMIT SADANA, CHIEF BUSINESS OFFICER",
+     "text": "The AI-driven growth in the data center has led to a surge in demand for memory and storage.",
+     "hl": [
+      "surge in demand"
+     ],
+     "hlCue": "surge",
+     "source": "Micron press release, Dec 3, 2025",
+     "w": 1000
+    }
+   ]
+  },
+  {
+   "label": "MICRON QUIT",
+   "chapter": 1,
+   "layout": "row",
+   "say": "Translation. | The factories that used to make your RAM now make memory for AI servers. | High bandwidth memory, server modules, and enterprise drives. || Claim one. | Verified.",
+   "els": [
+    {
+     "t": "icons",
+     "at": "factories",
+     "items": [
+      {
+       "icon": "cpu",
+       "label": "HBM",
+       "at": "High bandwidth"
+      },
+      {
+       "icon": "server",
+       "label": "SERVER MODULES",
+       "c": "teal",
+       "at": "server modules"
+      },
+      {
+       "icon": "database",
+       "label": "ENTERPRISE DRIVES",
+       "c": "amber",
+       "at": "enterprise drives"
+      }
+     ]
+    },
+    {
+     "t": "punch",
+     "at": "Verified",
+     "text": "VERIFIED.",
+     "c": "teal",
+     "size": 230,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "label": "PRICES RISING",
+   "chapter": 2,
+   "layout": "col",
+   "say": "Claim two. | Memory prices are still going up.",
+   "els": [
+    {
+     "t": "title",
+     "at": "Claim two",
+     "kicker": "CLAIM 02",
+     "text": "Memory prices are still rising.",
+     "hl": [
+      "rising."
+     ]
+    }
+   ]
+  },
+  {
+   "label": "PRICES RISING",
+   "chapter": 2,
+   "layout": "col",
+   "say": "The most cited source here is TrendForce, a market research firm that tracks memory contract prices. | At the end of September, it forecast that regular DRAM contract prices would rise 10 to 15 percent in the fourth quarter of 2026. | Including high bandwidth memory, 15 to 20. | And NAND flash, the chips inside your SSD, 15 to 20 percent as well.",
+   "els": [
+    {
+     "t": "note",
+     "at": "TrendForce",
+     "label": "SOURCE \u00b7 TRENDFORCE",
+     "c": "amber",
+     "text": "Market research firm tracking memory contract prices",
+     "w": 1100,
+     "size": 34
+    },
+    {
+     "t": "bars",
+     "at": "regular DRAM",
+     "title": "FORECAST \u00b7 Q4 2026 vs Q3 \u00b7 UP TO",
+     "unit": "%",
+     "items": [
+      {
+       "label": "DRAM",
+       "sub": "CONVENTIONAL \u00b7 10\u201315%",
+       "v": 15,
+       "at": "regular DRAM"
+      },
+      {
+       "label": "DRAM + HBM",
+       "sub": "ALL DRAM \u00b7 15\u201320%",
+       "v": 20,
+       "at": "Including high",
+       "c": "amber"
+      },
+      {
+       "label": "NAND",
+       "sub": "SSD CHIPS \u00b7 15\u201320%",
+       "v": 20,
+       "at": "NAND flash",
+       "c": "teal"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "PRICES RISING",
+   "chapter": 2,
+   "layout": "col",
+   "say": "Two things to know before you panic. | First, these are contract prices. | That's what big buyers pay the manufacturers, not the price on a store shelf. | Second, these are quarterly numbers. | TrendForce has reportedly cautioned that you can't just multiply them across a whole year.",
+   "els": [
+    {
+     "t": "checklist",
+     "at": "before you panic",
+     "title": "BEFORE YOU PANIC",
+     "w": 940,
+     "items": [
+      {
+       "text": "Contract price, not store price",
+       "ok": null,
+       "tag": "NOTE",
+       "at": "contract prices"
+      },
+      {
+       "text": "Quarterly, not yearly",
+       "ok": null,
+       "tag": "NOTE",
+       "at": "quarterly numbers"
+      }
+     ]
+    },
+    {
+     "t": "icons",
+     "at": "store shelf",
+     "size": 150,
+     "items": [
+      {
+       "icon": "building-factory",
+       "label": "MAKER",
+       "c": "white",
+       "at": "big buyers"
+      },
+      {
+       "icon": "arrow-right",
+       "label": "",
+       "c": "muted",
+       "at": "pay the"
+      },
+      {
+       "icon": "package",
+       "label": "BIG BUYER",
+       "c": "white",
+       "at": "manufacturers"
+      },
+      {
+       "icon": "arrow-right",
+       "label": "",
+       "c": "muted",
+       "at": "not the price"
+      },
+      {
+       "icon": "shopping-cart",
+       "label": "STORE",
+       "c": "orange",
+       "at": "store shelf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "PRICES RISING",
+   "chapter": 2,
+   "layout": "col",
+   "say": "Still, store prices tend to follow contract prices, usually with a delay. | And these forecasts get revised. | Some later reports put parts of them higher, some lower. | The numbers move every few weeks.",
+   "els": [
+    {
+     "t": "note",
+     "at": "store prices tend",
+     "label": "STORE PRICES",
+     "c": "amber",
+     "text": "Tend to follow contract prices, with a delay",
+     "w": 960
+    },
+    {
+     "t": "note",
+     "at": "get revised",
+     "label": "REVISIONS",
+     "c": "muted",
+     "text": "Forecasts move every few weeks",
+     "w": 960
+    }
+   ]
+  },
+  {
+   "label": "PRICES RISING",
+   "chapter": 2,
+   "layout": "col",
+   "say": "So, are memory prices still rising? | According to the people who track them for a living, yes. | But it's a forecast, not a receipt. || Claim two. | Reported.",
+   "els": [
+    {
+     "t": "title",
+     "at": "forecast, not",
+     "text": "A forecast, not a receipt.",
+     "hl": [
+      "forecast,"
+     ]
+    },
+    {
+     "t": "mascot",
+     "at": "for a living",
+     "pose": "shrug",
+     "mood": "neutral"
+    },
+    {
+     "t": "punch",
+     "at": "Reported",
+     "text": "REPORTED.",
+     "c": "amber",
+     "size": 230,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "label": "GPU PRICES",
+   "chapter": 3,
+   "layout": "col",
+   "say": "Claim three. | Nvidia raised graphics card prices.",
+   "els": [
+    {
+     "t": "title",
+     "at": "Claim three",
+     "kicker": "CLAIM 03",
+     "text": "Nvidia raised GPU prices.",
+     "hl": [
+      "raised"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "GPU PRICES",
+   "chapter": 3,
+   "layout": "row",
+   "say": "This one splits in two. | Nvidia's official starting prices for the RTX fifty series reportedly hadn't changed as of early August. | But the prices you actually pay are a different story.",
+   "els": [
+    {
+     "t": "note",
+     "at": "official starting",
+     "label": "OFFICIAL MSRP",
+     "c": "teal",
+     "text": "Reportedly unchanged as of early August 2026",
+     "w": 720
+    },
+    {
+     "t": "note",
+     "at": "actually pay",
+     "label": "WHAT YOU PAY",
+     "c": "red",
+     "text": "A different story",
+     "w": 720
+    }
+   ]
+  },
+  {
+   "label": "GPU PRICES",
+   "chapter": 3,
+   "layout": "col",
+   "say": "Why would memory prices hit graphics cards? | Because every graphics card carries its own memory. | The RTX fifty series uses GDDR seven. | And the more memory on a card, the more that card is exposed to memory prices.",
+   "els": [
+    {
+     "t": "icons",
+     "at": "every graphics card",
+     "items": [
+      {
+       "icon": "cpu",
+       "label": "GPU CHIP",
+       "at": "every graphics card"
+      },
+      {
+       "icon": "plus",
+       "label": "",
+       "c": "muted",
+       "at": "carries its own"
+      },
+      {
+       "icon": "database",
+       "label": "GDDR7 MEMORY",
+       "c": "orange",
+       "at": "GDDR seven"
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "at": "more memory on a card",
+     "label": "MORE VRAM",
+     "c": "red",
+     "text": "More exposure to memory prices",
+     "w": 900
+    }
+   ]
+  },
+  {
+   "label": "GPU PRICES",
+   "chapter": 3,
+   "layout": "col",
+   "say": "One analysis of US store listings in August 2026 found RTX fifty series prices up as much as 39 percent. | It reported the RTX fifty sixty Ti with 16 gigabytes going from about 570 dollars to about 805.",
+   "els": [
+    {
+     "t": "stat",
+     "at": "39 percent",
+     "num": 39,
+     "prefix": "+",
+     "suffix": "%",
+     "size": 180,
+     "caption": "RTX 50 US LISTINGS \u00b7 AUG 2026 \u00b7 UP TO"
+    },
+    {
+     "t": "bars",
+     "at": "fifty sixty",
+     "title": "RTX 5060 TI 16GB \u00b7 US LISTINGS",
+     "prefix": "$",
+     "lw": 260,
+     "items": [
+      {
+       "label": "BEFORE",
+       "v": 570,
+       "c": "teal",
+       "at": "about 570"
+      },
+      {
+       "label": "AUG 2026",
+       "v": 805,
+       "c": "orange",
+       "at": "about 805"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "GPU PRICES",
+   "chapter": 3,
+   "layout": "col",
+   "say": "There are also reports that Nvidia charged its board partners 20 to 30 percent more for the chip and memory kits they build cards from. | Nvidia hasn't confirmed those numbers.",
+   "els": [
+    {
+     "t": "headline",
+     "at": "also reports",
+     "source": "INDUSTRY REPORTS",
+     "date": "JULY 2026",
+     "text": "Nvidia kit prices to partners up 20\u201330%",
+     "hl": "20\u201330%",
+     "hlCue": "20 to 30",
+     "w": 880
+    },
+    {
+     "t": "stamp",
+     "on": 0,
+     "kind": "reported",
+     "at": "hasn't confirmed"
+    }
+   ]
+  },
+  {
+   "label": "GPU PRICES",
+   "chapter": 3,
+   "layout": "col",
+   "say": "So, did Nvidia raise prices? | On paper, not clearly. | At the checkout, you're paying more. || Claim three. | Reported.",
+   "els": [
+    {
+     "t": "checklist",
+     "at": "did Nvidia",
+     "title": "DID NVIDIA RAISE PRICES?",
+     "w": 900,
+     "items": [
+      {
+       "text": "Official MSRP",
+       "ok": false,
+       "tag": "NOT CLEARLY",
+       "at": "On paper"
+      },
+      {
+       "text": "What you pay at checkout",
+       "ok": true,
+       "tag": "HIGHER",
+       "at": "checkout"
+      }
+     ]
+    },
+    {
+     "t": "punch",
+     "at": "Reported",
+     "text": "REPORTED.",
+     "c": "amber",
+     "size": 230,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "label": "BLAME AI",
+   "chapter": 4,
+   "layout": "col",
+   "say": "Claim four. | It's all because of AI.",
+   "els": [
+    {
+     "t": "title",
+     "at": "Claim four",
+     "kicker": "CLAIM 04",
+     "text": "It's all because of AI.",
+     "hl": [
+      "AI."
+     ]
+    }
+   ]
+  },
+  {
+   "label": "BLAME AI",
+   "chapter": 4,
+   "layout": "col",
+   "say": "Why would AI need so much memory? | A single top end AI chip, like Nvidia's B200, carries 192 gigabytes of high bandwidth memory. | A gaming PC usually has 16 or 32.",
+   "els": [
+    {
+     "t": "bars",
+     "at": "single top end",
+     "title": "MEMORY ON ONE DEVICE",
+     "unit": " GB",
+     "lw": 320,
+     "items": [
+      {
+       "label": "Nvidia B200",
+       "sub": "ONE AI CHIP",
+       "v": 192,
+       "c": "orange",
+       "at": "B200"
+      },
+      {
+       "label": "Gaming PC",
+       "sub": "TYPICAL",
+       "v": 32,
+       "c": "teal",
+       "at": "gaming PC"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "BLAME AI",
+   "chapter": 4,
+   "layout": "col",
+   "say": "High bandwidth memory is stacked, layer on layer, right next to the processor. | It's harder to make, and it pays memory makers much more than the RAM in your PC.",
+   "els": [
+    {
+     "t": "icons",
+     "at": "stacked",
+     "items": [
+      {
+       "icon": "stack-2",
+       "label": "STACKED LAYERS",
+       "at": "layer on layer"
+      },
+      {
+       "icon": "cpu",
+       "label": "NEXT TO THE CHIP",
+       "c": "teal",
+       "at": "next to the processor"
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "at": "harder to make",
+     "label": "WHY MAKERS LOVE IT",
+     "c": "amber",
+     "text": "Harder to make. Pays much more.",
+     "w": 900
+    }
+   ]
+  },
+  {
+   "label": "BLAME AI",
+   "chapter": 4,
+   "layout": "col",
+   "say": "And data centers don't buy one chip. | They buy them by the tens of thousands.",
+   "els": [
+    {
+     "t": "icons",
+     "at": "data centers",
+     "size": 150,
+     "items": [
+      {
+       "icon": "server",
+       "label": "",
+       "at": "data centers"
+      },
+      {
+       "icon": "server",
+       "label": "",
+       "at": "buy one"
+      },
+      {
+       "icon": "server",
+       "label": "",
+       "at": "They buy"
+      },
+      {
+       "icon": "server",
+       "label": "",
+       "at": "by the"
+      },
+      {
+       "icon": "server",
+       "label": "",
+       "at": "tens of"
+      }
+     ]
+    },
+    {
+     "t": "punch",
+     "at": "thousands",
+     "text": "\u00d710,000s",
+     "c": "orange",
+     "size": 240,
+     "dur": 1.1
+    }
+   ]
+  },
+  {
+   "label": "BLAME AI",
+   "chapter": 4,
+   "layout": "col",
+   "say": "There's a second problem. | Micron has said that its high bandwidth memory takes about three times as much wafer supply as regular DDR five to make the same number of bits. | So every factory line that moves to AI memory takes even more regular memory off the market.",
+   "els": [
+    {
+     "t": "note",
+     "at": "Micron has said",
+     "label": "MICRON, 2024",
+     "c": "teal",
+     "text": "HBM takes ~3\u00d7 the wafer supply of DDR5 for the same number of bits",
+     "w": 1000
+    },
+    {
+     "t": "stat",
+     "at": "three times",
+     "num": 3,
+     "suffix": "\u00d7",
+     "size": 200,
+     "caption": "WAFER SUPPLY \u00b7 HBM vs DDR5"
+    }
+   ]
+  },
+  {
+   "label": "BLAME AI",
+   "chapter": 4,
+   "layout": "col",
+   "say": "So the AI part holds up. | Micron said it, and every forecast points the same way. | But the word all is a stretch. | Memory has always moved in boom and bust cycles, and AI is the biggest buyer right now, not the only reason.",
+   "els": [
+    {
+     "t": "note",
+     "at": "AI part",
+     "label": "THE AI PART",
+     "c": "teal",
+     "text": "Micron said it. Forecasts agree.",
+     "w": 900
+    },
+    {
+     "t": "note",
+     "at": "the word all",
+     "label": "THE WORD \"ALL\"",
+     "c": "red",
+     "text": "Memory has always moved in boom and bust cycles.",
+     "w": 900
+    }
+   ]
+  },
+  {
+   "label": "BLAME AI",
+   "chapter": 4,
+   "layout": "row",
+   "say": "Claim four, the AI part. | Verified. | The word all. | Unproven.",
+   "els": [
+    {
+     "t": "punch",
+     "at": "Verified",
+     "text": "VERIFIED.",
+     "c": "teal",
+     "size": 230,
+     "dur": 0.9
+    },
+    {
+     "t": "punch",
+     "at": "Unproven",
+     "text": "UNPROVEN.",
+     "c": "red",
+     "size": 230,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "label": "UNTIL 2030?",
+   "chapter": 5,
+   "layout": "col",
+   "say": "Claim five. | The shortage will last until 2030.",
+   "els": [
+    {
+     "t": "title",
+     "at": "Claim five",
+     "kicker": "CLAIM 05",
+     "text": "The shortage lasts until 2030.",
+     "hl": [
+      "2030."
+     ]
+    }
+   ]
+  },
+  {
+   "label": "UNTIL 2030?",
+   "chapter": 5,
+   "layout": "col",
+   "say": "You'll see a lot of dates thrown around. | 2027. | 2028. | 2029. | 2030. || Even the industry doesn't agree.",
+   "els": [
+    {
+     "t": "timeline",
+     "at": "dates thrown",
+     "title": "WHEN DOES IT END? DEPENDS WHO YOU ASK",
+     "items": [
+      {
+       "date": "2027",
+       "label": "Some forecasts",
+       "at": "2027"
+      },
+      {
+       "date": "2028",
+       "label": "Some forecasts",
+       "at": "2028"
+      },
+      {
+       "date": "2029",
+       "label": "Some reports",
+       "at": "2029"
+      },
+      {
+       "date": "2030",
+       "label": "Viral claims",
+       "at": "2030",
+       "c": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "UNTIL 2030?",
+   "chapter": 5,
+   "layout": "col",
+   "say": "Acer's CEO has reportedly said he doesn't expect the crisis to last until 2030. | Other reports talk about shortages into 2029. | Nobody can promise you a date, | because it depends on how fast new factories come online, | and how long AI demand keeps growing.",
+   "els": [
+    {
+     "t": "note",
+     "at": "Acer's CEO",
+     "label": "ACER CEO \u00b7 REPORTED",
+     "c": "amber",
+     "text": "Doesn't expect the crisis to last until 2030",
+     "w": 940
+    },
+    {
+     "t": "note",
+     "at": "Other reports",
+     "label": "OTHER REPORTS",
+     "c": "amber",
+     "text": "Shortages into 2029",
+     "w": 940
+    },
+    {
+     "t": "icons",
+     "at": "Nobody can promise",
+     "size": 150,
+     "items": [
+      {
+       "icon": "building-factory",
+       "label": "NEW FACTORIES",
+       "c": "teal",
+       "at": "new factories"
+      },
+      {
+       "icon": "trending-up",
+       "label": "AI DEMAND",
+       "c": "orange",
+       "at": "AI demand"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "UNTIL 2030?",
+   "chapter": 5,
+   "layout": "col",
+   "say": "So, will it last until 2030? | Maybe. | Maybe not. | Nobody knows. || Claim five. | Unproven.",
+   "els": [
+    {
+     "t": "title",
+     "at": "Maybe",
+     "text": "Nobody knows.",
+     "size": 130
+    },
+    {
+     "t": "mascot",
+     "at": "Maybe not",
+     "pose": "shrug",
+     "mood": "sus",
+     "say": "Nobody. Knows."
+    },
+    {
+     "t": "punch",
+     "at": "Unproven",
+     "text": "UNPROVEN.",
+     "c": "red",
+     "size": 230,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "label": "CRASH SOON?",
+   "chapter": 6,
+   "layout": "col",
+   "say": "Claim six. | Prices will crash soon, so just wait.",
+   "els": [
+    {
+     "t": "title",
+     "at": "Claim six",
+     "kicker": "CLAIM 06",
+     "text": "Prices will crash soon.",
+     "hl": [
+      "crash"
+     ]
+    }
+   ]
+  },
+  {
+   "label": "CRASH SOON?",
+   "chapter": 6,
+   "layout": "col",
+   "say": "This one sounds reasonable, because memory has crashed before. | After the boom of 2017 and 2018, DRAM prices fell hard in 2019. | Boom, then bust. | It has happened again and again.",
+   "els": [
+    {
+     "t": "timeline",
+     "at": "crashed before",
+     "title": "MEMORY MOVES IN CYCLES",
+     "items": [
+      {
+       "date": "2017",
+       "label": "Boom",
+       "at": "2017"
+      },
+      {
+       "date": "2018",
+       "label": "Peak",
+       "at": "2018"
+      },
+      {
+       "date": "2019",
+       "label": "Prices fall hard",
+       "at": "2019",
+       "c": "teal"
+      }
+     ]
+    },
+    {
+     "t": "punch",
+     "at": "Boom, then",
+     "text": "BOOM \u2192 BUST",
+     "c": "white",
+     "size": 170,
+     "dur": 1.4
+    }
+   ]
+  },
+  {
+   "label": "CRASH SOON?",
+   "chapter": 6,
+   "layout": "col",
+   "say": "But right now, nobody serious is forecasting a crash. | Every forecast we found for the end of 2026 still points up. | A crash could come one day. | But nobody can tell you when.",
+   "els": [
+    {
+     "t": "note",
+     "at": "nobody serious",
+     "label": "LATE 2026 FORECASTS",
+     "c": "red",
+     "text": "Still pointing up, not down.",
+     "w": 940,
+     "size": 44
+    },
+    {
+     "t": "mascot",
+     "at": "could come one day",
+     "pose": "think",
+     "mood": "sus",
+     "say": "One day. Maybe."
+    }
+   ]
+  },
+  {
+   "label": "CRASH SOON?",
+   "chapter": 6,
+   "layout": "col",
+   "say": "Claim six. | Unproven.",
+   "els": [
+    {
+     "t": "punch",
+     "at": "Unproven",
+     "text": "UNPROVEN.",
+     "c": "red",
+     "size": 230,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "label": "WHAT IT MEANS",
+   "chapter": 7,
+   "layout": "col",
+   "say": "So what does all of this mean for you? | Three things.",
+   "els": [
+    {
+     "t": "title",
+     "at": "mean for you",
+     "text": "What it means for you.",
+     "hl": [
+      "you."
+     ]
+    }
+   ]
+  },
+  {
+   "label": "WHAT IT MEANS",
+   "chapter": 7,
+   "layout": "col",
+   "say": "One. | If you need RAM or a graphics card right now, waiting for a crash is a gamble. | The forecasts point up, not down.",
+   "els": [
+    {
+     "t": "note",
+     "at": "need RAM",
+     "label": "01 \u00b7 NEED IT NOW?",
+     "c": "orange",
+     "text": "Waiting for a crash is a gamble.",
+     "w": 960,
+     "size": 46
+    },
+    {
+     "t": "icons",
+     "at": "forecasts point",
+     "size": 150,
+     "items": [
+      {
+       "icon": "trending-up",
+       "label": "FORECASTS: UP",
+       "c": "red",
+       "at": "point up"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "WHAT IT MEANS",
+   "chapter": 7,
+   "layout": "col",
+   "say": "Two. | Don't trust a single price. | Check the price history before you buy, because listings jump around from week to week.",
+   "els": [
+    {
+     "t": "note",
+     "at": "single price",
+     "label": "02 \u00b7 CHECK THE HISTORY",
+     "c": "teal",
+     "text": "Listings jump around from week to week.",
+     "w": 960,
+     "size": 46
+    },
+    {
+     "t": "icons",
+     "at": "price history",
+     "size": 150,
+     "items": [
+      {
+       "icon": "chart-line",
+       "label": "PRICE HISTORY",
+       "c": "teal",
+       "at": "price history"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "WHAT IT MEANS",
+   "chapter": 7,
+   "layout": "col",
+   "say": "Three. | Don't panic buy more than you need. | Panic is exactly what makes a shortage feel worse than it is.",
+   "els": [
+    {
+     "t": "note",
+     "at": "panic buy",
+     "label": "03 \u00b7 DON'T PANIC BUY",
+     "c": "amber",
+     "text": "Buy what you need, not what you fear.",
+     "w": 960,
+     "size": 46
+    },
+    {
+     "t": "mascot",
+     "at": "Panic is exactly",
+     "pose": "point",
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "label": "SCORECARD",
+   "chapter": 8,
+   "layout": "col",
+   "say": "Here's the scorecard. | Micron quit consumer RAM. | Verified. | Prices are still rising. | Reported. | Nvidia raised prices. | Reported. | AI is the main driver. | Verified. | Shortage until 2030. | Unproven. | A crash is coming soon. | Unproven.",
+   "els": [
+    {
+     "t": "checklist",
+     "at": "scorecard",
+     "title": "THE SCORECARD",
+     "w": 1000,
+     "items": [
+      {
+       "text": "Micron quit consumer RAM",
+       "ok": true,
+       "tag": "VERIFIED",
+       "at": "Micron quit"
+      },
+      {
+       "text": "Memory prices still rising",
+       "ok": null,
+       "tag": "REPORTED",
+       "at": "still rising"
+      },
+      {
+       "text": "Nvidia raised GPU prices",
+       "ok": null,
+       "tag": "REPORTED",
+       "at": "Nvidia raised"
+      },
+      {
+       "text": "AI is the main driver",
+       "ok": true,
+       "tag": "VERIFIED",
+       "at": "main driver"
+      },
+      {
+       "text": "Shortage until 2030",
+       "ok": false,
+       "tag": "UNPROVEN",
+       "at": "Shortage until"
+      },
+      {
+       "text": "Prices will crash soon",
+       "ok": false,
+       "tag": "UNPROVEN",
+       "at": "crash is coming"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "layout": "col",
+   "say": "A headline is a claim. | Proof is what's behind it. || If you want more videos where every claim gets checked, subscribe. | See you in the next one.",
+   "els": [
+    {
+     "t": "title",
+     "at": "A headline",
+     "kicker": "PROOF MODE",
+     "text": "A headline is a claim. Proof is what's behind it.",
+     "hl": [
+      "Proof"
+     ],
+     "size": 92
+    },
+    {
+     "t": "mascot",
+     "at": "subscribe",
+     "pose": "wave",
+     "mood": "happy",
+     "say": "Subscribe!"
+    }
+   ]
+  }
+ ]
+}

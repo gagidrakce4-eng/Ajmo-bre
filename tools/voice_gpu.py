@@ -74,6 +74,9 @@ def main():
             p.start()
         for p in ps:
             p.join()
+        if any(p.exitcode != 0 for p in ps):
+            print("GREŠKA: generisanje glasa nije uspelo (pogledaj poruke iznad). Ništa nije poslato.")
+            sys.exit(1)
         vd = os.path.join(ep, "voice")
         parts = [json.load(open(os.path.join(vd, f"scene_{i:03d}.json"))) for i in range(len(S["scenes"]))]
         man = {"sr": parts[0]["sr"], "scenes": [{k: v for k, v in p.items() if k != "sr"} for p in parts]}

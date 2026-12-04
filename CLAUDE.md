@@ -59,6 +59,10 @@ zato GPU stanica. Remotion ~14 fps 1080p30. Test epizoda: `episodes/test`.
 ## Sledeće (dogovoreno sa korisnikom)
 - Dinamičnije: kamera zumira/prelazi na nove elemente, brzi prelazi između scena, "punch" reči
   (NO./YES./40%), nov element na 3-5 s, ikonice (Tabler, MIT), mape.
-- Korisnikov karakter (zameniće BIT-a) — čekamo njegovu odluku.
+- NAŠ KARAKTER (odluka korisnika): beli sjajni robot po uzoru na njegovu referencu (pngtree slika —
+  NE koristiti samu sliku, zaštićena je; crtamo SVOJU verziju kodom): okrugla bela kaciga, tamni vizir
+  sa svetloplavim kružnim očima, disk/slušalica sa strane glave, belo telo, plavi zglobovi i plavi
+  pojas, bele šake. Mora da: pomera/klima glavom DOK PRIČA (sync sa glasom), maše i gestikulira
+  rukama, trepće, menja izraz očiju. Zamenjuje BIT-a u `src/Mascot.tsx`.
 - Thumbnail šablon, outro sa pozivom na subscribe, avatar i baner kanala.
 - Tema kanala: tech/AI vesti uz proveru činjenica (podrazumevano dok korisnik ne kaže drugačije).

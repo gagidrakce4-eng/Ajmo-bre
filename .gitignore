@@ -9,3 +9,4 @@ episodes/*/build/
 *.m4a
 .venv-cb/
 .venv/
+__pycache__/
