@@ -76,7 +76,7 @@ const Punch: React.FC<{el: El}> = ({el}) => {
   );
 };
 
-const SceneView: React.FC<{sc: SceneT; idx: number; chapterStart: boolean}> = ({sc, idx, chapterStart}) => {
+const SceneView: React.FC<{sc: SceneT; idx: number; chapterStart: boolean; amp?: number[]}> = ({sc, idx, chapterStart, amp}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const dur = sc.end - sc.start;
   const rel = (el: El): El => ({...el, at: el.at - sc.start, hlAt: el.hlAt !== undefined ? el.hlAt - sc.start : undefined,
     sayAt: el.sayAt !== undefined ? el.sayAt - sc.start : undefined,
@@ -139,7 +139,7 @@ const SceneView: React.FC<{sc: SceneT; idx: number; chapterStart: boolean}> = ({
           </div>
         </AbsoluteFill>
       </AbsoluteFill>
-      {mascot && <Mascot at={mascot.at} end={dur} pose={mascot.pose} mood={mascot.mood} say={mascot.say} sayAt={mascot.sayAt} />}
+      {mascot && <Mascot at={mascot.at} end={dur} pose={mascot.pose} mood={mascot.mood} say={mascot.say} sayAt={mascot.sayAt} amp={amp} offset={sc.start} />}
       {punches.map((p, i) => <Punch key={i} el={p} />)}
     </AbsoluteFill>
   );
@@ -182,7 +182,7 @@ export const Main: React.FC<{tl: TL}> = ({tl}) => {
       <Background />
       {tl.scenes.map((sc, i) => (
         <Sequence key={i} from={sc.start} durationInFrames={Math.max(1, sc.end - sc.start)}>
-          <SceneView sc={sc} idx={i} chapterStart={!!sc.label && sc.label !== tl.scenes[i - 1]?.label && i > 0} />
+          <SceneView sc={sc} idx={i} amp={tl.amp} chapterStart={!!sc.label && sc.label !== tl.scenes[i - 1]?.label && i > 0} />
         </Sequence>
       ))}
       <Chrome tl={tl} />

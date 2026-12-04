@@ -38,7 +38,13 @@ scenes[-1]["end"] = round(t * FPS)
 wav = np.concatenate(audio).astype(np.float32)
 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
                 os.path.join(out, "voice.wav")], input=wav.tobytes(), check=True)
-json.dump({"tl": {"fps": FPS, "durationInFrames": round(t * FPS), "title": S.get("title"), "scenes": scenes}},
+hop = sr // FPS
+nfr = len(wav) // hop
+rms = np.sqrt(np.mean(wav[: nfr * hop].reshape(nfr, hop) ** 2, axis=1))
+ref = np.percentile(rms[rms > 1e-4], 95) if (rms > 1e-4).any() else 1.0
+amp = np.convolve(np.clip(rms / ref, 0, 1), [0.25, 0.5, 0.25], mode="same")
+json.dump({"tl": {"fps": FPS, "durationInFrames": round(t * FPS), "title": S.get("title"), "scenes": scenes,
+                  "amp": [round(float(x), 2) for x in amp]}},
           open(os.path.join(out, "props.json"), "w"))
 print(f"glas: {t / 60:.1f} min, scena: {len(scenes)}, upozorenja: {len(warns)}")
 for w in warns:
