@@ -8,3 +8,4 @@ episodes/*/build/
 *.mp3
 *.m4a
 .venv-cb/
+.venv/

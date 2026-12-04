@@ -1,80 +1,64 @@
-# Projekat: novi YouTube kanal (faceless, animirani explainer)
+# Projekat: YouTube kanal "PROOF MODE" (radni naziv) — automatski animirani explainer
 
-Korisnik priča srpski: odgovaraj na srpskom. Korisnik želi da radiš samostalno, bez pitanja:
-sme sve da se instalira, ali **samo besplatni alati**. Štedi tokene, budi efikasan.
+Korisnik priča srpski: odgovaraj na srpskom. Želi da radiš samostalno, bez pitanja; sme sve da se
+instalira, ali **samo besplatni alati**. Štedi tokene. **ROK: gotov video (10-13 min) za najviše 1,5 h** —
+budi iskren o vremenu, meri pre nego što obećaš.
+Radimo u cloud sesiji; korisnikov PC je na drugom Claude nalogu (nema Remote Control), ali ima
+NVIDIA karticu i pokreće "glasovnu stanicu" (vidi dole). Gotov MP4 + thumbnail + opis šalješ kroz chat.
 
-## Cilj
-Kanal u STILU kanala @PopTheoryAi (montaža i animacija), ali sa našim brendom
-(svoje boje, maskota, ime). Ne kopiramo njihove likove, logo ni grafike.
-Video 10-15 min, potpuno automatski (kodom), bez ručne montaže.
-ROK: jedan gotov video za NAJVIŠE 1,5 h. Ako to nije izvodljivo, korisnik odustaje:
-budi iskren, izmeri (benchmark rendera) pre nego što obećaš.
-Radimo NA SERVERU (cloud sesija), ne na korisnikovom PC-u (drugi nalog na desktop app-u).
-Korisnik šalje videe ovde ili preko Google Drive linka; gotov MP4 + thumbnail + opis
-šaljem kroz chat, korisnik ih čuva u folder na desktopu. Server je privremen.
+## Stil (inspiracija: @PopTheoryAi — samo stil, ništa ne kopiramo)
+Jedno neprekidno tamno "platno" (tačkasta mreža, zrno), elementi se pojavljuju u ritmu naracije:
+kartice vesti (krem papir), citati sa markerom, pečati VERIFIED/REPORTED/UNPROVEN, vremenske linije,
+grafikoni, velike brojke, čekliste, kinetički naslovi, maskota. Fact-check format, mirna analitička
+naracija, ~155 reči/min, tiha muzika stalno ispod glasa, -14 LUFS.
+Brend: `src/brand.ts` (ime, boje: pozadina #0F1216, narandžasta #FF6A3D, tirkizna, žuta, crvena;
+fontovi Space Grotesk / IBM Plex Mono / Source Serif 4). Maskota BIT (`src/Mascot.tsx`) je privremena —
+korisnik će praviti svog karaktera.
 
-## Referentni kanal: @PopTheoryAi (već analizirano)
-- 17 dugih klipova, 11-23 min (većina 17-21), teme: lokalni AI, GPU/VRAM, Nvidia, cene hardvera.
-- Najgledaniji: 3rdZLOJpdAw "Before You Believe the Nvidia Spy Story" (128k),
-  KB1pqcQ1Od8 "NVIDIA Is Limiting Local AI" (101k). Najnoviji: ZIoVN4qA3Kc (Gemini Neon).
-- Thumbnail/dizajn sistem (potvrđeno iz thumbnail-a):
-  - Crna pozadina + primarne boje: crvena, kraljevsko plava, žuta, bela (pop-art / neo-brutalizam).
-  - Naslovni font ultra-debeo uzak (Anton-stil), beli/žuti, tvrda pomerena senka crvena+plava, bez blura.
-    Naslovi kratki i sa tačkom: "ALLEGED." "NO GPU." "SSD."
-  - Ilustracije: ravne vektorske "nalepnice", debela crna kontura + beli obod, crtana rukavica-ruka
-    sa crveno-plavom manžetnom, slatke maskote, "action lines". Liče na AI-generisane u fiksnom stilu.
-  - Produkt fotke: isečeni GPU/mini PC na svetlo sivoj pozadini, cene na privescima.
-  - Kartice citata: bela zaobljena kartica, ključna reč markirana žutim, logo u ćošku, sivi datum.
-  - Grafikoni u brand bojama (stubići sa ikonicama).
-  - Teme: kontroverza + konkretni brojevi ("$95→$429", "8GB→80GB").
-- MONTAŽA U VIDEU (analizirano na 3 klipa, DRUGAČIJE od thumbnail-a!):
-  - Jedno neprekidno "platno": tamno plavo-siva pozadina sa blagim šumom, bez rezova.
-    Elementi se postepeno pojavljuju/slažu/markiraju u ritmu naracije (mirne animacije).
-  - "Istraživačka tabla"/dark UI: kartice naslova vesti (krem papir), pisma sa
-    markiranim rečima (zeleno/žuto), sitne monospace etikete (izvor, datum),
-    tagovi CONFIRMED (zeleno) / ALLEGED (žuto) / RUMOR (crveno), skala dokaza,
-    čekliste (NO), vremenske linije sa datumima, sive mape sa lukovima, grafikoni
-    (horizontalni stubići), cenovnici, line-art ikonice GPU-a, oglasna tabla od plute
-    sa zakačenim cedulјama, kalendar, isečci zakona/dokumenata.
-  - Maskota: čovek u odelu sa crvenim balonom umesto glave ("POP"), pojavljuje se povremeno
-    i pokazuje. Mi pravimo SVOJU originalnu maskotu.
-  - Naracija: mirna, analitička, 159 reči/min, fact-check format sa jasnim okvirom
-    (hook: naslov vs. činjenice, pa "svaka tvrdnja dobija tag"), mnogo datuma i izvora.
-  - Zvuk: stalna tiha muzika ispod glasa, -14 LUFS, LRA ~3.
-- Server: Kokoro radi (~0.45x realnog vremena), Whisper radi (audio preko ffmpeg→pcm,
-  HF_HUB_DISABLE_XET=1), Remotion render ~10 fps 1080p (13 min ≈ 25-30 min).
+## Pipeline (jedna epizoda = `episodes/<ep>/`)
+1. Napiši `episodes/<ep>/script.json` (format ispod). Pravila pisanja za govor: kratke rečenice;
+   `|` = kratka pauza, `||` = duga; odgovori ("No." "Yes.") kao zasebne rečenice (dobijaju naglasak).
+2. GLAS — glavni put: `git push` skripte → korisnikov `glas.bat` (Chatterbox standard, glas br. 4,
+   ref `voice/ref_voice.flac`, exaggeration 0.55, cfg 0.5) sam napravi `episodes/<ep>/voice/` i pushuje →
+   `git pull`. Rezerva na serveru (Kokoro am_fenrir):
+   `VIRTUAL_ENV=.venv-tts .venv-tts/bin/python tools/tts.py episodes/<ep>`
+3. `python3 tools/build_ext.py episodes/<ep>` → `build/voice.wav` + `build/props.json`
+4. Render (~14 fps; 13 min ≈ 28 min):
+   `npx remotion render src/index.ts Main out/<ep>.mp4 --props=episodes/<ep>/build/props.json --browser-executable=/opt/pw-browsers/chromium_headless_shell --concurrency=4 --muted`
+5. Zvuk + spajanje: `python3 tools/mix.py episodes/<ep>/build assets/music/calm_01.wav out/<ep>.mp4 out/<ep>_final.mp4`
 
-## SLEDEĆI KORAK
-U ovom folderu su 3 skinuta klipa (3rdZLOJpdAw, KB1pqcQ1Od8, ZIoVN4qA3Kc). Analiziraj ih:
-1. ffmpeg: kadar na svake 2-3 s → contact sheet-ovi (tile), pregledaj ih kao slike (štedi tokene).
-2. ffmpeg scene detect → prosečna dužina kadra / broj rezova u minuti.
-3. Whisper → transkript, reči u minuti, struktura skripte (hook, poglavlja, CTA).
-4. Zaključi: tipove scena, animacije (ulazi/izlazi), glas (AI ili pravi), muziku/SFX, titlove.
-Zatim napiši korisniku kratak izveštaj i napravi prvi šablon.
+### script.json
+```
+{"title": "...", "scenes": [{"label": "THE CLAIM", "chapter": 1, "layout": "row|col|grid", "say": "naracija...",
+  "els": [ {"t": "headline", "at": "fraza iz naracije", "source": "TECH WIRE", "date": "NOV 28, 2026", "text": "...", "hl": "reč", "hlCue": "fraza"},
+           {"t": "quote", "at": "...", "label": "FROM THE LETTER", "text": "...", "hl": ["..."], "source": "..."},
+           {"t": "note", "at": "...", "label": "...", "text": "...", "c": "orange|teal|amber|red"},
+           {"t": "stamp", "on": 0, "kind": "verified|reported|unproven", "at": "..."},
+           {"t": "timeline", "at": "...", "title": "...", "items": [{"date": "NOV 20", "label": "...", "at": "..."}]},
+           {"t": "bars", "at": "...", "title": "...", "unit": "%", "items": [{"label": "DDR5", "sub": "...", "v": 12, "at": "..."}]},
+           {"t": "stat", "at": "...", "num": 12, "prefix": "$", "suffix": "%", "decimals": 0, "caption": "..."},
+           {"t": "checklist", "at": "...", "title": "...", "items": [{"text": "...", "ok": true, "at": "..."}]},
+           {"t": "title", "at": "...", "kicker": "...", "text": "...", "hl": ["reč"]},
+           {"t": "mascot", "at": "...", "pose": "point|shrug|think|wave|idle", "mood": "neutral|happy|sus|wow", "say": "..."} ]}]}
+```
+"at" = fraza iz "say" kada element izlazi (tajming po rečima). Najviše ~3 glavna elementa po sceni.
 
-## Odluke
-- Glas: Kokoro `am_fenrir` (korisnik izabrao glas br. 3).
-- Zvučni efekti (CC0, sigurno za monetizaciju, bez navođenja autora), već na serveru:
-  github.com/wyzowl/sfx-kit (320 efekata, 28 kategorija) i
-  github.com/Calinou/kenney-interface-sounds (100 UI zvukova, Kenney CC0).
-- Muzika: korisnik skida 4-5 mirnih pesama iz YouTube Audio Library.
-- Prvi video: start sa 8 osnovnih šablona (~3 h), ostale dodajemo kroz naredne videe.
+## Novi kontejner (server se briše)
+- `npm ci`; `apt-get install -y espeak-ng`; `uv venv -p /usr/bin/python3.12 .venv-tts` + `uv pip install kokoro soundfile`
+  (VIRTUAL_ENV mora biti postavljen zbog spacy modela); `pip install faster-whisper`
+- SFX (CC0): `git clone --depth 1 https://github.com/wyzowl/sfx-kit /home/user/wyzowl/sfx-kit` i
+  `ln -sfn /home/user/wyzowl/sfx-kit/sounds assets_sfx`; Kenney: github.com/Calinou/kenney-interface-sounds
+- Muzika (originalna, generisana): `python3 tools/music.py assets/music/calm_01.wav 7 calm`
+- Hugging Face: `HF_HUB_DISABLE_XET=1`; mreža okruženja već dozvoljava HF i PyTorch hostove.
+- Chatterbox na serveru (samo test, spor ~RTF 4.7): `.venv-cb` + `setuptools<80` (zbog perth).
 
-## Plan alata (sve besplatno)
-- Montaža: Remotion (React, render iz koda; besplatan za pojedince i firme do 3 osobe).
-- Glas: Chatterbox (resemble-ai/chatterbox, MIT); Kokoro kao brza rezerva (korisnik ga već ima).
-- Tajminzi reči: WhisperX (sync animacija na reč). Korisnik već ima Whisper.
-- Snimci ekrana članaka/Reddit/GitHub: Playwright.
-- Skidanje pozadine: rembg. Reference: yt-dlp.
-- Ilustracije: ComfyUI + FLUX.1 schnell (ako GPU ima 8GB+ VRAM); ikonice Tabler/Lucide (MIT).
-- Fontovi (Google Fonts): Anton, Archivo Black, Plus Jakarta Sans, JetBrains Mono.
-- Muzika/SFX: YouTube Audio Library (korisnik skida ručno u jedan folder).
-- Finalni miks: FFmpeg, glasnoća -14 LUFS.
-Prvo proveri šta je već instalirano i koji GPU postoji (nvidia-smi).
+## Izmereno
+Kokoro ~0.45x realnog vremena (CPU). Chatterbox CPU: Turbo RTF 3.3, standard RTF 4.7 (prespor) →
+zato GPU stanica. Remotion ~14 fps 1080p30. Test epizoda: `episodes/test`.
 
-## Plan po videu (2-2,5 h)
-0:00-0:25 tema, istraživanje, skripta (~150 reči/min)
-0:25-0:45 glas + WhisperX tajminzi
-0:45-1:30 plan scena (JSON) + asseti
-1:30-2:10 Remotion render + muzika/SFX + loudnorm
-2:10-2:30 thumbnail u istom stilu, naslov, opis, provera
+## Sledeće (dogovoreno sa korisnikom)
+- Dinamičnije: kamera zumira/prelazi na nove elemente, brzi prelazi između scena, "punch" reči
+  (NO./YES./40%), nov element na 3-5 s, ikonice (Tabler, MIT), mape.
+- Korisnikov karakter (zameniće BIT-a) — čekamo njegovu odluku.
+- Thumbnail šablon, outro sa pozivom na subscribe, avatar i baner kanala.
+- Tema kanala: tech/AI vesti uz proveru činjenica (podrazumevano dok korisnik ne kaže drugačije).

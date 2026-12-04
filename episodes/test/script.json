@@ -31,7 +31,7 @@
          {"date": "NOV 30", "label": "Correction", "at": "correction", "c": "teal"}]}
      ]},
     {"label": "VERDICT", "chapter": 4, "layout": "row",
-     "say": "So, does the headline hold up? Is the forty percent real? No. Did prices rise? Yes.",
+     "say": "So, does the headline hold up? Is the forty percent real? No. | Did prices rise? Yes.",
      "els": [
        {"t": "checklist", "at": "hold up", "title": "THE HEADLINE, CHECKED", "items": [
          {"text": "Forty percent increase", "ok": false, "at": "No"},
