@@ -7,3 +7,4 @@ episodes/*/build/
 *.wav
 *.mp3
 *.m4a
+.venv-cb/
