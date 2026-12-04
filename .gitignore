@@ -1,0 +1,9 @@
+node_modules/
+.venv-tts/
+out/
+assets_sfx
+episodes/*/build/
+*.mp4
+*.wav
+*.mp3
+*.m4a
