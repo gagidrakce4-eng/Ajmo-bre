@@ -76,6 +76,8 @@ Izvori: prepublish.ai (pattern interrupts), lenspov.com (retention), vortexxcel.
 - `tools/mix_doc.py`: tišina u muzici i riser pred svako poglavlje, room tone na -55 dB, tiši whoosh-evi.
 
 - `tools/fill_beats.py <build>/props.json 3.0`: pravilo "promena na najviše 3 s" — gde u kadru nema promene duže od 3 s, ubaci takt (blagi zum) na izgovorenu reč. build_doc.py ga sam pokreće na kraju.
+- Uvod (2026-12-05, korisnik): prve 3-4 s = prava fotografija + naslov videa krupno (npr. "THIS IS THE END / OF BITCOIN" pa posle 1.5 s "OR IS IT?" preko `{"t":..,"d":42}`), tek onda grafik. Nikad grafik/tabela kao prvi kadar (izgleda kao AI slop). Poglavlje: 4 s na ekranu (build_doc to sam drži) + 1.4 s pauze u glasu.
+- Najava poglavlja glasom (korisnik): napravi `episodes/eNN_chapters/script.json` sa scenama "Chapter one: The Warning." redom po poglavljima, glas u Colabu (`voice_gpu.py episodes/eNN_chapters`). build_doc ih sam ubacuje: 0.7 s pauza, najava, 0.9 s, pa tekst; kartica ~4 s (ne duže od 4.6 s).
 - Centriranje (2026-12-05): mreže, poređenja, citat bez slike i bočne fotke su centrirani u zoni iznad titla (paddingBottom 120 / (950 - h - 60) / 2). Test slike: jednom `npx remotion bundle`, pa `remotion still <bundle> ...` paralelno; posle izmene koda obriši node_modules/.cache (pokvaren keš je dao stari izgled).
 ## 10. Dopune (2026-12-05, drugi krug)
 - **Font:** Montserrat se učitava preko `@remotion/google-fonts` (600–900). Sistemski Montserrat nema Black/ExtraBold, pa su naslovi ranije bili tanji.

@@ -25,7 +25,7 @@ const useIO = (from: number, to: number, dist0 = 90) => {
 };
 
 // tekst koji se otkriva liniju po liniju i onda miruje
-const Lines: React.FC<{lines: {t: string; c?: string; ulAt?: number}[]; at: number; size?: number; align?: 'left' | 'center' | 'right'; weight?: number; typing?: boolean; maxW?: number}> =
+const Lines: React.FC<{lines: {t: string; c?: string; ulAt?: number; d?: number}[]; at: number; size?: number; align?: 'left' | 'center' | 'right'; weight?: number; typing?: boolean; maxW?: number}> =
   ({lines, at, size: size0 = 100, align = 'left', weight = 900, typing = false, maxW}) => {
   const f = useCurrentFrame();
   // najduža linija mora da stane u maxW (bez prelamanja i izlaska iz kadra)
@@ -45,7 +45,8 @@ const Lines: React.FC<{lines: {t: string; c?: string; ulAt?: number}[]; at: numb
     <div style={{fontFamily: D.font, fontWeight: weight, fontSize: size, lineHeight: 1.0, letterSpacing: size > 70 ? -2 : 0, textAlign: align,
       textShadow: '0 6px 30px rgba(0,0,0,0.6)'}}>
       {lines.map((l, k) => {
-        const q = interpolate(f, [at + 4 + k * 6, at + 18 + k * 6], [0, 1], {...cl, easing: ease});
+        const d0 = at + 4 + k * 6 + (l.d ?? 0);   // d = kašnjenje linije (npr. obrt 'OR IS IT?')
+        const q = interpolate(f, [d0, d0 + 14], [0, 1], {...cl, easing: ease});
         return <div key={k} style={{color: l.c === 'red' ? D.red : l.c === 'green' ? D.green : l.c === 'muted' ? D.muted : D.white,
           opacity: q, transform: `translateY(${(1 - q) * 34}px)`}}>
           <span style={{display: 'inline-block'}}><span style={{position: 'relative', display: 'inline-block', clipPath: `inset(-20% -5% ${(1 - q) * 100}% -5%)`}}>{l.t}</span>

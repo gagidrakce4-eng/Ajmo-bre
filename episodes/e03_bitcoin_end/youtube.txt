@@ -18,11 +18,11 @@ Is this the end of Bitcoin, or the moment it becomes unbreakable? Tell me in the
 CHAPTERS
 0:00 Bitcoin is collapsing
 1:02 The warning
-3:49 The lock
-4:51 What the AI found
-7:53 The ghosts
-9:54 Satoshi's coins
-11:13 What we know for sure
+3:51 The lock
+4:56 What the AI found
+8:01 The ghosts
+10:05 Satoshi's coins
+11:26 What we know for sure
 
 SOURCES
 NSA press release, Dec 2, 2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/

@@ -28,9 +28,20 @@ def dec(path):
 
 # 1) glas
 parts, starts, t = [], [], 0.0
+CHV = os.path.join(os.path.dirname(os.path.normpath(ep)), os.path.basename(os.path.normpath(ep)).split("_")[0] + "_chapters")   # npr. episodes/e03_chapters          # najave poglavlja ("Chapter one: The Warning."), redom po poglavljima
+ch_say, nch = {}, 0
 for i, sc in enumerate(S["scenes"]):
     a = dec(os.path.join(ep, "voice", f"scene_{i:03d}.flac"))
-    gap = 0.0 if i == 0 else (0.95 if PLAN[i] and PLAN[i][0]["type"] == "chapter" else 0.45)
+    is_ch = bool(PLAN[i]) and PLAN[i][0]["type"] == "chapter"
+    cf = os.path.join(CHV, "voice", f"scene_{nch:03d}.flac") if is_ch else None
+    if is_ch and os.path.exists(cf):              # pauza, najava, pauza, pa tekst scene
+        nch += 1
+        parts.append(np.zeros(int(0.7 * SR), np.float32)); t += 0.7
+        ch_say[i] = t; c = dec(cf); parts.append(c); t += len(c) / SR
+        gap = 0.9
+    else:
+        nch += is_ch
+        gap = 0.0 if i == 0 else ((0.95 if os.environ.get("CH_SHORT") else 1.4) if is_ch else 0.45)
     parts.append(np.zeros(int(gap * SR), np.float32)); t += gap
     starts.append(t); parts.append(a); t += len(a) / SR
 total = t
@@ -114,7 +125,14 @@ for i, shotlist in enumerate(PLAN):
         sh = dict(sh)
         k = find(i, sh["at"]) if sh.get("at") else None
         t0 = ws[k]["s"] - 0.12 if k is not None else (s0 - (0.45 if i else 0))
+        if sh["type"] == "chapter" and i in ch_say: t0 = ch_say[i] - 0.35   # kartica se pojavi tik pre najave
         sh["from"] = fr(max(0, t0)); st.append(sh)
+    if st and st[0]["type"] == "chapter" and not os.environ.get("CH_SHORT"):   # poglavlje mora da se vidi: najmanje 4 s na ekranu
+        lo = st[0]["from"] + fr(4.0)
+        if len(st) > 1 and st[1]["from"] > st[0]["from"] + fr(4.6):   # ni predugo (3-4 s): sledeći kadar ulazi na 4.2 s
+            st[1]["from"] = st[0]["from"] + fr(4.2)
+        for sh in st[1:]:
+            sh["from"] = max(sh["from"], lo); lo = sh["from"] + fr(1.0)
     for j, sh in enumerate(st):
         nxt = st[j + 1]["from"] if j + 1 < len(st) else None
         sh["to"] = (nxt + 3) if nxt is not None else None   # minimalni preklop: bez mešanja teksta dva kadra

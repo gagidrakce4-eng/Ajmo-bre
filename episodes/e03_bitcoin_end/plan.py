@@ -20,7 +20,8 @@ CG = "Daily price · CoinGecko"
 
 PLAN = [
     # 1 HOOK
-    [CHART(None, YEAR, YXT, title="BITCOIN PRICE", sub="Last 12 months · " + CG, drawCue="almost a third", min=40000, max=100000),
+    [P(None, "open_nasdaq.jpg", lines=["THIS IS THE END", R("OF BITCOIN"), {"t": "OR IS IT?", "d": 42}], size=110, label="NASDAQ, NEW YORK", credit="Photo: Wikimedia Commons, CC BY 2.0"),
+     CHART("it lost", YEAR, YXT, title="BITCOIN PRICE", sub="Last 12 months · " + CG, drawCue="value.", min=40000, max=100000),
      K("And it wasn't", "NOT A HACK.", "NOT A SCANDAL.", R("NOT WALL STREET."), bg="wallst.jpg")],
     # 2
     [P(None, "prince.jpg", "left", "MATTHEW PRINCE", "CEO, Cloudflare · " + WC, lines=["ONE", R("SENTENCE")]),
