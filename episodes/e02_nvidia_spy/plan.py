@@ -63,8 +63,8 @@ def DV(at, stamp, stampCue=None, note="ILLUSTRATION · GENERIC DEVICES"):
     return dict(type="devices", at=at, imgs=[I("smartphone.jpg"), I("laptop.jpg")], stamp=stamp, stampCue=stampCue, note=note)
 
 
-def DS(at, name, rows, stamp=None, kicker="PROOF MODE FILE", photoNote="NO VERIFIED PUBLIC PHOTO", bg=None):
-    return dict(type="dossier", at=at, name=name, rows=rows, stamp=stamp, kicker=kicker, photoNote=photoNote, bg=I(bg) if bg else None)
+def DS(at, name, rows, stamp=None, kicker="PROOF MODE FILE", photoNote="", bg=None, img="alice.jpg"):
+    return dict(type="dossier", at=at, name=name, rows=rows, stamp=stamp, kicker=kicker, photoNote=photoNote, bg=I(bg) if bg else None, img=I(img) if img else None)
 
 
 TEC = dict(site="techpolicy.press", page="Transcript: Senate Banking hearing, Dec 3")
