@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {Main} from './Main';
 import {Thumb} from './Thumb';
+import {Doc} from './Doc';
 import {Sample} from './Sample';
 import {TL} from './types';
 
@@ -13,7 +14,10 @@ export const Root: React.FC = () => (
     defaultProps={{tl: demo}}
     calculateMetadata={({props}: any) => ({durationInFrames: props.tl.durationInFrames, fps: props.tl.fps})} />
     <Composition id="Thumb" component={Thumb as any} width={1280} height={720} fps={30} durationInFrames={1} defaultProps={{}} />
-    <Composition id="Sample" component={Sample as any} width={1920} height={1080} fps={30} durationInFrames={210}
+    <Composition id="Doc" component={Doc as any} width={1920} height={1080} fps={30} durationInFrames={300}
+        defaultProps={{fps: 30, dur: 300, words: [], groups: [], shots: [], robots: []}}
+        calculateMetadata={({props}: any) => ({durationInFrames: props.dur})} />
+      <Composition id="Sample" component={Sample as any} width={1920} height={1080} fps={30} durationInFrames={210}
       defaultProps={{words: [], snap: {w: 1, h: 1, marks: []}, dur: 7}}
       calculateMetadata={({props}: any) => ({durationInFrames: Math.round(props.dur * 30)})} />
   </>
