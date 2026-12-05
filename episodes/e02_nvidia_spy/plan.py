@@ -70,7 +70,7 @@ PLAN = [
     # 13
     [P(None, "srv4.jpg", lines=[L("RENTING OUT"), L("AI POWER", "computing", "green")], label="DATA CENTER (FILE PHOTO)"),
      P("Its biggest customer", "alibaba.jpg", "left", "ALIBABA", "Xixi campus, Hangzhou · " + WC, lines=[L("BIGGEST"), L("CUSTOMER:", "customer"), L("ALIBABA", "Alibaba", "red")]),
-     TL("And in October", [("OCT 2023", "Change in ownership", None, "change"), ("+4 DAYS", "Official Nvidia Cloud Partner", "green", "official")], title="FOUR DAYS")],
+     SN("And in October", "s_partner", "four days", "Cloud Partner.", bg="nvidia_hq.jpg")],
     # 14
     [TALK(None, CARD("The Wall Street Journal", WSJ, "Wall", "introduced", "Alice was introduced to Jensen by her own husband.", kicker="Reported", plain=True, hl=["husband."]),
           CARD("Kang Wei", None, "Kang", "known", "Chinese businessman. Known to Jensen for a decade.", kicker="Her husband", c="red", plain=True)),
@@ -135,7 +135,7 @@ PLAN = [
      TL("from the spring", [("SPRING 2025", "Contact with an MSS officer begins", "red", "spring"), ("FALL 2026", "Contact reported until", "red", "fall")], title="ACCORDING TO U.S. INTELLIGENCE"),
      SN("The officials did not", "s_dispute", "did not", "agency.", bg="mss.png")],
     # 28
-    [COL(None, CI("logo_nyt.png", "Times", label="THE TIMES"), CI("logo_wsj.png", "Journal", label="THE JOURNAL"), title="HER HUSBAND, KANG WEI"),
+    [COL(None, CI("logo_nyt.png", "Times", label="THE TIMES", ar=0.3, pos="50% 50%", w=760), CI("logo_wsj.png", "Journal", label="THE JOURNAL", ar=0.3, pos="50% 50%", w=760), title="HER HUSBAND, KANG WEI"),
      SN("was described", "s_kangmss", "was described", "ministry.", bg="mss.png", tag="The New York Times & The Wall Street Journal")],
     # 29
     [K(None, L("SOMETHING"), L("EVEN BIGGER", "bigger", "red"), bg="beijing.jpg", lt=LT("The New York Times", "Reporting", "Times")),
@@ -193,7 +193,7 @@ PLAN = [
      K("He said the company", L("DECIDED", "decided"), L("NOT TO HIRE HER", "hire", "green"), size=130, sub="Jensen Huang, Senate testimony")],
     # 42
     [K(None, L("THINK ABOUT"), L("THAT", "that", "red"), size=150),
-     FL("A woman whose", [("MEGASPEED", "Under U.S. investigation", "srv4.jpg", "red"), ("ALICE HUANG", "Asks for a job", "alice.jpg"), ("NVIDIA", "Representing it in China", "nvidia_hq.jpg")])],
+     P("A woman whose", "alice.jpg", "left", "ALICE HUANG", None, lines=[L("UNDER INVESTIGATION", "investigation", "red"), L("ASKING FOR A JOB", "asking"), L("AT NVIDIA", "representing", "green")], pos="50% 25%")],
     # 43 CH7
     [CH("CHAPTER 7", "THE SHOWDOWN", "dirksen.jpg"),
      P("for nearly four", "senate1.jpg", lines=[L("SENATE BANKING"), L("NEARLY 4 HOURS", "four", "green")], label="SENATE HEARING ROOM (FILE PHOTO)"),
@@ -249,7 +249,7 @@ PLAN = [
      GR("The Justice Department", [("doj.png", "CRIMINAL INQUIRY", "Justice Department", "Justice"), ("bonta.jpg", "SUBPOENA", "California's attorney general", "California's"),
                                     ("warren.jpg", "CRIMINAL REFERRAL?", "Sen. Elizabeth Warren", "Warren")])],
     # 57
-    [TL(None, [("NOV 12", "Forced out as Nvidia CEO", "red", "forced"), ("NOV 23", "Back as CEO", "green", "back")], title="11 DAYS"),
+    [COL(None, CI("s_resign", "forced", label="FORCED OUT"), CI("s_reinstate", "back", label="11 DAYS LATER")),
      P("after the President", "trump.jpg", "right", "PRESIDENT DONALD TRUMP", "Official portrait", lines=[L("THE PRESIDENT"), L("PUSHED THE BOARD", "pushed", "green")]),
      MAPV("Alice Huang is banned", [(112, 14, 2.8)], title="BANNED", hl=[("Taiwan", "Taiwan", "red")],
           pins=[PIN("Singapore", SG, "Singapore", "red", "Banned"), PIN("Taiwan", [121, 23.7], "Taiwan", "red", "Banned")]),
@@ -270,3 +270,22 @@ PLAN = [
           CARD("Theory #2", "jhg2.jpg", "Or is", "witch", "The biggest witch hunt in tech history.", kicker="A setup?", plain=True)),
      K("Tell me", L("WHAT DO"), L("YOU THINK?", "comments", "green"), size=150, sub="Tell me in the comments")],
 ]
+
+
+# Korisnik 2026-12-05: "što manje AI kartica" -> tekst ide preko PRAVE fotografije (ne preko zamućene pozadine).
+# Svaki kinetic kadar postaje fotografija preko celog ekrana sa istim linijama (na reč); podnaslov ide u natpis dole levo.
+_NOBG = {42: "alice.jpg", 49: "capitol.jpg", 52: "zgc.jpg", 54: "port_sg.jpg", 41: "nvidia_hq.jpg", 61: "beijing.jpg"}
+for _i, _sc in enumerate(PLAN):
+    for _j, _sh in enumerate(_sc):
+        if _sh["type"] != "kinetic":
+            continue
+        _bg = _sh.get("bg") or (I(_NOBG[_i]) if _i in _NOBG else None)
+        if not _bg:
+            continue
+        _new = dict(type="photo", at=_sh["at"], src=_bg, layout="full", lines=_sh["lines"], size=min(_sh.get("size") or 120, 130),
+                    move=["out", "left", "right", "in"][(_i + _j) % 4], label=None, credit=None, textTop=280)
+        if _sh.get("sub"):
+            _new["lt"] = {"name": _sh["sub"]}
+        if _sh.get("lt"):
+            _new["lt"] = _sh["lt"]
+        _sc[_j] = _new

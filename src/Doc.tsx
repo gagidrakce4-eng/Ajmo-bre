@@ -125,13 +125,12 @@ const Credit: React.FC<{label?: string; credit?: string}> = ({label, credit}) =>
 
 const PhotoShot: React.FC<{s: Shot}> = ({s}) => {
   const {f, opacity, dx, blur} = useIO(s.from, s.to);
-  const kb = interpolate(f, [s.from, s.to], [1.03, 1.12], cl);
+  const kb = interpolate(f, [s.from, s.to], [1.02, 1.07], cl);
   const pos = s.pos ?? '50% 30%';
   const layout = s.layout ?? 'full';
   // kretanje kamere po fotografiji: in (podrazumevano), out, left, right, up, down
   const mp = interpolate(f, [s.from, s.to], [0, 1], {...cl, easing: Easing.inOut(Easing.sin)});
-  const mv = s.move === 'out' ? `scale(${1.16 - 0.12 * mp})` : s.move === 'left' ? `scale(1.14) translateX(${(0.5 - mp) * 5}%)` : s.move === 'right' ? `scale(1.14) translateX(${(mp - 0.5) * 5}%)`
-    : s.move === 'up' ? `scale(1.14) translateY(${(0.5 - mp) * 5}%)` : s.move === 'down' ? `scale(1.14) translateY(${(mp - 0.5) * 5}%)` : `scale(${kb})`;
+  const mv = `scale(${1.02 + 0.05 * mp})`;   // samo lagani zoom in (bez panovanja)
   if (layout === 'full') {
     return <AbsoluteFill style={{opacity}}>
       <AbsoluteFill style={{overflow: 'hidden'}}>
@@ -176,7 +175,7 @@ const SnapShot: React.FC<{s: Shot}> = ({s}) => {
   const marks: Mark[] = s.marks ?? [];
   const total = marks.reduce((a, m) => a + m.w, 0);
   const p = interpolate(f, [s.markFrom, s.markTo], [0, total], {...cl, easing: Easing.inOut(Easing.quad)});
-  const push = interpolate(f, [s.from, s.to], [1.0, 1.07], cl);
+  const push = interpolate(f, [s.from, s.to], [1.0, 1.02], cl);
   const my = marks.length ? (marks[0].y + marks[marks.length - 1].y + marks[marks.length - 1].h) / 2 * sc : hImg / 2;
   const top = Math.max(60, 470 - hImg / 2 - 30);
   let acc = 0;
@@ -536,7 +535,7 @@ const TalkCard: React.FC<{c: Card; x: number; w: number; dim: number; from: numb
           <div style={{fontWeight: 900, fontSize: single ? 66 : 50, lineHeight: 1.02, color: D.white, letterSpacing: -1, marginTop: 6}}>{c.name}</div>
           {c.role && <div style={{fontWeight: 600, fontSize: single ? 27 : 23, color: D.muted, marginTop: 8, lineHeight: 1.2}}>{c.role}</div>}
           {!said && hasQ && <div style={{display: 'flex', gap: 9, marginTop: 18}}>{[0, 1, 2].map((d) =>
-            <span key={d} style={{width: 12, height: 12, borderRadius: 6, background: D.white, opacity: 0.25 + 0.6 * Math.max(0, Math.sin((f - a) / 4 - d * 0.9))}} />)}</div>}
+            <span key={d} style={{width: 12, height: 12, borderRadius: 6, background: D.white, opacity: 0.45}} />)}</div>}
         </div>
       </div>
       <div style={{position: 'relative', flex: 1, padding: '26px 38px 30px'}}>
@@ -544,7 +543,7 @@ const TalkCard: React.FC<{c: Card; x: number; w: number; dim: number; from: numb
         {hasQ && c.plain && <div style={{width: 70, height: 6, background: acc, opacity: said ? 1 : 0.35, marginTop: 14, marginBottom: 26}} />}
         {hasQ && sk > 0 && <div style={{position: 'absolute', left: 38, right: 38, top: 86, opacity: sk}}>
           {[0.94, 0.8, 0.56].map((wd, q) => <div key={q} style={{height: fs * 0.5, width: `${wd * 100}%`, marginBottom: fs * 0.45, borderRadius: 8,
-            background: `linear-gradient(90deg, rgba(255,255,255,0.05) ${((f * 3 + q * 40) % 200) - 60}%, rgba(255,255,255,0.13) ${((f * 3 + q * 40) % 200) - 30}%, rgba(255,255,255,0.05) ${(f * 3 + q * 40) % 200}%)`}} />)}
+            background: 'rgba(255,255,255,0.08)'}} />)}
         </div>}
         {said && <div style={{fontFamily: D.font, fontWeight: 800, fontSize: fs, lineHeight: 1.2, color: D.white, marginTop: 6}}>
           {words.map((wd, i) => { const q = Math.max(0, Math.min(1, rev - i));
@@ -592,7 +591,7 @@ const MapShot: React.FC<{s: Shot}> = ({s}) => {
     const p = interpolate(f, [t0, t0 + 40], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
     lon += (v.c[0] - lon) * p; lat += (v.c[1] - lat) * p; lz += (Math.log(v.z) - lz) * p;
   });
-  const z = Math.exp(lz) * interpolate(f, [s.from, s.to], [1, 1.05], cl);
+  const z = Math.exp(lz);
   const proj = geoMercator().rotate([-lon, 0]).center([0, lat]).scale(305 * z).translate([960, 450]);
   const path = geoPath(proj);
   const feats = z > 2.5 ? W50 : W110;
@@ -642,10 +641,8 @@ const MapShot: React.FC<{s: Shot}> = ({s}) => {
       if (f < t) return null;
       const [x, y] = proj(pn.ll) as [number, number];
       const col = pn.c === 'green' ? D.green : pn.c === 'white' ? D.white : D.red;
-      const ring = ((f - t) % 40) / 40;
       const lx = pn.lx ?? 26, ly = pn.ly ?? -34;
       return <React.Fragment key={`p${i}`}>
-        <div style={{position: 'absolute', left: x - 40 * ring, top: y - 40 * ring, width: 80 * ring, height: 80 * ring, borderRadius: '50%', border: `3px solid ${col}`, opacity: (1 - ring) * 0.8}} />
         <div style={{position: 'absolute', left: x - 11, top: y - 11, width: 22, height: 22, borderRadius: 11, background: col, border: '4px solid #fff', transform: `scale(${q})`, boxShadow: '0 4px 16px rgba(0,0,0,0.6)'}} />
         <div style={{position: 'absolute', left: lx >= 0 ? x + lx : undefined, right: lx < 0 ? 1920 - x - lx : undefined, top: y + ly, opacity: Math.min(1, q),
           transform: `translateY(${(1 - Math.min(1, q)) * 10}px)`, display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(10,11,13,0.88)', padding: pn.img ? '8px 18px 8px 8px' : '8px 18px',
@@ -714,7 +711,6 @@ const FocusShot: React.FC<{s: Shot}> = ({s}) => {
     cx += (st.x + st.w / 2 - cx) * p; cy += (st.y + st.h / 2 - cy) * p; sc = sc * Math.pow(tsc / sc, p);
     if (p > 0) { cur = i; arr = p; }
   });
-  sc *= interpolate(f, [s.from, s.to], [1, 1.04], cl);
   const tx = 960 - cx * iw * sc, ty = 450 - cy * ih * sc;
   const st = cur >= 0 ? steps[cur] : null;
   const q = interpolate(arr, [0.75, 1], [0, 1], cl);
@@ -790,7 +786,7 @@ const PanelsShot: React.FC<{s: Shot}> = ({s}) => {
       const t = i === 0 ? Math.min(isN(it.inAt) ? it.inAt - 3 : s.from, s.from + 2) : isN(it.inAt) ? it.inAt - 3 : s.from + i * 8;
       const q = interpolate(f, [t, t + 16], [0, 1], {...cl, easing: snappy});
       if (f < t) return null;
-      const kb = interpolate(f, [t, s.to], [1.12, 1.02], cl);
+      const kb = interpolate(f, [t, s.to], [1.02, 1.07], cl);
       return <div key={i} style={{position: 'absolute', left: i * w, top: 0, width: w + 1, height: 1080, overflow: 'hidden',
         clipPath: i % 2 ? `inset(${(1 - q) * 100}% 0 0 0)` : `inset(0 0 ${(1 - q) * 100}% 0)`, borderRight: '4px solid #0A0B0D'}}>
         <Img src={img(it.img)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: it.pos ?? '50% 35%', transform: `scale(${kb})`, filter: 'saturate(0.85) contrast(1.06)'}} />
@@ -839,7 +835,7 @@ const ShotWrap: React.FC<{s: Shot; children: React.ReactNode}> = ({s, children})
   const i = interpolate(f, [s.from, s.from + 14], [0, 1], {...cl, easing: ease});
   const o = outCover ? 0 : interpolate(f, [s.to - 9, s.to], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
   let sc = 1, ty = 0, tx = 0;
-  if (tr === 'zoom') sc *= 1 + (1 - i) * 0.14 - o * 0.08;
+  if (tr === 'zoom') sc *= 1 + (1 - i) * 0.05;
   if (tr === 'up') ty = (1 - i) * 90 - o * 90;
   let filt: string | undefined; let gx = 0; let clip: string | undefined;
   if (tr === 'glitch') {   // kratko (8 fr) RGB razdvajanje na ulazu, posle potpuno mirno
@@ -862,7 +858,7 @@ const ShotWrap: React.FC<{s: Shot; children: React.ReactNode}> = ({s, children})
   if (s.pull) sc *= interpolate(f, [s.pull, s.pull + 30], [1, 0.86], {...cl, easing: Easing.inOut(Easing.cubic)});
   // glatki zum kroz ceo kadar (korisnik 2026-12-05: "taktovi" od 3.5% su izgledali kao seckanje -> više nikad stepenasto).
   const nb = ((s.beats as number[] | undefined) ?? []).length;
-  if (!['map', 'focus', 'talk', 'collage'].includes(s.type)) sc *= interpolate(f, [s.from, s.to], [1, 1 + Math.min(0.08, 0.03 + 0.01 * nb)], {...cl, easing: Easing.inOut(Easing.sin)});
+  void nb;   // korisnik 2026-12-05: BEZ zuma celog kadra i bez pulsiranja; tekst stoji fiksno, lagani zoom in samo na fotografiji
   return <VarCtx.Provider value={tr}><OutCtx.Provider value={s.trOut}>
     <AbsoluteFill style={{transform: `translate(${gx + tx}px, ${ty}px) scale(${sc})`, transformOrigin: s.origin ?? '50% 45%', filter: filt, clipPath: clip}}>
       {cover && <DocBackground />}
