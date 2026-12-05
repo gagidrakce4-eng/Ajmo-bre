@@ -66,4 +66,13 @@ def scene_els(sc, words, t0, si, warns):
                     v = cue(it["at"], last + 0.4, last)
                     it["at"] = round(v * FPS); last = v
         els.append(e)
+    # bez praznog ekrana: prvi glavni element se pojavljuje najkasnije ~1 s posle početka scene
+    mains = [e for e in els if e["t"] not in ("punch", "mascot") and not (e["t"] == "stamp" and "on" in e)]
+    if mains:
+        first = min(mains, key=lambda e: e["at"])
+        new = round((t0 + 0.25) * FPS)
+        if first["at"] > round((t0 + 1.0) * FPS):
+            first["at"] = new
+            if first["t"] in ("icons", "timeline") and first.get("items") and first["items"][0].get("at", 0) > new:
+                first["items"][0]["at"] = new
     return els
