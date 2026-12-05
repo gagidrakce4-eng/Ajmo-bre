@@ -1,0 +1,1207 @@
+{
+ "sr": 24000,
+ "scenes": [
+  {
+   "file": "scene_000.flac",
+   "dur": 8.337,
+   "beats": [
+    {
+     "text": "Did she get inside the phone of the most powerful man in artificial intelligence?",
+     "start": 0.0,
+     "end": 4.125
+    },
+    {
+     "text": "And is China now building its own Nvidia, with what she found?",
+     "start": 4.675,
+     "end": 8.137
+    }
+   ]
+  },
+  {
+   "file": "scene_001.flac",
+   "dur": 8.913,
+   "beats": [
+    {
+     "text": "This is Jensen Huang. The man in the leather jacket who runs Nvidia, the company whose chips power almost every serious AI system on Earth.",
+     "start": 0.0,
+     "end": 8.713
+    }
+   ]
+  },
+  {
+   "file": "scene_002.flac",
+   "dur": 13.565,
+   "beats": [
+    {
+     "text": "And this is Alice Huang, who is not related to him.",
+     "start": 0.0,
+     "end": 2.627
+    },
+    {
+     "text": "A Chinese executive whose company bought billions of dollars of Nvidia hardware.",
+     "start": 2.827,
+     "end": 6.741
+    },
+    {
+     "text": "According to The New York Times, American officials suspected she had been recruited by China's Ministry of State Security.",
+     "start": 6.941,
+     "end": 13.365
+    }
+   ]
+  },
+  {
+   "file": "scene_003.flac",
+   "dur": 11.735,
+   "beats": [
+    {
+     "text": "The two had an affair.",
+     "start": 0.0,
+     "end": 1.189
+    },
+    {
+     "text": "And according to a congressional committee, at least once she had unmonitored access to his smartphone and his computer, in China, while they held secret Nvidia business information.",
+     "start": 1.739,
+     "end": 11.535
+    }
+   ]
+  },
+  {
+   "file": "scene_004.flac",
+   "dur": 9.389,
+   "beats": [
+    {
+     "text": "Now China's biggest tech companies are moving billions of dollars away from Nvidia, toward chips built at home.",
+     "start": 0.0,
+     "end": 5.477
+    },
+    {
+     "text": "A lot of people online do not think that is a coincidence.",
+     "start": 6.027,
+     "end": 9.189
+    }
+   ]
+  },
+  {
+   "file": "scene_005.flac",
+   "dur": 6.303,
+   "beats": [
+    {
+     "text": "So did the secrets of the world's most valuable chip company end up in Beijing?",
+     "start": 0.0,
+     "end": 4.224
+    },
+    {
+     "text": "Let's find out.",
+     "start": 5.174,
+     "end": 6.103
+    }
+   ]
+  },
+  {
+   "file": "scene_006.flac",
+   "dur": 11.937,
+   "beats": [
+    {
+     "text": "To understand why this matters, you need to understand what Nvidia has become.",
+     "start": 0.0,
+     "end": 4.291
+    },
+    {
+     "text": "In 1993, three engineers sat in a Denny's in San Jose, and sketched out a company that would make graphics chips for video games.",
+     "start": 4.491,
+     "end": 11.737
+    }
+   ]
+  },
+  {
+   "file": "scene_007.flac",
+   "dur": 12.306,
+   "beats": [
+    {
+     "text": "Those chips were built to do thousands of tiny calculations at the same time.",
+     "start": 0.0,
+     "end": 3.837
+    },
+    {
+     "text": "That turned out to be exactly what artificial intelligence needs.",
+     "start": 4.037,
+     "end": 7.507
+    },
+    {
+     "text": "When the AI boom arrived, Nvidia was the only company ready for it.",
+     "start": 8.057,
+     "end": 12.106
+    }
+   ]
+  },
+  {
+   "file": "scene_008.flac",
+   "dur": 13.169,
+   "beats": [
+    {
+     "text": "Its GPUs, and the software around them, became the engine of the entire industry.",
+     "start": 0.0,
+     "end": 5.72
+    },
+    {
+     "text": "Chatbots, self-driving cars, and the giant data centers being built across the planet.",
+     "start": 5.92,
+     "end": 10.667
+    },
+    {
+     "text": "Almost all of it runs on Nvidia.",
+     "start": 10.867,
+     "end": 12.969
+    }
+   ]
+  },
+  {
+   "file": "scene_009.flac",
+   "dur": 12.423,
+   "beats": [
+    {
+     "text": "By October 2026, Nvidia was one of the most valuable companies in history.",
+     "start": 0.0,
+     "end": 5.137
+    },
+    {
+     "text": "And because whoever has the best chips wins the AI race, those chips became a matter of national security.",
+     "start": 5.337,
+     "end": 12.223
+    }
+   ]
+  },
+  {
+   "file": "scene_010.flac",
+   "dur": 12.274,
+   "beats": [
+    {
+     "text": "Washington banned the export of its most advanced chips to China.",
+     "start": 0.0,
+     "end": 4.055
+    },
+    {
+     "text": "And at the center of it all stood one man, who had argued again and again against those very restrictions. Jensen Huang.",
+     "start": 4.605,
+     "end": 12.074
+    }
+   ]
+  },
+  {
+   "file": "scene_011.flac",
+   "dur": 11.547,
+   "beats": [
+    {
+     "text": "So who is Alice Huang?",
+     "start": 0.0,
+     "end": 1.498
+    },
+    {
+     "text": "She was born in Hunan province in 1982.",
+     "start": 1.698,
+     "end": 4.622
+    },
+    {
+     "text": "Reporters describe her as a dealmaker with formidable networking skills, the kind of person who turns a dinner into a contract.",
+     "start": 4.822,
+     "end": 11.347
+    }
+   ]
+  },
+  {
+   "file": "scene_012.flac",
+   "dur": 9.946,
+   "beats": [
+    {
+     "text": "In early 2023, she and a group of investors took over a small Singapore company that used to belong to a Chinese video game firm.",
+     "start": 0.0,
+     "end": 7.433
+    },
+    {
+     "text": "They renamed it Megaspeed.",
+     "start": 7.983,
+     "end": 9.746
+    }
+   ]
+  },
+  {
+   "file": "scene_013.flac",
+   "dur": 14.759,
+   "beats": [
+    {
+     "text": "Megaspeed rented out AI computing power.",
+     "start": 0.0,
+     "end": 2.38
+    },
+    {
+     "text": "Its biggest customer, according to reporting, was the Chinese giant Alibaba.",
+     "start": 2.58,
+     "end": 6.86
+    },
+    {
+     "text": "And in October 2023, just four days after a change in ownership, Megaspeed became an official Nvidia Cloud Partner.",
+     "start": 7.41,
+     "end": 14.559
+    }
+   ]
+  },
+  {
+   "file": "scene_014.flac",
+   "dur": 12.066,
+   "beats": [
+    {
+     "text": "According to The Wall Street Journal, Alice was introduced to Jensen by her own husband, a Chinese businessman named Kang Wei, whom Jensen had known for a decade.",
+     "start": 0.0,
+     "end": 8.627
+    },
+    {
+     "text": "The Journal reported that Kang appeared to accept the relationship.",
+     "start": 8.827,
+     "end": 11.866
+    }
+   ]
+  },
+  {
+   "file": "scene_015.flac",
+   "dur": 12.436,
+   "beats": [
+    {
+     "text": "In December 2023, the two were photographed together at a restaurant in Singapore.",
+     "start": 0.0,
+     "end": 4.724
+    },
+    {
+     "text": "In June 2024, they were seen together again.",
+     "start": 4.924,
+     "end": 8.084
+    },
+    {
+     "text": "And in May 2025, they left a group dinner in Taipei in the same car.",
+     "start": 8.284,
+     "end": 12.236
+    }
+   ]
+  },
+  {
+   "file": "scene_016.flac",
+   "dur": 9.1,
+   "beats": [
+    {
+     "text": "According to The New York Times, when Alice and her husband pitched investors in Shanghai on their AI business, they claimed that Jensen Huang would guarantee them a supply of chips.",
+     "start": 0.0,
+     "end": 8.9
+    }
+   ]
+  },
+  {
+   "file": "scene_017.flac",
+   "dur": 6.259,
+   "beats": [
+    {
+     "text": "Jensen says he never believed she was a spy.",
+     "start": 0.0,
+     "end": 2.485
+    },
+    {
+     "text": "But by then, American intelligence was already watching her.",
+     "start": 3.035,
+     "end": 6.059
+    }
+   ]
+  },
+  {
+   "file": "scene_018.flac",
+   "dur": 13.404,
+   "beats": [
+    {
+     "text": "On December first, Reuters published an investigation based on internal Megaspeed records.",
+     "start": 0.0,
+     "end": 5.261
+    },
+    {
+     "text": "One hundred and ten contract approvals.",
+     "start": 5.461,
+     "end": 7.453
+    },
+    {
+     "text": "Thirteen point three billion dollars in deals for Nvidia hardware that America restricts for China.",
+     "start": 8.003,
+     "end": 13.204
+    }
+   ]
+  },
+  {
+   "file": "scene_019.flac",
+   "dur": 16.564,
+   "beats": [
+    {
+     "text": "The biggest single line was a two point one billion dollar deposit from Apex Enterprise Solutions, a Singapore subsidiary of Alibaba, for six hundred and fifteen computing systems.",
+     "start": 0.0,
+     "end": 10.093
+    },
+    {
+     "text": "Another order, worth one and a half billion, was for systems built on Nvidia's newest Blackwell chips.",
+     "start": 10.293,
+     "end": 16.364
+    }
+   ]
+  },
+  {
+   "file": "scene_020.flac",
+   "dur": 13.812,
+   "beats": [
+    {
+     "text": "Here is the trick that made all of this possible.",
+     "start": 0.0,
+     "end": 2.588
+    },
+    {
+     "text": "A Chinese company does not need the chips to be in China.",
+     "start": 2.788,
+     "end": 6.135
+    },
+    {
+     "text": "It can simply rent them.",
+     "start": 6.335,
+     "end": 7.653
+    },
+    {
+     "text": "The servers sit in a data center in Malaysia, and the customer uses them from China, over the internet.",
+     "start": 8.203,
+     "end": 13.612
+    }
+   ]
+  },
+  {
+   "file": "scene_021.flac",
+   "dur": 8.486,
+   "beats": [
+    {
+     "text": "According to The New York Times, that is exactly what happened in Johor, Malaysia, where a Megaspeed subsidiary ran Nvidia chips for Alibaba.",
+     "start": 0.0,
+     "end": 8.286
+    }
+   ]
+  },
+  {
+   "file": "scene_022.flac",
+   "dur": 13.014,
+   "beats": [
+    {
+     "text": "But not everything stayed in Malaysia.",
+     "start": 0.0,
+     "end": 2.115
+    },
+    {
+     "text": "When an American official visited a Megaspeed data center in 2024, the Nvidia equipment was still packed in boxes.",
+     "start": 2.315,
+     "end": 9.087
+    },
+    {
+     "text": "As if it was passing through, instead of being installed.",
+     "start": 9.637,
+     "end": 12.814
+    }
+   ]
+  },
+  {
+   "file": "scene_023.flac",
+   "dur": 14.137,
+   "beats": [
+    {
+     "text": "And on the same day as the Reuters report, The New York Times found nearly four hundred servers with Nvidia chips at companies in China with ties to Alice Huang and her family.",
+     "start": 0.0,
+     "end": 8.607
+    },
+    {
+     "text": "Some of them had Blackwell chips, which America does not allow to be exported to China at all.",
+     "start": 8.807,
+     "end": 13.937
+    }
+   ]
+  },
+  {
+   "file": "scene_024.flac",
+   "dur": 12.583,
+   "beats": [
+    {
+     "text": "Reuters noted that its documents do not show the hardware reaching China, and Megaspeed says the reports are not supported by verifiable evidence.",
+     "start": 0.0,
+     "end": 7.359
+    },
+    {
+     "text": "But by now, Washington was not just watching the chips. It was watching her.",
+     "start": 7.909,
+     "end": 12.383
+    }
+   ]
+  },
+  {
+   "file": "scene_025.flac",
+   "dur": 13.642,
+   "beats": [
+    {
+     "text": "On October twenty ninth, The New York Times published the story that changed everything.",
+     "start": 0.0,
+     "end": 4.163
+    },
+    {
+     "text": "American officials, it reported, had concluded that Alice Huang was a Chinese intelligence asset.",
+     "start": 4.363,
+     "end": 10.037
+    },
+    {
+     "text": "And surveillance of her had revealed her relationship with Jensen Huang.",
+     "start": 10.237,
+     "end": 13.442
+    }
+   ]
+  },
+  {
+   "file": "scene_026.flac",
+   "dur": 19.053,
+   "beats": [
+    {
+     "text": "Then came the details. A classified memo, written by Secretary of State Marco Rubio in March, warned top officials about the relationship.",
+     "start": 0.0,
+     "end": 8.484
+    },
+    {
+     "text": "A few weeks later, Jensen Huang flew to China with the President.",
+     "start": 9.034,
+     "end": 12.229
+    },
+    {
+     "text": "According to the Times, Rubio even briefed the President about it on Air Force One.",
+     "start": 12.429,
+     "end": 16.943
+    },
+    {
+     "text": "The White House disputed that account.",
+     "start": 17.143,
+     "end": 18.853
+    }
+   ]
+  },
+  {
+   "file": "scene_027.flac",
+   "dur": 16.57,
+   "beats": [
+    {
+     "text": "According to the Times, American intelligence officials later told Congress that Alice had been in contact with an officer of China's Ministry of State Security, from the spring of 2025 until the fall of 2026.",
+     "start": 0.0,
+     "end": 11.782
+    },
+    {
+     "text": "The officials did not dispute that she passed intelligence back to the agency.",
+     "start": 12.332,
+     "end": 16.37
+    }
+   ]
+  },
+  {
+   "file": "scene_028.flac",
+   "dur": 6.476,
+   "beats": [
+    {
+     "text": "Her husband, according to briefers cited by both the Times and the Journal, was described as an asset of the same ministry.",
+     "start": 0.0,
+     "end": 6.276
+    }
+   ]
+  },
+  {
+   "file": "scene_029.flac",
+   "dur": 12.43,
+   "beats": [
+    {
+     "text": "And the Times reported something even bigger.",
+     "start": 0.0,
+     "end": 2.142
+    },
+    {
+     "text": "For at least two years, China's Ministry of State Security had been running a campaign to get advanced AI chips into China, and to collect intelligence on the chip industry itself.",
+     "start": 2.342,
+     "end": 12.23
+    }
+   ]
+  },
+  {
+   "file": "scene_030.flac",
+   "dur": 11.763,
+   "beats": [
+    {
+     "text": "China called the reports groundless speculation, and an attempt to smear China.",
+     "start": 0.0,
+     "end": 4.803
+    },
+    {
+     "text": "The FBI reportedly found that the intelligence did not prove she was an asset.",
+     "start": 5.003,
+     "end": 9.045
+    },
+    {
+     "text": "The CIA left the door open.",
+     "start": 9.595,
+     "end": 11.563
+    }
+   ]
+  },
+  {
+   "file": "scene_031.flac",
+   "dur": 10.436,
+   "beats": [
+    {
+     "text": "But the internet had already made up its mind.",
+     "start": 0.0,
+     "end": 2.382
+    },
+    {
+     "text": "Within days, the scandal was the number one trending topic on Weibo.",
+     "start": 2.583,
+     "end": 6.272
+    },
+    {
+     "text": "And one theory started spreading faster than any other.",
+     "start": 6.822,
+     "end": 10.236
+    }
+   ]
+  },
+  {
+   "file": "scene_032.flac",
+   "dur": 11.558,
+   "beats": [
+    {
+     "text": "The theory goes like this.",
+     "start": 0.0,
+     "end": 1.43
+    },
+    {
+     "text": "She did not need to steal a blueprint.",
+     "start": 1.63,
+     "end": 3.598
+    },
+    {
+     "text": "She only needed to be close.",
+     "start": 3.798,
+     "end": 5.645
+    },
+    {
+     "text": "Close enough to see the phone, the laptop, and the roadmap of what Nvidia is building next.",
+     "start": 6.195,
+     "end": 11.358
+    }
+   ]
+  },
+  {
+   "file": "scene_033.flac",
+   "dur": 14.362,
+   "beats": [
+    {
+     "text": "Because a company like Nvidia guards a lot more than chip designs.",
+     "start": 0.0,
+     "end": 3.578
+    },
+    {
+     "text": "Future products, factory partners, prices, which customers get chips first.",
+     "start": 3.778,
+     "end": 8.143
+    },
+    {
+     "text": "For a country trying to catch up, knowing where the leader is going is almost as good as having the map.",
+     "start": 8.693,
+     "end": 14.162
+    }
+   ]
+  },
+  {
+   "file": "scene_034.flac",
+   "dur": 18.611,
+   "beats": [
+    {
+     "text": "And here is the part that makes people nervous.",
+     "start": 0.0,
+     "end": 2.439
+    },
+    {
+     "text": "Right as all of this was happening, Reuters reported that Tencent, Alibaba and ByteDance were moving parts of their AI budgets toward Chinese chips.",
+     "start": 2.639,
+     "end": 11.111
+    },
+    {
+     "text": "A Bloomberg Intelligence survey found that Chinese companies plan to spend almost half of their AI chip budgets on homegrown hardware.",
+     "start": 11.311,
+     "end": 18.411
+    }
+   ]
+  },
+  {
+   "file": "scene_035.flac",
+   "dur": 15.172,
+   "beats": [
+    {
+     "text": "Huawei shipped more than eight hundred thousand AI chips in China last year.",
+     "start": 0.0,
+     "end": 3.894
+    },
+    {
+     "text": "Alibaba is designing its own.",
+     "start": 4.094,
+     "end": 5.968
+    },
+    {
+     "text": "Cambricon expects to sell half a million accelerators.",
+     "start": 6.168,
+     "end": 9.531
+    },
+    {
+     "text": "To believers of the theory, these are Nvidia copies, built with Nvidia's secrets.",
+     "start": 10.081,
+     "end": 14.972
+    }
+   ]
+  },
+  {
+   "file": "scene_036.flac",
+   "dur": 5.132,
+   "beats": [
+    {
+     "text": "So is any of it true?",
+     "start": 0.0,
+     "end": 1.542
+    },
+    {
+     "text": "Let's see what Jensen Huang said under oath.",
+     "start": 2.492,
+     "end": 4.932
+    }
+   ]
+  },
+  {
+   "file": "scene_037.flac",
+   "dur": 14.022,
+   "beats": [
+    {
+     "text": "On December first, Jensen sat in a closed room with members of Congress for about eleven hours.",
+     "start": 0.0,
+     "end": 5.459
+    },
+    {
+     "text": "In a prepared statement, he said he did not believe she was a Chinese intelligence asset or a spy, and that he never gave her sensitive or confidential information.",
+     "start": 5.659,
+     "end": 13.822
+    }
+   ]
+  },
+  {
+   "file": "scene_038.flac",
+   "dur": 13.656,
+   "beats": [
+    {
+     "text": "But the House Foreign Affairs Committee told a different story.",
+     "start": 0.0,
+     "end": 2.584
+    },
+    {
+     "text": "At least once, it said, Alice Huang had unmonitored access to his devices in China, including a smartphone and a PC, which held sensitive, nonpublic Nvidia business information.",
+     "start": 2.784,
+     "end": 13.456
+    }
+   ]
+  },
+  {
+   "file": "scene_039.flac",
+   "dur": 16.021,
+   "beats": [
+    {
+     "text": "The committee chairman, Brian Mast, called it a very willful blindness.",
+     "start": 0.0,
+     "end": 4.029
+    },
+    {
+     "text": "According to the committee, Jensen could not recall how many chips Nvidia sold to Megaspeed, what checks were done, or why the sales stopped.",
+     "start": 4.229,
+     "end": 11.934
+    },
+    {
+     "text": "He did not even recall whether he still had an active security clearance.",
+     "start": 12.134,
+     "end": 15.821
+    }
+   ]
+  },
+  {
+   "file": "scene_040.flac",
+   "dur": 12.948,
+   "beats": [
+    {
+     "text": "The next day, Nvidia's own general counsel, Tim Teter, testified.",
+     "start": 0.0,
+     "end": 3.858
+    },
+    {
+     "text": "Mast said his testimony absolutely contradicted what Jensen had told them.",
+     "start": 4.058,
+     "end": 8.153
+    },
+    {
+     "text": "And it revealed one more detail.",
+     "start": 8.703,
+     "end": 10.314
+    },
+    {
+     "text": "Alice Huang had wanted a job at Nvidia.",
+     "start": 10.514,
+     "end": 12.748
+    }
+   ]
+  },
+  {
+   "file": "scene_041.flac",
+   "dur": 12.858,
+   "beats": [
+    {
+     "text": "In the Senate, Jensen confirmed it.",
+     "start": 0.0,
+     "end": 2.071
+    },
+    {
+     "text": "He said she asked his team for a meeting about the kind of role she wanted, because she thought Nvidia's position in China really needed to be enhanced.",
+     "start": 2.271,
+     "end": 9.972
+    },
+    {
+     "text": "He said the company decided not to hire her.",
+     "start": 10.172,
+     "end": 12.658
+    }
+   ]
+  },
+  {
+   "file": "scene_042.flac",
+   "dur": 7.192,
+   "beats": [
+    {
+     "text": "Think about that for a second.",
+     "start": 0.0,
+     "end": 1.368
+    },
+    {
+     "text": "A woman whose company was under American investigation, asking for a job representing Nvidia in China.",
+     "start": 1.568,
+     "end": 6.992
+    }
+   ]
+  },
+  {
+   "file": "scene_043.flac",
+   "dur": 10.275,
+   "beats": [
+    {
+     "text": "On December third came the public showdown.",
+     "start": 0.0,
+     "end": 2.046
+    },
+    {
+     "text": "The Senate Banking Committee, for nearly four hours.",
+     "start": 2.246,
+     "end": 4.856
+    },
+    {
+     "text": "Chairman Tim Scott opened with one sentence.",
+     "start": 5.406,
+     "end": 7.795
+    },
+    {
+     "text": "Our national security was jeopardized.",
+     "start": 7.995,
+     "end": 10.075
+    }
+   ]
+  },
+  {
+   "file": "scene_044.flac",
+   "dur": 12.936,
+   "beats": [
+    {
+     "text": "Jensen was asked directly whether he had given Alice unsupervised access to his phone and his computer. He denied it.",
+     "start": 0.0,
+     "end": 6.642
+    },
+    {
+     "text": "Two days earlier, the House chairman had said Jensen admitted his devices had at times been left alone with her.",
+     "start": 7.192,
+     "end": 12.736
+    }
+   ]
+  },
+  {
+   "file": "scene_045.flac",
+   "dur": 14.812,
+   "beats": [
+    {
+     "text": "Then Senator Elizabeth Warren took her turn.",
+     "start": 0.0,
+     "end": 2.777
+    },
+    {
+     "text": "In 2025, Jensen had said there was no evidence of any chip diversion.",
+     "start": 2.977,
+     "end": 7.532
+    },
+    {
+     "text": "Now, under oath, he said this.",
+     "start": 8.082,
+     "end": 10.237
+    },
+    {
+     "text": "Regretfully, I do believe that computers are being smuggled with our chips in it.",
+     "start": 10.437,
+     "end": 14.612
+    }
+   ]
+  },
+  {
+   "file": "scene_046.flac",
+   "dur": 11.645,
+   "beats": [
+    {
+     "text": "Warren did not hold back.",
+     "start": 0.0,
+     "end": 1.432
+    },
+    {
+     "text": "She said he lied about chip smuggling, and lied about his affair with the suspected Chinese spy.",
+     "start": 1.632,
+     "end": 6.67
+    },
+    {
+     "text": "After the hearing, she said he demonstrably lied to Congress, and that this is a felony.",
+     "start": 6.87,
+     "end": 11.445
+    }
+   ]
+  },
+  {
+   "file": "scene_047.flac",
+   "dur": 5.831,
+   "beats": [
+    {
+     "text": "Jensen insisted his statements were truthful, and that he still believes Megaspeed did not divert chips to China.",
+     "start": 0.0,
+     "end": 5.631
+    }
+   ]
+  },
+  {
+   "file": "scene_048.flac",
+   "dur": 9.004,
+   "beats": [
+    {
+     "text": "Then Senator Catherine Cortez Masto asked why he never reported the relationship to the government.",
+     "start": 0.0,
+     "end": 5.113
+    },
+    {
+     "text": "His answer was simple. His attorneys told him he did not have to.",
+     "start": 5.313,
+     "end": 8.804
+    }
+   ]
+  },
+  {
+   "file": "scene_049.flac",
+   "dur": 8.9,
+   "beats": [
+    {
+     "text": "And Tim Scott summed up what Washington fears most about China.",
+     "start": 0.0,
+     "end": 3.513
+    },
+    {
+     "text": "First they let you in.",
+     "start": 3.713,
+     "end": 5.0
+    },
+    {
+     "text": "Then they copy your stuff.",
+     "start": 5.2,
+     "end": 6.789
+    },
+    {
+     "text": "And then, they replace you.",
+     "start": 6.989,
+     "end": 8.7
+    }
+   ]
+  },
+  {
+   "file": "scene_050.flac",
+   "dur": 10.475,
+   "beats": [
+    {
+     "text": "So is China copying Nvidia?",
+     "start": 0.0,
+     "end": 1.988
+    },
+    {
+     "text": "Here is where it gets complicated.",
+     "start": 2.188,
+     "end": 3.872
+    },
+    {
+     "text": "Huawei unveiled its Ascend 910 AI chip back in 2019, years before Jensen ever met Alice.",
+     "start": 4.072,
+     "end": 10.275
+    }
+   ]
+  },
+  {
+   "file": "scene_051.flac",
+   "dur": 14.678,
+   "beats": [
+    {
+     "text": "Building a competitive AI chip takes far more than a stolen file.",
+     "start": 0.0,
+     "end": 3.932
+    },
+    {
+     "text": "You need factories that can print transistors a few nanometers wide, high bandwidth memory, advanced packaging, software, and thousands of engineers.",
+     "start": 4.132,
+     "end": 11.853
+    },
+    {
+     "text": "China is still short on several of those.",
+     "start": 12.403,
+     "end": 14.478
+    }
+   ]
+  },
+  {
+   "file": "scene_052.flac",
+   "dur": 13.031,
+   "beats": [
+    {
+     "text": "But the theory does not need a stolen blueprint.",
+     "start": 0.0,
+     "end": 2.309
+    },
+    {
+     "text": "It only needs a head start.",
+     "start": 2.509,
+     "end": 3.944
+    },
+    {
+     "text": "Knowing what Nvidia plans to build, who it sells to, and how many chips it can make, could save a rival years of work and billions of dollars.",
+     "start": 4.494,
+     "end": 12.831
+    }
+   ]
+  },
+  {
+   "file": "scene_053.flac",
+   "dur": 13.539,
+   "beats": [
+    {
+     "text": "And then there is the kind of leak that nobody disputes.",
+     "start": 0.0,
+     "end": 3.187
+    },
+    {
+     "text": "According to Bloomberg, Megaspeed imported about one hundred and thirty six thousand Nvidia GPUs, more than half of them Blackwell.",
+     "start": 3.387,
+     "end": 9.891
+    },
+    {
+     "text": "Where all of them are today, nobody has publicly shown.",
+     "start": 10.091,
+     "end": 13.339
+    }
+   ]
+  },
+  {
+   "file": "scene_054.flac",
+   "dur": 9.242,
+   "beats": [
+    {
+     "text": "Even Jensen admits that chips are being smuggled.",
+     "start": 0.0,
+     "end": 2.532
+    },
+    {
+     "text": "The question is no longer whether Nvidia's technology reached China.",
+     "start": 3.082,
+     "end": 6.623
+    },
+    {
+     "text": "It is how much of it, and who helped.",
+     "start": 6.823,
+     "end": 9.043
+    }
+   ]
+  },
+  {
+   "file": "scene_055.flac",
+   "dur": 13.005,
+   "beats": [
+    {
+     "text": "And the story is still moving.",
+     "start": 0.0,
+     "end": 1.709
+    },
+    {
+     "text": "On December fourth, reports said Nvidia would miss the deadline for its quarterly filing.",
+     "start": 1.909,
+     "end": 6.545
+    },
+    {
+     "text": "The stock fell almost eight percent in a single day, wiping out roughly two hundred and eighty billion dollars.",
+     "start": 6.745,
+     "end": 12.805
+    }
+   ]
+  },
+  {
+   "file": "scene_056.flac",
+   "dur": 12.748,
+   "beats": [
+    {
+     "text": "Megaspeed is now on America's Entity List.",
+     "start": 0.0,
+     "end": 3.081
+    },
+    {
+     "text": "The Justice Department is running a criminal inquiry into suspected chip smuggling.",
+     "start": 3.281,
+     "end": 7.44
+    },
+    {
+     "text": "California's attorney general has subpoenaed Nvidia.",
+     "start": 7.64,
+     "end": 10.565
+    },
+    {
+     "text": "And Warren wants a criminal referral.",
+     "start": 10.765,
+     "end": 12.548
+    }
+   ]
+  },
+  {
+   "file": "scene_057.flac",
+   "dur": 12.568,
+   "beats": [
+    {
+     "text": "Jensen Huang was forced out of his own company, and eleven days later he was back, after the President pushed the board.",
+     "start": 0.0,
+     "end": 6.326
+    },
+    {
+     "text": "Alice Huang is banned from Singapore and Taiwan.",
+     "start": 6.876,
+     "end": 9.699
+    },
+    {
+     "text": "And she has never answered the allegations in public.",
+     "start": 9.899,
+     "end": 12.368
+    }
+   ]
+  },
+  {
+   "file": "scene_058.flac",
+   "dur": 18.997,
+   "beats": [
+    {
+     "text": "And then there is a second conspiracy theory, the exact opposite of the first.",
+     "start": 0.0,
+     "end": 4.399
+    },
+    {
+     "text": "Some of Silicon Valley's biggest names believe Jensen was set up.",
+     "start": 4.599,
+     "end": 7.951
+    },
+    {
+     "text": "Shopify's CEO called the sequence of allegations choreographed.",
+     "start": 8.151,
+     "end": 11.921
+    },
+    {
+     "text": "The research firm SemiAnalysis suggested American intelligence wanted him gone, and called it their best conspiracy theory take.",
+     "start": 12.121,
+     "end": 18.797
+    }
+   ]
+  },
+  {
+   "file": "scene_059.flac",
+   "dur": 5.823,
+   "beats": [
+    {
+     "text": "Even the President weighed in.",
+     "start": 0.0,
+     "end": 1.459
+    },
+    {
+     "text": "We spy on China, he said. They spy on us.",
+     "start": 2.009,
+     "end": 5.623
+    }
+   ]
+  },
+  {
+   "file": "scene_060.flac",
+   "dur": 11.559,
+   "beats": [
+    {
+     "text": "A suspected spy. An affair with the most powerful man in AI.",
+     "start": 0.0,
+     "end": 3.819
+    },
+    {
+     "text": "Thirteen billion dollars in chip deals.",
+     "start": 4.019,
+     "end": 6.08
+    },
+    {
+     "text": "Unmonitored access to his phone.",
+     "start": 6.28,
+     "end": 8.168
+    },
+    {
+     "text": "And a China that is suddenly building its own chips.",
+     "start": 8.718,
+     "end": 11.359
+    }
+   ]
+  },
+  {
+   "file": "scene_061.flac",
+   "dur": 9.847,
+   "beats": [
+    {
+     "text": "So what do you think?",
+     "start": 0.0,
+     "end": 1.331
+    },
+    {
+     "text": "Did Alice Huang hand Nvidia's secrets to China?",
+     "start": 1.531,
+     "end": 4.284
+    },
+    {
+     "text": "Or is this the biggest witch hunt in tech history?",
+     "start": 4.834,
+     "end": 7.475
+    },
+    {
+     "text": "Tell me in the comments.",
+     "start": 8.425,
+     "end": 9.647
+    }
+   ]
+  }
+ ]
+}

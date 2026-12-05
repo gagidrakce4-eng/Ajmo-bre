@@ -1,0 +1,8 @@
+{
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "workers": 3,
+ "audio_min": 12.32,
+ "seconds": 867,
+ "rtf": 1.17
+}
