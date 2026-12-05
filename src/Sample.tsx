@@ -99,7 +99,7 @@ export const Kinetic: React.FC<{at: number; to: number; lines: {t: string; c?: s
 };
 
 // Titlovi: izgovorena reč menja boju (karaoke), grupisano po rečenicama
-export const Captions: React.FC<{words: Word[]; groups: [number, number][]}> = ({words, groups}) => {
+export const Captions: React.FC<{words: Word[]; groups: [number, number][]; right?: number}> = ({words, groups, right = 120}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig(); const t = f / fps;
   let g = groups[0];
   for (const gr of groups) if (t >= words[gr[0]].s - 0.15) g = gr;
@@ -107,7 +107,7 @@ export const Captions: React.FC<{words: Word[]; groups: [number, number][]}> = (
   if (t > end + 1.2) return null;
   const gi = interpolate(t, [words[g[0]].s - 0.15, words[g[0]].s], [0, 1], cl);
   return (
-    <div style={{position: 'absolute', left: 120, right: 120, bottom: 86, textAlign: 'center', fontFamily: D.font, fontWeight: 800, fontSize: 56,
+    <div style={{position: 'absolute', left: 120, right, bottom: 86, textAlign: 'center', fontFamily: D.font, fontWeight: 800, fontSize: 56,
       letterSpacing: 0.5, lineHeight: 1.25, opacity: gi, textShadow: '0 4px 22px rgba(0,0,0,0.9), 0 2px 4px rgba(0,0,0,0.8)'}}>
       {words.slice(g[0], g[1] + 1).map((w, i) => {
         const active = t >= w.s && t < w.e + 0.04;

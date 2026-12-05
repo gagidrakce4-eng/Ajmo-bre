@@ -1,0 +1,163 @@
+"""Dokumentarac: glas po scenama + plan kadrova -> props.json za Remotion kompoziciju "Doc" + voice.wav + sfx.json.
+Upotreba: py -3.12 tools/build_doc.py episodes/e02_nvidia_spy [tempo=1.04]
+- spaja scene_XXX.flac (pauza 0.45 s, 0.9 s pre poglavlja), ubrzava (atempo),
+- whisper (faster-whisper small.en) daje vreme reči; poravnava se sa TEKSTOM skripte (titlovi = tačan tekst),
+- razrešava "at"/marker/stavke po frazama iz teksta scene.
+"""
+import difflib, importlib.util, json, os, re, subprocess, sys
+import numpy as np
+
+ep = os.path.abspath(sys.argv[1]); tempo = float(sys.argv[2]) if len(sys.argv) > 2 else 1.04
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FPS, SR = 30, 24000
+S = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
+spec = importlib.util.spec_from_file_location("plan", os.path.join(ep, "plan.py")); plan = importlib.util.module_from_spec(spec); spec.loader.exec_module(plan)
+PLAN, ROBOT, ROBOT_AT = plan.PLAN, plan.ROBOT, plan.ROBOT_SAY_AT
+assert len(PLAN) == len(S["scenes"]), (len(PLAN), len(S["scenes"]))
+snaps = json.load(open(os.path.join(ROOT, "public/img/e02s/snaps.json")))
+build = os.path.join(ep, "build"); os.makedirs(build, exist_ok=True)
+
+
+def dec(path):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-af", f"atempo={tempo}" if tempo != 1 else "anull",
+                          "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32)
+
+
+# 1) glas
+parts, starts, t = [], [], 0.0
+for i, sc in enumerate(S["scenes"]):
+    a = dec(os.path.join(ep, "voice", f"scene_{i:03d}.flac"))
+    gap = 0.0 if i == 0 else (0.95 if PLAN[i] and PLAN[i][0]["type"] == "chapter" else 0.45)
+    parts.append(np.zeros(int(gap * SR), np.float32)); t += gap
+    starts.append(t); parts.append(a); t += len(a) / SR
+total = t
+voice = np.concatenate(parts + [np.zeros(int(2.0 * SR), np.float32)])
+subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", os.path.join(build, "voice.wav")],
+               input=voice.tobytes(), check=True)
+print(f"glas: {total / 60:.2f} min, {len(S['scenes'])} scena")
+
+# 2) whisper po sceni (keš)
+wcache = os.path.join(build, f"whisper_{tempo}.json")
+if os.path.exists(wcache):
+    WH = json.load(open(wcache))
+else:
+    from faster_whisper import WhisperModel
+    m = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
+    WH = []
+    for i in range(len(S["scenes"])):
+        a = dec(os.path.join(ep, "voice", f"scene_{i:03d}.flac"))
+        a16 = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)
+        segs, _ = m.transcribe(a16, language="en", word_timestamps=True, beam_size=1, vad_filter=False,
+                               initial_prompt="Nvidia, Jensen Huang, Alice Huang, Megaspeed, Kang Wei, Blackwell, Cambricon, Teter, Cortez Masto")
+        WH.append([{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words])
+        print(f"  whisper {i + 1}/{len(S['scenes'])}", flush=True)
+    json.dump(WH, open(wcache, "w"))
+
+norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+NUMW = {"110": "onehundredandten", "1993": "nineteenninetythree"}
+
+
+def align(text, wh, dur):
+    """reči skripte -> vremena (iz whisper-a, poravnanje po tekstu; neuparene se interpoliraju)"""
+    toks = [x for x in text.replace("|", " ").split() if norm(x)]
+    a = [norm(x) for x in toks]; b = [norm(x["w"]) for x in wh]
+    s = [None] * len(a); e = [None] * len(a)
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            s[blk.a + k] = wh[blk.b + k]["s"]; e[blk.a + k] = wh[blk.b + k]["e"]
+    # neuparene: linearno između poznatih suseda
+    known = [i for i in range(len(a)) if s[i] is not None]
+    if not known:
+        for i in range(len(a)): s[i] = dur * i / len(a); e[i] = dur * (i + 1) / len(a)
+    for i in range(len(a)):
+        if s[i] is None:
+            lo = max([k for k in known if k < i], default=None); hi = min([k for k in known if k > i], default=None)
+            t0 = e[lo] if lo is not None else 0.0; t1 = s[hi] if hi is not None else dur
+            n0 = lo if lo is not None else -1; n1 = hi if hi is not None else len(a)
+            f0 = (i - n0 - 1 + 0.0) / (n1 - n0 - 1); f1 = (i - n0) / (n1 - n0 - 1)
+            s[i] = t0 + (t1 - t0) * f0; e[i] = t0 + (t1 - t0) * f1
+    return [{"w": toks[i], "s": s[i], "e": max(e[i], s[i] + 0.05)} for i in range(len(a))]
+
+
+words, scene_words = [], []
+for i, sc in enumerate(S["scenes"]):
+    dur = (starts[i + 1] if i + 1 < len(starts) else total) - starts[i]
+    ws = align(sc["say"], WH[i], dur)
+    for w in ws: w["s"] = round(w["s"] + starts[i], 3); w["e"] = round(w["e"] + starts[i], 3)
+    scene_words.append((len(words), ws)); words.extend(ws)
+
+
+def find(i, phrase, end=False, after=0):
+    """indeks reči u sceni i gde počinje fraza (ili poslednja reč fraze ako end)"""
+    base, ws = scene_words[i]
+    q = [norm(x) for x in phrase.split() if norm(x)]
+    a = [norm(w["w"]) for w in ws]
+    for k in range(after, len(a) - len(q) + 1):
+        if a[k:k + len(q)] == q:
+            return (k + len(q) - 1) if end else k
+    for k in range(after, len(a)):     # labavo: prva reč
+        if a[k].startswith(q[0]):
+            return k
+    print(f"  !! scena {i}: nema fraze '{phrase}'"); return None
+
+
+fr = lambda sec: int(round(sec * FPS))
+shots, sfx, robots = [], [], []
+for i, shotlist in enumerate(PLAN):
+    base, ws = scene_words[i]
+    s0 = starts[i]; s1 = starts[i + 1] if i + 1 < len(starts) else total + 1.2
+    st = []
+    for sh in shotlist:
+        sh = dict(sh)
+        k = find(i, sh["at"]) if sh.get("at") else None
+        t0 = ws[k]["s"] - 0.12 if k is not None else (s0 - (0.45 if i else 0))
+        sh["from"] = fr(max(0, t0)); st.append(sh)
+    for j, sh in enumerate(st):
+        nxt = st[j + 1]["from"] if j + 1 < len(st) else None
+        sh["to"] = (nxt + 8) if nxt is not None else None
+    for sh in st:
+        if sh["type"] == "snap":
+            sn = snaps[sh["id"]]; sh.update(src=f"img/e02s/{sh['id']}.png", iw=sn["w"], ih=sn["h"], marks=sn["marks"])
+            k0 = find(i, sh["mark"][0]); k1 = find(i, sh["mark"][1], end=True, after=k0 or 0)
+            sh["markFrom"] = fr(ws[k0]["s"]) if k0 is not None else sh["from"] + 15
+            sh["markTo"] = fr(ws[k1]["e"]) if k1 is not None else sh["markFrom"] + 45
+            if sh["markTo"] - sh["markFrom"] < 12: sh["markTo"] = sh["markFrom"] + 12
+            sfx.append({"t": sh["markFrom"] / FPS, "k": "marker"})
+        for key in ("items",):
+            for it in sh.get(key, []):
+                if it.get("atCue"):
+                    k = find(i, it["atCue"]); it["at"] = fr(ws[k]["s"]) if k is not None else None
+        if sh.get("stampCue"):
+            k = find(i, sh["stampCue"]); sh["stampAt"] = fr(ws[k]["s"]) if k is not None else None
+            if sh.get("stampAt"): sfx.append({"t": sh["stampAt"] / FPS + 0.2, "k": "stamp"})
+        if sh.get("secondCue"):
+            k = find(i, sh["secondCue"]); sh["second"] = fr(ws[k]["s"]) - 6 if k is not None else None
+        sfx.append({"t": sh["from"] / FPS, "k": {"chapter": "chapter", "stat": "stat", "kinetic": "hit"}.get(sh["type"], "whoosh")})
+        shots.append(sh)
+    if i in ROBOT:
+        k = find(i, ROBOT_AT[i])
+        robots.append({"from": fr(s0), "to": fr(s1) + 6, "say": ROBOT[i], "sayAt": fr(ws[k]["s"]) if k is not None else fr(s0) + 20})
+
+# kraj poslednjeg kadra svake scene = početak prvog sledeće scene (+ preklop)
+for j, sh in enumerate(shots):
+    if sh["to"] is None:
+        nxt = next((x["from"] for x in shots[j + 1:]), None)
+        sh["to"] = (nxt + 8) if nxt is not None else fr(total + 1.8)
+    sh.pop("at", None)
+
+# titlovi: grupe do 6 reči / ~34 znaka, prelom na kraju rečenice ili zarezu
+groups, g0, chars = [], 0, 0
+for k, w in enumerate(words):
+    chars += len(w["w"]) + 1
+    last = k == len(words) - 1
+    brk = last or w["w"][-1] in ".?!" or (w["w"][-1] in ",;:" and k - g0 >= 2) or k - g0 >= 5 or chars > 30 \
+        or (words[k + 1]["s"] - w["e"] > 0.5)
+    if brk:
+        groups.append([g0, k]); g0 = k + 1; chars = 0
+
+dur = fr(total + 2.0)
+props = {"fps": FPS, "dur": dur, "words": [{"w": w["w"], "s": w["s"], "e": w["e"]} for w in words], "groups": groups, "shots": shots, "robots": robots}
+json.dump(props, open(os.path.join(build, "props.json"), "w"))
+json.dump({"sfx": sfx, "dur": dur / FPS}, open(os.path.join(build, "sfx.json"), "w"))
+print(f"kadrova: {len(shots)}, titl grupa: {len(groups)}, trajanje {dur / FPS / 60:.2f} min")

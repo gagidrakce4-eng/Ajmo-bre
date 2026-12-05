@@ -1,0 +1,15 @@
+SOURCES
+- House Foreign Affairs Committee, "Top Five Takeaways From Jensen Huang's Transcribed Interview" (Dec 1, 2026): https://foreignaffairs.house.gov/news/press-releases/top-five-takeaways-from-jensen-huang-s-transcribed-interview-with-the-house-foreign-affairs-committee
+- Senate Banking Committee hearing, "Protecting America's AI Advantage" (Dec 3, 2026): https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls
+- Hearing transcript (Tech Policy Press): https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee/
+- CBS News live coverage of the hearing: https://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/
+- TechCrunch, "Jensen Huang lied to Congress and should be prosecuted, Warren says" (Dec 3, 2026): https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/
+- Reuters, "Megaspeed records reveal $13 billion in Nvidia deals with Alibaba unit, Inspur-linked supplier" (Dec 1, 2026): https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspurlinked-2026-12-01/
+- Reuters, Tencent, Alibaba, ByteDance shift Nvidia budgets to domestic chips (Dec 2, 2026): https://www.reuters.com/business/retail-consumer/tencent-alibaba-bytedance-shift-nvidia-budgets-domestic-chips-after-us-curbs-2026-12-02/
+- Fortune / Bloomberg Intelligence survey on Chinese AI accelerator budgets: https://fortune.com/2026/07/08/chinese-companies-nvidia-ai-suppliers-budget-accelerators/
+- Tom's Hardware, China's homegrown AI chip suppliers (Huawei, Cambricon): https://www.tomshardware.com/tech-industry/chinas-homegrown-silicon-suppliers-gain-traction-as-nvidia-struggles-to-get-its-chips-into-the-market-huawei-cambricon-and-more-step-up-to-fill-crucial-market-gap
+- Benzinga, Nvidia slides 7.7% on filing delay report (Dec 4, 2026): https://www.benzinga.com/markets/equities/26/12/63884869/stock-market-today-nvidia-10q-filing-delay-health-care-jobs-report
+- Wikipedia: Jensen Huang scandal, Megaspeed, Alice Huang (executive) — which cite The New York Times, The Wall Street Journal, Reuters, Bloomberg, CNN and others.
+
+Photos: Wikimedia Commons (individual credits shown on screen). Device images are generic illustrations.
+Allegations described in this video are reported claims; Jensen Huang, Megaspeed and the Chinese government deny wrongdoing.

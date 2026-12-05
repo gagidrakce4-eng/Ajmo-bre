@@ -1,0 +1,608 @@
+{
+ "jensen": {
+  "file": "jensen.jpg",
+  "src": "Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+  "w": 1745,
+  "h": 2324
+ },
+ "alice": {
+  "file": null
+ },
+ "nvidia_hq": {
+  "file": "nvidia_hq.jpg",
+  "src": "2788-2888_San_Tomas_Expwy.jpg",
+  "w": 1600,
+  "h": 1076
+ },
+ "dennys": {
+  "file": "dennys.png",
+  "src": "Denny's_Logo_06.2022.svg",
+  "w": 1600,
+  "h": 841
+ },
+ "blackwell": {
+  "file": "blackwell.png",
+  "src": "AI\u52a9\u624b\u80fd\u5e2e\u6211\u8d85\u9891\uff1fCOMPUTEX_NV\u5c55\u533a\u4f53\u9a8c_(\u6781\u5ba2\u6e7eGeekerwan)_07.png",
+  "w": 1600,
+  "h": 900
+ },
+ "hopper": {
+  "file": "hopper.png",
+  "src": "NVIDIA_H100_(\u6781\u5ba2\u6e7eGeekerwan)_025.png",
+  "w": 1600,
+  "h": 900
+ },
+ "gpu": {
+  "file": "gpu.png",
+  "src": "Generic_block_diagram_of_a_GPU.svg",
+  "w": 1600,
+  "h": 1502
+ },
+ "datacenter": {
+  "file": "datacenter.jpg",
+  "src": "Utah_Data_Center_Panorama_(cropped).jpg",
+  "w": 1600,
+  "h": 702
+ },
+ "johor": {
+  "file": "johor.jpg",
+  "src": "\u5bcc\u529b\u516c\u4e3b\u6e7e_R&F_Princess_Cove_(cropped).jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "singapore": {
+  "file": "singapore.png",
+  "src": "Flag_of_Singapore.svg",
+  "w": 1600,
+  "h": 1067
+ },
+ "taipei": {
+  "file": "taipei.jpg",
+  "src": "Taipei_Skyline_2022.06.29.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "beijing": {
+  "file": "beijing.jpg",
+  "src": "Skyline_of_Beijing_CBD_with_B-5906_approaching_(20211016171955)_(1).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "shanghai": {
+  "file": "shanghai.jpg",
+  "src": "Huangpu_Park_20124-Shanghai_(32208802494).jpg",
+  "w": 1600,
+  "h": 1068
+ },
+ "hunan": {
+  "file": "hunan.jpg",
+  "src": "1_zhangjiajie_huangshizhai_wulingyuan_panorama_2012.jpg",
+  "w": 1600,
+  "h": 809
+ },
+ "alibaba": {
+  "file": "alibaba.jpg",
+  "src": "TaobaoCity_Alibaba_Xixi_Park.jpg",
+  "w": 1600,
+  "h": 901
+ },
+ "rubio": {
+  "file": "rubio.jpg",
+  "src": "Official_portrait_of_Secretary_Marco_Rubio_(cropped)(2).jpg",
+  "w": 1600,
+  "h": 2011
+ },
+ "warren": {
+  "file": "warren.jpg",
+  "src": "Elizabeth_Warren_(49375200863)_(cropped).jpg",
+  "w": 1774,
+  "h": 2278
+ },
+ "tim_scott": {
+  "file": "tim_scott.jpg",
+  "src": "Tim_Scott_official_portrait.jpg",
+  "w": 586,
+  "h": 773
+ },
+ "mast": {
+  "file": "mast.jpg",
+  "src": "Rep-Brian-Mast-119th-Congress.jpg",
+  "w": 1600,
+  "h": 2400
+ },
+ "cortez": {
+  "file": "cortez.jpg",
+  "src": "(D-NV)_Senator_Catherine_Cortez_Masto_Official_Portrait.jpg",
+  "w": 914,
+  "h": 1150
+ },
+ "kennedy": {
+  "file": "kennedy.jpg",
+  "src": "John_N._Kennedy_official_portrait.jpg",
+  "w": 1600,
+  "h": 2000
+ },
+ "capitol": {
+  "file": "capitol.jpg",
+  "src": "US_Capitol_east_side.JPG",
+  "w": 1600,
+  "h": 849
+ },
+ "dirksen": {
+  "file": "dirksen.jpg",
+  "src": "DirksenSenateOfficeBuilding.jpg",
+  "w": 520,
+  "h": 347
+ },
+ "mss": {
+  "file": "mss.png",
+  "src": "China_Ministry_of_State_Security_insignia.png",
+  "w": 1002,
+  "h": 1003
+ },
+ "huawei": {
+  "file": "huawei.png",
+  "src": "Huawei_Standard_logo.svg",
+  "w": 1600,
+  "h": 1625
+ },
+ "tencent": {
+  "file": "tencent.jpg",
+  "src": "Tencent_Seafront_Tower_in_Dec2020.jpg",
+  "w": 892,
+  "h": 1590
+ },
+ "bytedance": {
+  "file": "bytedance.jpg",
+  "src": "ByteDance_1733_Commercial_Space_(20240731145554).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "cambricon": {
+  "file": null
+ },
+ "airforceone": {
+  "file": "airforceone.jpg",
+  "src": "U.S._Air_Force_showcases_past_and_present_presidential_airlift_assets_at_Freedom_250_celebration_(9795370)_(cropped).jpg",
+  "w": 1767,
+  "h": 758
+ },
+ "trump": {
+  "file": "trump.jpg",
+  "src": "Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025).jpg",
+  "w": 1638,
+  "h": 2048
+ },
+ "lutke": {
+  "file": "lutke.jpg",
+  "src": "NYC-Commerce-Tobi-L\u00fctki-561.jpg",
+  "w": 1600,
+  "h": 2400
+ },
+ "weibo": {
+  "file": null
+ },
+ "fbi": {
+  "file": "fbi.png",
+  "src": "New_seal_of_the_Federal_Bureau_of_Investigation.svg",
+  "w": 1600,
+  "h": 1647
+ },
+ "cia": {
+  "file": "cia.png",
+  "src": "Seal_of_the_Central_Intelligence_Agency.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "bis": {
+  "file": "bis.png",
+  "src": "US-DOC-BureauOfIndustryAndSecurity-Seal.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "bonta": {
+  "file": "bonta.jpg",
+  "src": "Rob_Bonta_official_portrait_(cropped).jpg",
+  "w": 1600,
+  "h": 2030
+ },
+ "doj": {
+  "file": "doj.png",
+  "src": "Seal_of_the_United_States_Department_of_Justice.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "nyt": {
+  "file": null
+ },
+ "reuters": {
+  "file": "reuters.jpg",
+  "src": "Exterior_of_5_Canada_Square.jpg",
+  "w": 337,
+  "h": 500
+ },
+ "wsj": {
+  "file": null
+ },
+ "semiconductor": {
+  "file": "semiconductor.png",
+  "src": "How_ST_designs_and_manufactures_semiconductor_devices_-_screenshot_1.png",
+  "w": 1600,
+  "h": 859
+ },
+ "wafer": {
+  "file": "wafer.png",
+  "src": "ICC_2008_Poland_Silicon_Wafer_1_edit.png",
+  "w": 703,
+  "h": 626
+ },
+ "hbm": {
+  "file": null
+ },
+ "ascend": {
+  "file": null
+ },
+ "kress": {
+  "file": "kress.png",
+  "src": "Colette_Kress_(1).png",
+  "w": 609,
+  "h": 845
+ },
+ "taiwan": {
+  "file": "taiwan.png",
+  "src": "Flag_of_the_Republic_of_China.svg",
+  "w": 1600,
+  "h": 1067
+ },
+ "malaysia": {
+  "file": "malaysia.png",
+  "src": "Flag_of_Malaysia.svg",
+  "w": 1600,
+  "h": 800
+ },
+ "china_flag": {
+  "file": "china_flag.png",
+  "src": "Flag_of_the_People's_Republic_of_China.svg",
+  "w": 1600,
+  "h": 1067
+ },
+ "us_flag": {
+  "file": "us_flag.png",
+  "src": "Flag_of_the_United_States_(DDD-F-416E_specifications).svg",
+  "w": 1600,
+  "h": 842
+ },
+ "nasdaq": {
+  "file": "nasdaq.jpg",
+  "src": "Kelley_School_of_Business_IU_-_Nasdaq.jpg",
+  "w": 1600,
+  "h": 900
+ },
+ "cuda": {
+  "file": "cuda.jpg",
+  "src": "Nvidia_CUDA_Logo.jpg",
+  "w": 406,
+  "h": 246
+ },
+ "chatgpt": {
+  "file": "chatgpt.png",
+  "src": "OpenAI_logo_2025_(symbol).svg",
+  "w": 1600,
+  "h": 1584
+ },
+ "waymo": {
+  "file": "waymo.png",
+  "src": "Waymo_logo.svg",
+  "w": 1600,
+  "h": 1131
+ },
+ "pentagon": {
+  "file": "pentagon.jpg",
+  "src": "The_Pentagon,_Headquarters_of_the_US_Department_of_Defense_(cropped2).jpg",
+  "w": 1728,
+  "h": 981
+ },
+ "xi": {
+  "file": "xi.jpg",
+  "src": "Prime_Minister_Keir_Starmer_visits_China_(55066713683)_(cropped+angle).jpg",
+  "w": 1326,
+  "h": 1767
+ },
+ "shenzhen": {
+  "file": "shenzhen.jpg",
+  "src": "Commercial_area_of_futian_to_east2020.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "hangzhou": {
+  "file": "hangzhou.jpg",
+  "src": "\u676d\u5dde\u94b1\u6c5f\u65b0\u57ce_4_(cropped).jpg",
+  "w": 1600,
+  "h": 785
+ },
+ "sec": {
+  "file": "sec.png",
+  "src": "Seal_of_the_United_States_Securities_and_Exchange_Commission.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "geforce": {
+  "file": "geforce.png",
+  "src": "RTX_5090_-_du\u017ca_wydajno\u015b\u0107_du\u017cym_kosztem_(2160p_30fps_VP9_LQ-96kbit_AAC)-00.00.04.100.png",
+  "w": 1600,
+  "h": 900
+ },
+ "dgx": {
+  "file": "dgx.jpg",
+  "src": "NetApp_ONTAP_AI.jpg",
+  "w": 1340,
+  "h": 893
+ },
+ "h100": {
+  "file": null
+ },
+ "santa_clara": {
+  "file": "santa_clara.jpg",
+  "src": "Mission_Santa_Clara.jpg",
+  "w": 1600,
+  "h": 1198
+ },
+ "senate_banking": {
+  "file": "senate_banking.png",
+  "src": "Seal_of_the_United_States_Senate.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "house_fa": {
+  "file": "house_fa.png",
+  "src": "Seal_of_the_United_States_House_of_Representatives.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "laptop": {
+  "file": "laptop.jpg",
+  "src": "Laptop_collage.jpg",
+  "w": 1600,
+  "h": 1280
+ },
+ "smartphone": {
+  "file": "smartphone.jpg",
+  "src": "Wikipedia_homepage_on_a_large_Android_phone,_2015-04-16.jpg",
+  "w": 1600,
+  "h": 1066
+ },
+ "leather": {
+  "file": "leather.jpg",
+  "src": "Woman_in_leather_jacket_on_Vespa,_Antwerp_Belgium.jpg",
+  "w": 868,
+  "h": 1092
+ },
+ "jh1": {
+  "file": "jh1.jpg",
+  "src": "File:Jensen Huang Stanford 2026-04-30 010 (cropped).jpg",
+  "w": 1600,
+  "h": 2131
+ },
+ "jh2": {
+  "file": "jh2.jpg",
+  "src": "File:Jensen huang stanford 2026-04-30 011.jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "jh3": {
+  "file": "jh3.jpg",
+  "src": "File:Jensen huang stanford 2026-04-30 005.jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "jh4": {
+  "file": "jh4.jpg",
+  "src": "File:Jensen huang stanford 2026-04-30 025.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "jh5": {
+  "file": "jh5.jpg",
+  "src": "File:Jensen huang stanford 2026-04-30 036.jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "jh6": {
+  "file": "jh6.jpg",
+  "src": "File:Jensen huang stanford 2026-04-30 001.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "jh7": {
+  "file": "jh7.jpg",
+  "src": "File:Jensen huang stanford 2026-04-30 027.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "jh8": {
+  "file": "jh8.jpg",
+  "src": "File:Jensen huang stanford 2026-04-30 018.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "h100c1": {
+  "file": "h100c1.png",
+  "src": "File:NVIDIA H100 (\u6781\u5ba2\u6e7eGeekerwan) 021.png",
+  "w": 1600,
+  "h": 900
+ },
+ "h100c2": {
+  "file": "h100c2.png",
+  "src": "File:NVIDIA H100 (\u6781\u5ba2\u6e7eGeekerwan) 014.png",
+  "w": 1600,
+  "h": 900
+ },
+ "h100c3": {
+  "file": "h100c3.png",
+  "src": "File:NVIDIA H100 (\u6781\u5ba2\u6e7eGeekerwan) 024.png",
+  "w": 1600,
+  "h": 900
+ },
+ "gb1": {
+  "file": "gb1.jpg",
+  "src": "File:Nvidia DGX GB200.jpg",
+  "w": 1600,
+  "h": 4599
+ },
+ "gb2": {
+  "file": "gb2.png",
+  "src": "File:Eindr\u00fccke von der COMPUTEX 2024 ( \u6781\u5ba2\u6e7eGeekerwan) 21.png",
+  "w": 1600,
+  "h": 900
+ },
+ "gb3": {
+  "file": "gb3.png",
+  "src": "File:Eindr\u00fccke von der COMPUTEX 2024 ( \u6781\u5ba2\u6e7eGeekerwan) 22.png",
+  "w": 1600,
+  "h": 900
+ },
+ "asc1": {
+  "file": "asc1.jpg",
+  "src": "File:HUAWEI Ascend P6.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "asc2": {
+  "file": "asc2.jpg",
+  "src": "File:Huawei Ascend P6 (12436902665).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "nvlogo1": {
+  "file": "nvlogo1.jpg",
+  "src": "File:NVIDIA Headquarters.jpg",
+  "w": 1600,
+  "h": 979
+ },
+ "jhc1": {
+  "file": "jhc1.jpg",
+  "src": "File:Jensen Huang at Computex Taipei 20160531c.jpg",
+  "w": 1600,
+  "h": 1068
+ },
+ "jhc2": {
+  "file": "jhc2.jpg",
+  "src": "File:Jensen Huang at Computex Taipei 20100531.jpg",
+  "w": 1600,
+  "h": 900
+ },
+ "jhc3": {
+  "file": "jhc3.jpg",
+  "src": "File:Jensen Huang at Computex Taipei 20160531a.jpg",
+  "w": 1600,
+  "h": 1068
+ },
+ "jhc4": {
+  "file": "jhc4.jpg",
+  "src": "File:Jensen Huang at Computex Taipei 20160531b.jpg",
+  "w": 1600,
+  "h": 1068
+ },
+ "jhg1": {
+  "file": "jhg1.jpg",
+  "src": "File:Jensen Huang at GTC Japan 20161005.jpg",
+  "w": 1600,
+  "h": 1600
+ },
+ "jhg2": {
+  "file": "jhg2.jpg",
+  "src": "File:Jensen Huang at NVIDIA GTC in Washington, DC. On 2 December 2026 1.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "jhg3": {
+  "file": "jhg3.jpg",
+  "src": "File:Jensen Huang at NVIDIA GTC in Washington, DC. On 2 December 2026 3.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "srv1": {
+  "file": "srv1.jpg",
+  "src": "File:Data Center 3 (UNC).jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "srv2": {
+  "file": "srv2.jpg",
+  "src": "File:Data Center 2 (UNC).jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "srv3": {
+  "file": "srv3.jpg",
+  "src": "File:Virginia Tech - data center.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "srv4": {
+  "file": "srv4.jpg",
+  "src": "File:BalticServers data center.jpg",
+  "w": 1600,
+  "h": 1063
+ },
+ "dcm1": {
+  "file": "dcm1.jpg",
+  "src": "File:Microsoft Bing Maps' datacenter - Flickr - Robert Scoble.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "dcm2": {
+  "file": "dcm2.jpg",
+  "src": "File:20210925 Microsoft datacenter i Staffanstorp 60 (51515782920).jpg",
+  "w": 1600,
+  "h": 1053
+ },
+ "senate1": {
+  "file": "senate1.jpg",
+  "src": "File:Senate Budget Hearing (NHQ202304180001).jpg",
+  "w": 1600,
+  "h": 1047
+ },
+ "senate2": {
+  "file": "senate2.jpg",
+  "src": "File:Senate Hearing on NASA\u2019s Budget and Priorities (NHQ202305160001).jpg",
+  "w": 1600,
+  "h": 1345
+ },
+ "malay1": {
+  "file": "malay1.png",
+  "src": "File:Johor Bahru skyline.png",
+  "w": 1600,
+  "h": 533
+ },
+ "malay2": {
+  "file": "malay2.jpg",
+  "src": "File:Johor Bahru Skyline (17300534739).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "sgcbd1": {
+  "file": "sgcbd1.jpg",
+  "src": "File:Singapore Marina Bay Dusk 2018-02-27.jpg",
+  "w": 1600,
+  "h": 602
+ },
+ "sgcbd2": {
+  "file": "sgcbd2.jpg",
+  "src": "File:ArtScience Museum, Marina Bay Sands, Singapore.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "capn1": {
+  "file": "capn1.jpg",
+  "src": "File:US Capitol dome Jan 2006.jpg",
+  "w": 1600,
+  "h": 1783
+ },
+ "kush1": {
+  "file": "kush1.jpg",
+  "src": "File:Grafica Nvidia B200.jpg",
+  "w": 1600,
+  "h": 1136
+ }
+}
