@@ -84,3 +84,17 @@ Izvori: prepublish.ai (pattern interrupts), lenspov.com (retention), vortexxcel.
 - **Ritam:** smenjuj brze i mirnije delove („kontrast“). Previše montaže umara gledaoca.
 - **Glas:** tri tačke i crtica su prirodne pauze/promena tona. Pre velikog otkrića ide duža pauza. Glas može da „odluta“ kroz dug tekst, pa proveri energiju na početku i na kraju.
 - **Kraj:** poslednjih 10–15 s je prirodan zaključak i pitanje publici + izgovoren poziv (end screen sam po sebi se lako preskoči).
+
+## 11. Thumbnail (2026-12-05: istraživanje + analiza MagnatesMedia, Coffeezilla, ColdFusion, Moon, Johnny Harris)
+- **Test na prvi pogled:** gledalac ima delić sekunde. Sve mora da se razume i na 168 px (predlozi sa strane), a ne samo na 1280.
+- **Najviše 3 glavna elementa** (Paddy Galloway): lice + tekst + jedan predmet/logo. Najviše 1–2 lica.
+- **Lice:** veliko, jasno, sa emocijom; „zatečen trenutak“, a ne poza. Najbolji probojni videi u ~70–80% slučajeva imaju lice (vidIQ).
+- **Tekst:** 1–5 reči, ogromno, belo sa crnom ivicom ili u crvenoj kutiji. Tekst dopunjuje naslov, ne ponavlja ga. Najjači su jedna reč (Moon: „HELL“, „PSYOP“) ili citat u navodnicima (ColdFusion).
+- **Kontrast pre boje:** svetao subjekat na tamnoj pozadini. Pozadina zamućena i 20–40% manje zasićena od subjekta. Obojen sjaj (rim) oko osobe da je odvoji od pozadine, a vinjeta da pogled ide ka sredini.
+- **Pozadina nosi značenje:** zastava, berza, crvena linija pada, logo firme (blagi glitch).
+- **Priča u slici:** strelica od jedne osobe ka drugoj, pečat („SPY?“, „CLASSIFIED“), krug oko detalja.
+- **Ivice:** isečena osoba mora da ide do ivica kadra (ramena izlaze iz kadra). Nikad ne sme da se vidi ivica originalne fotke. Ako je fotka odsečena, prvo traži drugu fotku sa celim ramenima.
+- **Dole desno ne stavljaj ništa važno** (tu YouTube stavlja trajanje).
+- **Optužba stvarnoj osobi uvek ide kao pitanje** („SHE GAVE CHINA EVERYTHING?“). Mamac je isti, a nema tužbe.
+- **Uvek 3 različita koncepta** (ne 3 nijanse istog) za YouTube Test & Compare. YouTube bira pobednika po udelu vremena gledanja, ne po CTR-u. Test traje ~2 nedelje.
+- **Alat:** `episodes/<ep>/thumb/variants.json` → `python tools/thumbs.py episodes/<ep>` pravi A/B/C + `_mobile.png` (provera na 360 i 168 px). Isecanje osobe: rembg (`isnet-general-use`, alpha matting), pa crop na bbox.

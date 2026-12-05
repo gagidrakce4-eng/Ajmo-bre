@@ -1,0 +1,13 @@
+[
+ {"bg": "img/e02/nasdaq.jpg", "bgBlur": 12, "chart": true, "logo": "img/thumb/nvidia_logo.png", "person": "img/thumb/jensen2_cut.png", "personH": 655,
+  "circle": "img/e02/alice.jpg", "circlePos": "50% 28%", "circleD": 390, "rim": "rgba(255,60,40,0.85)",
+  "arrow": {"x1": 440, "y1": 250, "x2": 760, "y2": 330},
+  "lines": [{"t": "She gave China"}, {"t": "everything?", "box": true}], "size": 100},
+ {"bg": "img/e02/nasdaq.jpg", "bgBlur": 12, "logo": "img/thumb/nvidia_logo.png", "person": "img/thumb/jensen2_cut.png", "personH": 655,
+  "circle": "img/e02/alice.jpg", "circlePos": "50% 28%", "circleD": 430, "rim": "rgba(255,60,40,0.85)", "halo": "rgba(255,70,30,0.55)",
+  "stamp": {"t": "SPY?", "x": 215, "y": 300, "rot": -10, "size": 100},
+  "lines": [{"t": "Leaked?", "box": true}], "size": 120},
+ {"bg": "img/e02/china_flag.png", "bgBlur": 8, "chart": true, "logo": "img/thumb/nvidia_logo.png", "person": "img/thumb/jensen2_cut.png", "personH": 690,
+  "rim": "rgba(255,200,60,0.8)", "halo": "rgba(255,170,40,0.45)",
+  "lines": [{"t": "China got"}, {"t": "everything?", "box": true}], "size": 112}
+]
