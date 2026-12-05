@@ -22,11 +22,25 @@ m = load(music); reps = n // len(m) + 1; m = np.tile(m, (reps, 1))[:n]
 env = np.abs(v); k = int(0.4 * SR); c = np.cumsum(np.concatenate([[0], env])); sm = (c[k:] - c[:-k]) / k; sm = np.pad(sm, (k // 2, n - len(sm) - k // 2), mode="edge")
 duck = np.clip(1.0 - sm * 6, 0.55, 1.0)
 fade = np.minimum(1, np.arange(n) / (2 * SR)) * np.minimum(1, (n - np.arange(n)) / (3 * SR))
-mix += m * (0.11 * duck * fade)[:, None]
+# tišina pre otkrića: muzika nestaje ~0.8 s pre udara poglavlja, pa se vraća posle udara
+dip = np.ones(n, np.float32)
+for e in X["sfx"]:
+    if e["k"] == "chapter":
+        t = int(e["t"] * SR)
+        for a, b, v0, v1 in ((t - int(1.1 * SR), t - int(0.8 * SR), 1, 0.08), (t - int(0.8 * SR), t, 0.08, 0.08), (t, t + int(1.5 * SR), 0.08, 1)):
+            a, b = max(0, a), min(n, b)
+            if b > a: dip[a:b] = np.minimum(dip[a:b], np.linspace(v0, v1, b - a))
+mix += m * (0.11 * duck * fade * dip)[:, None]
+# tihi "room tone" (-55 dB) da glas ne zvuči sterilno
+rng = np.random.default_rng(3); rt = rng.standard_normal(n).astype(np.float32)
+k2 = 24; c2 = np.cumsum(np.concatenate([[0], rt])); rt = (c2[k2:] - c2[:-k2]) / k2; rt = np.pad(rt, (0, n - len(rt)))
+mix += (rt / (np.abs(rt).max() + 1e-9) * 10 ** (-55 / 20))[:, None]
 S = lambda c, f: os.path.join(ROOT, "assets_sfx", c, f + ".wav")
-LIB = {"whoosh": (S("whooshes", "whoosh-fast-soft"), 0.16), "marker": (S("writing-and-drawing", "writing-marker-draw"), 0.35),
+LIB = {"whoosh": (S("whooshes", "whoosh-fast-soft"), 0.11), "pen": (S("writing-and-drawing", "writing-pen-draw"), 0.3),
+       "riser": (S("risers-and-fallers", "riser-1s-soft"), 0.16), "marker": (S("writing-and-drawing", "writing-marker-draw"), 0.35),
        "stat": (S("impacts", "impact-deep-soft"), 0.33), "hit": (S("booms-and-bass", "boom-hit-soft"), 0.22),
        "chapter": (S("cinematic-hits", "cinematic-drum-big"), 0.30), "stamp": (S("impacts", "impact-heavy-firm"), 0.35)}
+X["sfx"] += [{"t": max(0, e["t"] - 1.0), "k": "riser"} for e in X["sfx"] if e["k"] == "chapter"]   # vrh risera na udaru
 cache = {}
 last = {}
 for e in sorted(X["sfx"], key=lambda e: e["t"]):

@@ -1,0 +1,76 @@
+# PROOF MODE — pravilnik za dokumentarce (montaža, tekst, glas, zvuk)
+
+Sažetak istraživanja (2026-12-05) + pravila korisnika. Brojevi iz izvora su polazne tačke, ne zakon: proveravaj na retention grafu.
+
+## 1. Pravila korisnika (obavezno)
+- Na ekranu se nešto vidljivo menja najkasnije na **2–3 s** (nova slika, rast/zum na ključnu reč, podvlačenje, zaokruživanje, novi element sa druge strane, broj koji odbrojava, marker). Titlovi se ne računaju. Svaka promena prati ono što se izgovara.
+- Sve centrirano i uredno, bez preklapanja. Prazan prostor samo kad kompoziciono ima smisla.
+- Bez robota. Mali, nenametljiv „FOLLOW FOR MORE“ dole desno, koji ne zatrpava ekran.
+- Prave slike i isečci sa neta su glavni vizual (crveni marker preko fraze dok se izgovara). Kartice iz koda samo kad nema pravog materijala.
+- Karaoke titlovi (Montserrat, izgovorena reč u boji), tekst ne drhti.
+- Hook je najvažniji: mamac sme da bude ljut, a teorije se navode kao teorije. Kraj je pitanje publici, bez ograde.
+
+## 2. Tekst (postavka)
+- **Hook ≤ 10 s**: ispuni obećanje naslova + tenzija + konkretna vrednost. Otvori sa najjačom tvrdnjom ili rezultatom, pa se vrati na postavku. Bez pozdrava i logoa.
+- **Prvih 30 s**: prvi „deo obećanja“ isporučen; prva promena obrasca do 0:30, druga do 1:30.
+- **Otvorena petlja** između 0:30 i 2:00 koja se zatvara kasnije („treći dokaz je onaj koji…“). Najviše 2–3 aktivne petlje u isto vreme.
+- **Ciklus pitanje → izveštaj → novo pitanje** (Johnny Harris): svaki odgovor otvara novo pitanje.
+- Rečenice povezuj sa **„ali / zato“**, nikad „i onda“.
+- **Re-hook na 40–60%** trajanja (tu je pad gledanosti): novi ulog, preokret ili kontradikcija („sve što sam rekao ima jedan izuzetak…“).
+- Numerisan napredak i povratni pozivi („to je prvi trag; drugi je skuplji“).
+- Kontrast: predstavi informaciju, pa je zakomplikuj.
+- Kraj: odgovori na pitanje iz hooka (hook je ugovor), pa jedno pitanje publici. Bez dugog outra. Poslednjih 5–20 s je zona end screena: neka tu ide samo zaključak.
+- **Za uho**: aktivne, kratke rečenice; jedna misao po rečenici; brojevi napisani rečima na način kako se izgovaraju; bez skraćenica koje TTS čita čudno; bez izdvojenih rečenica od 1–3 reči („No.“, „Yes.“). Zarezima i znakom „|“ upravljaj pauzama.
+- Tempo naracije je oko 150–170 reči/min (titlovi su čitljivi do ~180).
+
+## 3. Montaža i kadrovi
+- Murch: **emocija > priča > ritam > pogled oka**. Rez ide tamo gde se menja ideja, ne po štoperici.
+- Promena na ≤ 2,5 s: kadar duži od toga dobija pod-taktove (blagi zum 3–4% na ključnu reč, podvlačenje, zaokruživanje, sledeća stavka).
+- **Ken Burns**: menjaj smer (L→D, D→L, unutra, napolje) od slike do slike; ne kreći kretanje na prvom frejmu; izlaz sa ease-out.
+- **Prelazi**: menjaj vrste (klizanje, prolaz kroz zum, potiskivanje gore, utapanje), da se ne ponavlja isti. Poglavlja idu kroz tamu. Brzi „whip“ prelazi samo retko.
+- Udarni kontrast: posle gustog dela ide čist ekran sa brojem.
+- Kinetički tekst: brojevi i ključni pojmovi, nikad cele rečenice; 1–2 po minutu kao „stat drop“.
+- Kretanje teksta: ease-out, kratko (8–16 frejmova), bez preteranog odskoka. Kad se sve kreće, ništa se ne ističe: animira se samo ono što je važno.
+- Boja: isti „grade“ na svim fotografijama (blago smanjena zasićenost, malo kontrasta, hladne senke, zrno). Kroz ceo video izgleda kao jedna celina.
+
+## 4. Raspored i čitljivost
+- Bezbedna zona: tekst unutar ~10% od ivica; titlovi u donjoj trećini, iznad trake YouTube kontrola.
+- Titlovi: do 6 reči / ~32 znaka po redu, 1 red, visina ~5% ekrana (56 px na 1080p), beli tekst sa senkom.
+- Tekst mora biti čitljiv na telefonu: najmanje ~22 px za sitne oznake, 40+ px za ključne poruke.
+- Jedan fokus po kadru; centrirana kompozicija; sekundarni elementi idu sa strane, ne na sredinu.
+
+## 5. Glas (Chatterbox, glas 4)
+- exaggeration 0.5–0.55, cfg 0.5 (kontrolisano). Veći exaggeration ubrzava, manji cfg usporava.
+- atempo 1.04. Pauza od 0.45 s između scena, 0.95 s pre poglavlja.
+- Obrada: lagan EQ i kompresija (ne pretrpavati), de-esser i tihi „room tone“ na oko -55 dB, da glas ne zvuči sterilno.
+- Ime koje TTS kvari piše se fonetski u skripti (titlovi uzimaju tačan pravopis iz plana).
+
+## 6. Zvuk
+- Muzika 18–24 dB ispod glasa, ducking 6–12 dB; muzika se menja na granici poglavlja, ne iz trenutka u trenutak.
+- **Tišina pre otkrića**: muzika nestaje 0.6–1 s pred udar poglavlja ili velike brojke, pa udar (vrh risera tačno na frejmu udara).
+- Efekti štedljivo, uvek uz neki događaj (prelaz, marker, pečat). Naizmenično tiho i glasno.
+- Glasnoća: -14 LUFS integrisano, true peak ≤ -1 dBTP.
+
+## 7. Prava i izvori
+- Wikimedia Commons: koristi slobodne licence, uvek sa natpisom na ekranu. Ako je slika neslobodna na Wikipediji, nije slobodna ni za nas.
+- Isečci vesti i sajtova: kratki, uz komentar (fair use). Nikad lažni dokumenti predstavljeni kao pravi.
+- Bez tuđe muzike; koristi samo kodom generisanu ili CC0.
+
+Izvori: prepublish.ai (pattern interrupts), lenspov.com (retention), vortexxcel.com, rivereditor.com, editorduel.com (Johnny Harris), vidgenn.com, nofilmschool/studiobinder (Murch), Nikon/Sound on Sound (tišina pre udara), overseeros/capcut (nivoi muzike), Section 508/EU (titlovi), YouTube Help (fair use), Adobe/Masterclass (Ken Burns), Resemble AI/Chatterbox README (glas).
+
+## 8. Analiza: MagnatesMedia „The INSANE Truth About OpenAI“ (yt-dlp + /watch, 2026-12-05)
+- **Uvod (0:00–2:00):** najmanje 44 reza/min, ali u naletima (medijana 0,1 s, p90 2,2 s). Počinje pravim isečkom intervjua koji provocira („Why should we trust you?“ / „You shouldn't.“). Prelazi su bljesak svetla, TV šum i pocepani papir. 3D logo, munje i čestice; cela paleta je u boji teme (OpenAI zelena). Najava teme stane u ~40 s, pa ide muzički naslov i tek onda priča.
+- **Sredina (8:00–9:30):** samo ~7 reza/min, medijana 10,7 s. Kadar se ipak ne zaustavlja, nego se **gradi**: ikonica uleti, tekst se otkuca, oko nje niču nove ikonice, pojavi se citat, pa kamera odzumira i otkrije da je sve na ekranu u sobi. Promena na 2–3 s bez reza.
+- **Kasnije (20:00–21:30):** ~31 rez/min. Prave snimke (saslušanje, prezentacija) smenjuju se sa siluetama i stilizovanim grafikama. Glitch (RGB) prelazi za dramatične trenutke, a između celina kratak prelaz u crno.
+- **Pouke za nas:**
+  1. Hook može da počne pravim citatom ili isečkom, pa tek onda narator.
+  2. U mirnim delovima kadar se dograđuje, a ne seče.
+  3. Paleta prati temu.
+  4. Glitch se koristi samo za dramatične trenutke.
+  5. Natpis sa imenom ide uz lice, a otkrivanje šire slike se radi povlačenjem kamere unazad.
+
+## 9. Alati (šta postoji u kodu)
+- `tools/planlib.py`: pomoćne funkcije za plan kadrova (`from planlib import *`). Svaki kadar prima: `tr` (slide/zoom/up/fade/glitch), `ann` (krug/podvlačenje/strelica na reč), `pullCue` (kamera unazad), `typing=True` (kucanje) i liniju `{"t":..,"ul":"fraza"}` (podvlačenje na reč).
+- `tools/build_doc.py`: sam ubacuje taktove (blagi zum na jaču reč) tako da nijedan trenutak nije miran duže od 2,5 s. Prelazi se smenjuju, a preklop dva kadra je samo 3 frejma.
+- `src/Doc.tsx`: ujednačen grade fotografija, mali „FOLLOW FOR MORE“ i bez robota.
+- `tools/mix_doc.py`: tišina u muzici i riser pred svako poglavlje, room tone na -55 dB, tiši whoosh-evi.

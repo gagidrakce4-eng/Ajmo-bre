@@ -12,7 +12,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS, SR = 30, 24000
 S = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
 spec = importlib.util.spec_from_file_location("plan", os.path.join(ep, "plan.py")); plan = importlib.util.module_from_spec(spec); spec.loader.exec_module(plan)
-PLAN, ROBOT, ROBOT_AT = plan.PLAN, plan.ROBOT, plan.ROBOT_SAY_AT
+PLAN = plan.PLAN
+ROBOT, ROBOT_AT = {}, {}   # robot izbačen (pravilo korisnika)
 assert len(PLAN) == len(S["scenes"]), (len(PLAN), len(S["scenes"]))
 snaps = json.load(open(os.path.join(ROOT, "public/img/e02s/snaps.json")))
 build = os.path.join(ep, "build"); os.makedirs(build, exist_ok=True)
@@ -115,7 +116,7 @@ for i, shotlist in enumerate(PLAN):
         sh["from"] = fr(max(0, t0)); st.append(sh)
     for j, sh in enumerate(st):
         nxt = st[j + 1]["from"] if j + 1 < len(st) else None
-        sh["to"] = (nxt + 8) if nxt is not None else None
+        sh["to"] = (nxt + 3) if nxt is not None else None   # minimalni preklop: bez mešanja teksta dva kadra
     for sh in st:
         if sh["type"] == "snap":
             sn = snaps[sh["id"]]; sh.update(src=f"img/e02s/{sh['id']}.png", iw=sn["w"], ih=sn["h"], marks=sn["marks"])
@@ -131,6 +132,14 @@ for i, shotlist in enumerate(PLAN):
         if sh.get("stampCue"):
             k = find(i, sh["stampCue"]); sh["stampAt"] = fr(ws[k]["s"]) if k is not None else None
             if sh.get("stampAt"): sfx.append({"t": sh["stampAt"] / FPS + 0.2, "k": "stamp"})
+        for ln in sh.get("lines") or []:                       # podvlačenje linije na reč
+            if isinstance(ln, dict) and ln.get("ul"):
+                k = find(i, ln["ul"]); ln["ulAt"] = fr(ws[k]["s"]) if k is not None else None
+        for an in sh.get("ann") or []:                          # krug/podvlačenje/strelica na reč
+            k = find(i, an["cue"]); an["at"] = fr(ws[k]["s"]) if k is not None else None
+            sfx.append({"t": (an["at"] or 0) / FPS, "k": "pen"})
+        if sh.get("pullCue"):                                   # kamera unazad na reč (otkrivanje šire slike)
+            k = find(i, sh["pullCue"]); sh["pull"] = fr(ws[k]["s"]) if k is not None else None
         if sh.get("secondCue"):
             k = find(i, sh["secondCue"]); sh["second"] = fr(ws[k]["s"]) - 6 if k is not None else None
         sfx.append({"t": sh["from"] / FPS, "k": {"chapter": "chapter", "stat": "stat", "kinetic": "hit"}.get(sh["type"], "whoosh")})
@@ -143,8 +152,38 @@ for i, shotlist in enumerate(PLAN):
 for j, sh in enumerate(shots):
     if sh["to"] is None:
         nxt = next((x["from"] for x in shots[j + 1:]), None)
-        sh["to"] = (nxt + 8) if nxt is not None else fr(total + 1.8)
+        sh["to"] = (nxt + 3) if nxt is not None else fr(total + 1.8)
     sh.pop("at", None)
+
+# prelazi: smenjuju se (ne isti svaki put); poglavlja kroz tamu
+CYCLE = ["slide", "zoom", "up", "slide", "fade", "zoom"]
+for j, sh in enumerate(shots):
+    sh.setdefault("tr", "fade" if sh["type"] == "chapter" else CYCLE[j % len(CYCLE)])
+
+# taktovi: nijedan trenutak bez promene duži od ~2.5 s (75 fr). Događaji u kadru: ulaz, marker, stavke, pečat,
+# anotacije, podvlačenja; praznine se pune blagim zumom na najbližu "jaču" reč (broj, ime, duga reč)
+GAP = 75
+wstarts = [(fr(w["s"]), w["w"]) for w in words]
+strong = lambda w: any(c.isdigit() for c in w) or (w[:1].isupper()) or len(w.strip(".,?!;:")) >= 7
+for sh in shots:
+    ev = [sh["from"]]
+    for k in ("markFrom", "markTo", "stampAt", "second", "pull"):
+        if sh.get(k): ev.append(sh[k])
+    ev += [it["at"] for it in sh.get("items", []) if it.get("at")]
+    ev += [ln["ulAt"] for ln in (sh.get("lines") or []) if isinstance(ln, dict) and ln.get("ulAt")]
+    ev += [a["at"] for a in sh.get("ann") or [] if a.get("at")]
+    if sh["type"] in ("timeline", "grid", "flow") and not sh.get("items"):
+        n = len(sh.get("nodes", [])); ev += [sh["from"] + 6 + q * 30 for q in range(n)]
+    end = sh["to"] - 8
+    beats = []
+    while True:
+        pts = sorted(set([e for e in ev + beats if sh["from"] <= e <= end] + [end]))
+        gaps = [(b - a, a, b) for a, b in zip(pts, pts[1:]) if b - a > GAP]
+        if not gaps: break
+        g, a, b = max(gaps)
+        cand = [(abs(t - (a + b) / 2) - (25 if strong(w) else 0), t) for t, w in wstarts if a + 30 <= t <= b - 30]
+        beats.append(min(cand)[1] if cand else int((a + b) / 2))
+    sh["beats"] = sorted(beats)
 
 # titlovi: grupe do 6 reči / ~34 znaka, prelom na kraju rečenice ili zarezu
 groups, g0, chars = [], 0, 0
