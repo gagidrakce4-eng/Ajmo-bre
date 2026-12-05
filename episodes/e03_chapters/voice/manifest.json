@@ -1,0 +1,60 @@
+{
+ "sr": 24000,
+ "scenes": [
+  {
+   "file": "scene_000.flac",
+   "dur": 2.006,
+   "beats": [
+    {
+     "text": "Chapter one: The Warning.",
+     "start": 0.0,
+     "end": 1.806
+    }
+   ]
+  },
+  {
+   "file": "scene_001.flac",
+   "dur": 1.88,
+   "beats": [
+    {
+     "text": "Chapter two: The Lock.",
+     "start": 0.0,
+     "end": 1.68
+    }
+   ]
+  },
+  {
+   "file": "scene_002.flac",
+   "dur": 2.317,
+   "beats": [
+    {
+     "text": "Chapter three: What the AI Found.",
+     "start": 0.0,
+     "end": 2.117
+    }
+   ]
+  },
+  {
+   "file": "scene_003.flac",
+   "dur": 1.971,
+   "beats": [
+    {
+     "text": "Chapter four: The Ghosts.",
+     "start": 0.0,
+     "end": 1.771
+    }
+   ]
+  },
+  {
+   "file": "scene_004.flac",
+   "dur": 2.262,
+   "beats": [
+    {
+     "text": "Chapter five: Satoshi's Coins.",
+     "start": 0.0,
+     "end": 2.062
+    }
+   ]
+  }
+ ]
+}
