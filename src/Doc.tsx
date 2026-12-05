@@ -823,7 +823,155 @@ const LowerThird: React.FC<{lt?: {name: string; role?: string; inAt?: number}; f
   </div>;
 };
 
-const MAP: Record<string, React.FC<{s: Shot}>> = {talk: TalkShot, map: MapShot, collage: CollageShot, focus: FocusShot, list: ListShot, panels: PanelsShot, photo: PhotoShot, snap: SnapShot, kinetic: KineticShot, stat: StatShot, quote: QuoteShot, dossier: DossierShot,
+// ---- nove animacije 2026-12-05 (lekcije sa YT: MagnatesMedia 3D kamera, ColdFusion mesto/datum, detektivska tabla) ----
+
+// 2.5D dubina: pozadinska fotografija (blago mutna) + isečena osoba (PNG, rembg) ispred; obe se lagano približavaju,
+// osoba brže -> paralaksa bez levo-desno pomeranja. s.src, s.cut, s.cutX (centar, px), s.cutH (visina px), s.lines, s.side
+const DepthShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {opacity} = useIO(s.from, s.to, 0);
+  const p = interpolate(f, [s.from, s.to], [0, 1], {...cl, easing: Easing.inOut(Easing.sin)});
+  const cutX = s.cutX ?? (s.side === 'right' ? 560 : 1360), cutH = s.cutH ?? 1000;
+  const fgIn = interpolate(f, [s.from, s.from + 18], [0, 1], {...cl, easing: snappy});
+  return <AbsoluteFill style={{opacity, overflow: 'hidden'}}>
+    <Img src={img(s.src)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? '50% 40%',
+      transform: `scale(${1.06 + 0.04 * p})`, filter: `blur(${s.bgBlur ?? 3}px) brightness(0.62) saturate(0.85)`}} />
+    <Grade />
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%)'}} />
+    {s.cut && <Img src={img(s.cut)} style={{position: 'absolute', bottom: -10, left: cutX, height: cutH, transform: `translateX(-50%) translateY(${(1 - fgIn) * 60}px) scale(${1.0 + 0.1 * p})`,
+      transformOrigin: '50% 100%', opacity: fgIn, filter: 'drop-shadow(0 30px 60px rgba(0,0,0,0.7)) contrast(1.05)'}} />}
+    {s.lines && <div style={{position: 'absolute', left: s.side === 'right' ? 1040 : 110, top: s.textTop ?? 300, width: 780}}>
+      <Lines lines={s.lines} at={s.from} size={s.size ?? 96} maxW={780} /></div>}
+  </AbsoluteFill>;
+};
+
+// članak u 3D: stranica nagnuta u prostoru (perspektiva), pa na izgovorenu reč uleti traka sa citatom, a članak se zamuti
+// (kao "rack focus"). s.src (snap .png), s.ar, s.quote, s.quoteAt, s.site, s.cut (opciono osoba levo)
+const ArticleShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {opacity} = useIO(s.from, s.to, 0);
+  const qa = isN(s.quoteAt) ? s.quoteAt - 3 : s.from + 30;
+  const q = interpolate(f, [qa, qa + 16], [0, 1], {...cl, easing: snappy});
+  const tx = interpolate(f, [qa + 6, qa + 30], [0, 1], cl);
+  const p = interpolate(f, [s.from, s.to], [0, 1], cl);
+  const W = s.cut ? 1040 : 1240, ar = s.ar ?? 0.62;
+  const quote = String(s.quote ?? '');
+  return <AbsoluteFill style={{opacity, overflow: 'hidden'}}>
+    <BgBlur src={s.bg ?? s.src} from={s.from} to={s.to} opacity={0.2} />
+    <div style={{position: 'absolute', left: s.cut ? 760 : 340, top: 470 - W * ar / 2, width: W, height: W * ar, perspective: 1800}}>
+      <div style={{width: '100%', height: '100%', transform: `rotateY(${-16 + 4 * p}deg) rotateX(5deg) scale(${1.0 + 0.04 * p})`, transformStyle: 'preserve-3d',
+        background: '#fff', borderRadius: 6, overflow: 'hidden', boxShadow: '0 50px 120px rgba(0,0,0,0.8)', filter: `blur(${q * 3}px) brightness(${1 - q * 0.3})`}}>
+        <Img src={img(s.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? '50% 0%'}} />
+      </div>
+    </div>
+    {s.cut && <Img src={img(s.cut)} style={{position: 'absolute', bottom: 0, left: 380, height: 980, transform: `translateX(-50%) scale(${1 + 0.06 * p})`, transformOrigin: '50% 100%',
+      filter: 'drop-shadow(0 30px 60px rgba(0,0,0,0.8))'}} />}
+    {f >= qa && <div style={{position: 'absolute', left: s.cut ? 700 : 260, right: 160, top: 560, transform: `translateX(${(1 - q) * 120}px)`, opacity: q,
+      background: 'rgba(14,38,46,0.96)', borderLeft: `10px solid ${D.red}`, padding: '28px 40px', boxShadow: '0 30px 80px rgba(0,0,0,0.7)'}}>
+      <div style={{fontFamily: 'Georgia, "Times New Roman", serif', fontSize: fitQ(quote, 66), lineHeight: 1.2, color: '#F4F1E8',
+        clipPath: `inset(0 ${(1 - tx) * 100}% 0 0)`}}>{quote}</div>
+    </div>}
+    {s.site && <div style={{position: 'absolute', left: 80, top: 50, fontFamily: D.font, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: D.white, background: 'rgba(10,11,13,0.8)', padding: '8px 16px', borderRadius: 8}}>{s.site}</div>}
+  </AbsoluteFill>;
+};
+
+// detektivska tabla: polaroid fotografije se zakače na tamnu tablu (na reč), crveni konac se iscrta između njih (na reč)
+// s.items [{src, label, inAt, x, y, rot}], s.links [{a, b, inAt, label}]
+const BOARD: Record<number, [number, number][]> = {2: [[560, 450], [1360, 470]], 3: [[480, 330], [1440, 340], [960, 640]], 4: [[460, 300], [1460, 300], [600, 680], [1320, 680]],
+  5: [[440, 290], [960, 250], [1480, 290], [640, 680], [1280, 680]], 6: [[420, 280], [960, 240], [1500, 280], [420, 700], [960, 690], [1500, 700]]};
+const BoardShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {opacity} = useIO(s.from, s.to, 0);
+  const items = s.items as {src: string; label?: string; inAt?: number; x?: number; y?: number; rot?: number; w?: number}[];
+  const links = (s.links ?? []) as {a: number; b: number; inAt?: number; label?: string}[];
+  const n = items.length; const slots = BOARD[Math.max(2, Math.min(6, n))];
+  const ats = items.map((it, i) => { const t = isN(it.inAt) ? it.inAt - 2 : s.from + 4 + i * 16; return i === 0 ? Math.min(t, s.from + 4) : t; });
+  const pos = items.map((it, i) => [it.x ?? slots[i % slots.length][0], it.y ?? slots[i % slots.length][1]]);
+  const W = (i: number) => items[i].w ?? (n <= 3 ? 400 : 330);
+  const z = interpolate(f, [s.from, s.to], [1.0, 1.05], cl);
+  return <AbsoluteFill style={{opacity, overflow: 'hidden'}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #2a2420 0%, #15110f 70%, #0b0908 100%)'}} />
+    {s.bg && <BgBlur src={s.bg} from={s.from} to={s.to} opacity={0.12} />}
+    <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '50% 45%'}}>
+      <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, zIndex: 40, overflow: 'visible'}}>
+        {links.map((l, i) => {
+          const t = isN(l.inAt) ? l.inAt - 2 : s.from + 30 + i * 20;
+          if (f < t || f < ats[l.a] || f < ats[l.b]) return null;
+          const k = interpolate(f, [t, t + 18], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
+          const [x1, y1] = pos[l.a], [x2, y2] = pos[l.b];
+          const ya = y1 - W(l.a) * 0.42, yb = y2 - W(l.b) * 0.42;
+          const mx = (x1 + x2) / 2, my = (ya + yb) / 2 + 70;
+          return <g key={i}>
+            <path d={`M ${x1} ${ya} Q ${mx} ${my} ${x2} ${yb}`} fill="none" stroke="#D11F2F" strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k}
+              style={{filter: 'drop-shadow(0 4px 4px rgba(0,0,0,0.6))'}} />
+            {l.label && k > 0.95 && <foreignObject x={mx - 220} y={(ya + yb) / 2 + 35 - 20} width={440} height={50}>
+              <div style={{display: 'flex', justifyContent: 'center'}}><span style={{background: '#D11F2F', color: '#fff', fontFamily: D.font, fontWeight: 900, fontSize: 24, letterSpacing: 2,
+                padding: '6px 14px', borderRadius: 4, opacity: interpolate(f, [t + 16, t + 24], [0, 1], cl)}}>{l.label}</span></div></foreignObject>}
+          </g>;
+        })}
+      </svg>
+      {items.map((it, i) => {
+        const t = ats[i]; if (f < t) return null;
+        const q = interpolate(f, [t, t + 10], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+        const sc = interpolate(f, [t, t + 10], [1.25, 1], {...cl, easing: Easing.out(Easing.cubic)});
+        const w = W(i); const [cx, cy] = pos[i];
+        const rot = it.rot ?? ((i % 2 ? 1 : -1) * (2 + (i * 1.3) % 3));
+        return <div key={i} style={{position: 'absolute', left: cx - w / 2, top: cy - w * 0.5, width: w, opacity: q, transform: `rotate(${rot}deg) scale(${sc})`, zIndex: 10 + i,
+          background: '#F2EFE6', padding: '14px 14px 0 14px', boxShadow: `0 ${10 + 30 * (sc - 1) * 4}px ${30 + 60 * (sc - 1) * 4}px rgba(0,0,0,0.7)`}}>
+          <div style={{width: w - 28, height: (w - 28) * 0.8, overflow: 'hidden', background: '#ddd'}}>
+            <Img src={img(it.src)} style={{width: '100%', height: '100%', objectFit: it.src.endsWith('.png') ? 'contain' : 'cover', objectPosition: '50% 30%', filter: 'saturate(0.8) sepia(0.12)'}} />
+          </div>
+          <div style={{height: 62, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: D.font, fontWeight: 800, fontSize: w > 360 ? 26 : 22, color: '#1d1b18', letterSpacing: 1}}>{it.label ?? ''}</div>
+          <div style={{position: 'absolute', left: w / 2 - 13, top: -12, width: 26, height: 26, borderRadius: 13, background: 'radial-gradient(circle at 35% 35%, #ff6b6b, #b3121f 70%)',
+            boxShadow: '0 4px 8px rgba(0,0,0,0.6)'}} />
+        </div>;
+      })}
+    </AbsoluteFill>
+    {s.title && <div style={{position: 'absolute', top: 40, width: '100%', textAlign: 'center', fontFamily: D.font, fontWeight: 900, fontSize: 50, color: D.white, textShadow: '0 4px 20px rgba(0,0,0,0.8)', zIndex: 60}}>{s.title}</div>}
+  </AbsoluteFill>;
+};
+
+// velika godina sa toplim sjajem; broji od fromYear do year, pa podnaslov na reč. s.year, s.fromYear, s.sub, s.subAt, s.bg
+const YearShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {opacity} = useIO(s.from, s.to, 0);
+  const y0 = s.fromYear ?? s.year, y1 = s.year;
+  const k = interpolate(f, [s.from + 2, s.from + 26], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+  const yr = Math.round(y0 + (y1 - y0) * k);
+  const sa = isN(s.subAt) ? s.subAt - 3 : s.from + 30;
+  const q = interpolate(f, [sa, sa + 14], [0, 1], {...cl, easing: snappy});
+  return <AbsoluteFill style={{opacity, overflow: 'hidden'}}>
+    {s.bg && <><Img src={img(s.bg)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? '50% 40%',
+      transform: `scale(${interpolate(f, [s.from, s.to], [1.02, 1.07], cl)})`, filter: 'brightness(0.35) saturate(0.6) blur(2px)'}} /><Grade /></>}
+    <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column', paddingBottom: 120}}>
+      <div style={{fontFamily: D.font, fontWeight: 900, fontSize: 330, letterSpacing: -10, lineHeight: 1, fontVariantNumeric: 'tabular-nums',
+        background: 'linear-gradient(180deg, #FFE3A3 0%, #FFA640 45%, #FF5A1F 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
+        filter: 'drop-shadow(0 0 40px rgba(255,120,40,0.55)) drop-shadow(0 10px 30px rgba(0,0,0,0.8))'}}>{yr}</div>
+      {s.sub && <div style={{marginTop: 20, opacity: q, transform: `translateY(${(1 - q) * 30}px)`, fontFamily: D.font, fontWeight: 800, fontSize: 54, color: D.white,
+        textShadow: '0 6px 30px rgba(0,0,0,0.9)', textAlign: 'center', maxWidth: 1500}}>{s.sub}</div>}
+    </AbsoluteFill>
+  </AbsoluteFill>;
+};
+
+// mesto i datum (kao ColdFusion): otkucava se gore levo preko bilo kog kadra. s.place = {t, d, inAt}
+const PlaceTag: React.FC<{pl?: {t: string; d?: string; inAt?: number}; from: number; to: number; low?: boolean}> = ({pl, from, to, low}) => {
+  const f = useCurrentFrame();
+  if (!pl) return null;
+  const t = isN(pl.inAt) ? pl.inAt - 3 : from + 8;
+  if (f < t) return null;
+  const full = pl.t.toUpperCase();
+  const n = Math.min(full.length, Math.floor((f - t) * 1.6));
+  const dq = interpolate(f, [t + full.length / 1.6, t + full.length / 1.6 + 10], [0, 1], cl);
+  const out = interpolate(f, [to - 10, to], [1, 0], cl);
+  return <div style={{position: 'absolute', left: 80, top: low ? 120 : 56, opacity: out, fontFamily: D.font, zIndex: 80}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 12, fontWeight: 900, fontSize: 30, letterSpacing: 4, color: D.white, textShadow: '0 3px 14px rgba(0,0,0,0.9)'}}>
+      <svg width={22} height={28} viewBox="0 0 22 28"><path d="M11 0C5 0 0 5 0 11c0 8 11 17 11 17s11-9 11-17C22 5 17 0 11 0zm0 15a4 4 0 110-8 4 4 0 010 8z" fill={D.red} /></svg>
+      <span>{full.slice(0, n)}</span></div>
+    {pl.d && <div style={{marginLeft: 34, marginTop: 6, opacity: dq, fontWeight: 700, fontSize: 22, letterSpacing: 3, color: D.muted, textShadow: '0 3px 14px rgba(0,0,0,0.9)'}}>{pl.d.toUpperCase()}</div>}
+  </div>;
+};
+
+const MAP: Record<string, React.FC<{s: Shot}>> = {depth: DepthShot, article: ArticleShot, board: BoardShot, year: YearShot, talk: TalkShot, map: MapShot, collage: CollageShot, focus: FocusShot, list: ListShot, panels: PanelsShot, photo: PhotoShot, snap: SnapShot, kinetic: KineticShot, stat: StatShot, quote: QuoteShot, dossier: DossierShot,
   flow: FlowShot, timeline: TimelineShot, grid: GridShot, versus: VersusShot, chapter: ChapterShot, devices: DevicesShot, chart: ChartShot};
 
 // omotač kadra: vrsta prelaza (s.tr), taktovi zuma na ključne reči (s.beats) i anotacije (s.ann)
@@ -865,6 +1013,7 @@ const ShotWrap: React.FC<{s: Shot; children: React.ReactNode}> = ({s, children})
       {children}
       <Annotations ann={s.ann} />
       <LowerThird lt={s.lt} from={s.from} to={s.to} />
+      <PlaceTag pl={s.place} from={s.from} to={s.to} low={!!s.tag || !!s.site} />
     </AbsoluteFill>
     {tr === 'wipe' && ci > 0 && ci < 1 && <div style={{position: 'absolute', top: 0, bottom: 0, left: ci * 1920 - 4, width: 8, background: D.red, boxShadow: `0 0 40px 10px ${D.red}`}} />}
   </OutCtx.Provider></VarCtx.Provider>;

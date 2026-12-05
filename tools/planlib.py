@@ -174,3 +174,42 @@ def LT(name, role=None, at=None):
 
 def ROW(k, v, at=None):
     return {kk: vv for kk, vv in dict(k=k, v=v, inAt=at).items() if vv is not None}
+
+
+# ---- nove animacije 2026-12-05 (PLAYBOOK §13) ----
+def PLACE(t, d=None, at=None):
+    """mesto i datum gore levo, otkucava se: P(..., place=PLACE('Santa Clara, California', 'June 2, 2025', 'Santa'))"""
+    return {k: v for k, v in dict(t=t, d=d, inAt=at).items() if v is not None}
+
+
+def DEPTH(at, src, cut, lines=None, side="left", cutX=None, cutH=None, **x):
+    """2.5D: pozadinska fotografija + isečena osoba (PNG preko rembg) ispred; tekst sa strane 'side'.
+    Isečak: py -3.12 -c "from rembg import remove;from PIL import Image;remove(Image.open('a.jpg')).save('a_cut.png')" """
+    return dict(**x, type="depth", at=at, src=I(src), cut=I(cut), side=side, cutX=cutX, cutH=cutH,
+                lines=[{"t": l} if isinstance(l, str) else l for l in lines] if lines else None)
+
+
+def ART(at, sid, quote, quoteAt, site=None, cut=None, **x):
+    """članak u 3D + traka sa citatom (tačna rečenica iz članka!) na izgovorenu reč; sid = 's_xxx' isečak"""
+    sn = _snaps()[sid]
+    return dict(**x, type="article", at=at, src=f"img/{EP_IMG}s/{sid}.png", ar=round(min(0.75, max(0.3, sn["h"] / sn["w"])), 3),
+                quote=quote, quoteAt=quoteAt, site=site, cut=I(cut) if cut else None)
+
+
+def BI(src, label=None, at=None, **k):
+    """polaroid na tabli"""
+    return {kk: v for kk, v in dict(src=I(src), label=label, inAt=at, **k).items() if v is not None}
+
+
+def LINK(a, b, at=None, label=None):
+    """crveni konac od polaroida a do b (indeksi), iscrta se na reč"""
+    return {k: v for k, v in dict(a=a, b=b, inAt=at, label=label).items() if v is not None}
+
+
+def BOARD(at, items, links=(), title=None, bg=None, **x):
+    return dict(**x, type="board", at=at, items=list(items), links=list(links), title=title, bg=I(bg) if bg else None)
+
+
+def YEAR(at, year, fromYear=None, sub=None, subAt=None, bg=None, **x):
+    """velika godina (narandžasti sjaj), broji od fromYear; podnaslov na reč"""
+    return dict(**x, type="year", at=at, year=year, fromYear=fromYear, sub=sub, subAt=subAt, bg=I(bg) if bg else None)

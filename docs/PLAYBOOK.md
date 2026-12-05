@@ -138,3 +138,32 @@ MagnatesMedia (tutorijal "Vane Motion"):
 8. **Godina/datum kao naslov** sa narandžastim gradijentom i blagim sjajem, pojavi se tačno kad se izgovori (slovo po slovo).
 9. **Kolor gradacija** za filmski izgled (blaga difuzija svetlih delova, minimalna hromatska aberacija), **motion blur** na svim pokretima.
 10. Meke ivice (feather maska) na isečenim slojevima, nikad oštar rub fotografije.
+
+## 13. Lekcije sa YT, runda 2 (2026-12-05) + nove animacije
+
+**Paddy Galloway (Colin & Samir, "The New Rules of YouTube (2027)", WyiGFFTnIS4)**
+- TV je sada >50% gledanja velikih kanala; prosečna dužina long-form videa +51% od 2020 (20+ min česti). Ako biraš između odličnih 12 i odličnih 24 min -> 24.
+- Prvih ~15 s i dalje odlučuje: **potvrdi klik** (tačno ono što thumbnail obećava) + jedno neočekivano iznenađenje + malo ličnosti/stava. Primer: 51-min video, intro 16 s. Posle toga sme da "diše".
+- "Every / comprehensive" formati rade (sve o X, cela priča, kompletan dosije) — osećaj da dobijaš celu stvar. Za nas: "The full story of...", "Everything we know about...".
+- Serija/emisija sa prepoznatljivim formatom gradi povratne gledaoce (PROOF MODE = serija istraga, isti izgled, isti "verdict" kraj).
+- Thumbnail: prazan prostor oko glavnog objekta, mali ljudski detalj daje razmeru; AI-poboljšan thumbnail je prihvaćen ako prikazuje ono što JESTE u videu.
+- Jedan slabiji video ne "kažnjava" kanal (analogija sa napadačem koji jednu utakmicu ne da gol).
+- Ljudska prednost u AI eri: pristup (pravi dokumenti, pravi snimci, izvori) — zato prave slike/snimke umesto AI kartica.
+
+**Johnny Harris ("How I Make My Maps", GsojLuJpe_0)**
+- Čista mapa: ukloniti sve labele/granice koje ne služe priči, pa dodati svoje.
+- Kamera na mapi nikad ne skače: kreni široko -> uleti na državu -> dok stoji, lagano nagni (pitch) -> uleti na grad; rotacija (bearing) blago zakasni za kretanjem ("orbit").
+- Država se "upiše" (wipe 0->100% s leva na desno) dok kamera ulazi. TODO za MapShot: wipe-fill države + blagi nagib.
+
+**MagnatesMedia (analiza "How to Edit like MagnatesMedia", xhKdizj81BU)**
+- Isečena osoba (PNG) ispred zamućenog članka/fotografije + 3D kamera sa dubinskom oštrinom; traka sa citatom (tamno-tirkizna, serif) uleti ispred.
+- Polaroid fotografija sa natpisom povezana narandžastom/crvenom linijom sa sledećim objektom ("evidence board").
+- Overleji (zrno filma, varnice, sneg) samo kao 2D sloj, ne pomeraju se sa kamerom. Naslov poglavlja: ogroman žuti/beli bold preko tamnog lica.
+
+**Nove animacije (Doc.tsx + planlib), test: episodes/zz_fx_test2**
+- `DEPTH(at, 'bg.jpg', 'osoba_cut.png', lines, side)` — 2.5D: pozadina blago mutna, osoba ispred raste brže (paralaksa samo kroz zoom-in, bez levo-desno). Isečak: rembg (komanda u docstringu).
+- `ART(at, 's_xxx', quote, quoteAt, site)` — članak nagnut u 3D, na reč uleti traka sa citatom, članak se zamuti (rack focus). Citat MORA biti tačna rečenica iz članka.
+- `BOARD(at, [BI(img, label, cue)...], [LINK(a, b, cue, label)...])` — detektivska tabla: polaroidi se zakače na reč, crveni konac se iscrta na reč, natpis na sredini konca.
+- `YEAR(at, 2024, fromYear=2019, sub=..., subAt=cue, bg=...)` — ogromna godina, narandžasti gradijent + sjaj, broji do godine.
+- `place=PLACE('Santa Clara, California', 'June 2, 2025', cue)` na BILO kom kadru — mesto (pin ikona) se otkuca gore levo, datum ispod.
+- SFX: board=hit, article quote=swipe, year sub=pop.

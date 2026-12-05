@@ -213,7 +213,8 @@ for i, shotlist in enumerate(PLAN):
             k = find(i, sh["secondCue"]); sh["second"] = fr(ws[k]["s"]) - 6 if k is not None else None
         ev = []; resolve_at(i, sh, ws, ev)
         SK = {"talk": {"inAt": "swipe", "sayAt": "flip", "stampAt": "stamp"}, "collage": {"inAt": "hit"}, "map": {"inAt": "pop"}, "list": {"inAt": "tick"},
-              "panels": {"inAt": "swipe"}, "focus": {"inAt": "pen"}}.get(sh["type"], {"inAt": "pop", "stampAt": "stamp"})
+              "panels": {"inAt": "swipe"}, "focus": {"inAt": "pen"},
+              "board": {"inAt": "hit"}, "article": {"quoteAt": "swipe"}, "year": {"subAt": "pop"}, "depth": {"inAt": "pop"}}.get(sh["type"], {"inAt": "pop", "stampAt": "stamp"})
         for key, t in ev:
             if key in SK: sfx.append({"t": max(0, t - (6 if key == "inAt" and sh["type"] == "talk" else 0)) / FPS, "k": SK[key]})
         if sh["type"] == "focus" and not sh.get("iw") and Image is not None:
