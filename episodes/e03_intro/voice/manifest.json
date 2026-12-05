@@ -1,0 +1,27 @@
+{
+ "sr": 24000,
+ "scenes": [
+  {
+   "file": "scene_000.flac",
+   "dur": 1.947,
+   "beats": [
+    {
+     "text": "This is the end of Bitcoin.",
+     "start": 0.0,
+     "end": 1.747
+    }
+   ]
+  },
+  {
+   "file": "scene_001.flac",
+   "dur": 1.159,
+   "beats": [
+    {
+     "text": "Or is it?",
+     "start": 0.0,
+     "end": 0.959
+    }
+   ]
+  }
+ ]
+}
