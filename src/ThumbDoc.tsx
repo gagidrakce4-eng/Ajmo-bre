@@ -33,8 +33,7 @@ export const ThumbDoc: React.FC<ThumbDocProps> = ({bg, bgTint = 'rgba(120,10,16,
     </svg>}
     {/* osoba: isečak poravnat uz desnu i donju ivicu kadra (ramena izlaze iz kadra, nema odsečenih ivica) */}
     <Img src={staticFile(person)} style={{position: 'absolute', right: 0, bottom: 0, height: personH,
-      filter: 'drop-shadow(-14px 10px 30px rgba(0,0,0,0.85)) contrast(1.08) saturate(1.05)',
-      WebkitMaskImage: 'linear-gradient(to right, transparent 0px, #000 60px)'}} />
+      filter: 'drop-shadow(-14px 10px 30px rgba(0,0,0,0.85)) contrast(1.08) saturate(1.05)'}} />
     {circle && <div style={{position: 'absolute', left: 46, top: 28, width: circleD, height: circleD, borderRadius: circleD / 2, overflow: 'hidden',
       border: '9px solid #fff', boxShadow: '0 16px 50px rgba(0,0,0,0.8)'}}>
       <Img src={staticFile(circle)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: circlePos, transform: 'scale(1.25)', transformOrigin: circlePos}} />

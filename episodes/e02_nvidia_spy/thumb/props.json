@@ -1,3 +1,3 @@
-{"bg": "img/e02/nasdaq.jpg", "bgBlur": 12, "chart": true, "logo": "img/thumb/nvidia_logo.png", "person": "img/thumb/jensen_cut.png", "personH": 760,
+{"bg": "img/e02/nasdaq.jpg", "bgBlur": 12, "chart": true, "logo": "img/thumb/nvidia_logo.png", "person": "img/thumb/jensen2_cut.png", "personH": 655,
  "circle": "img/e02/alice.jpg", "circlePos": "50% 28%", "circleD": 390,
  "lines": [{"t": "She gave China"}, {"t": "everything?", "box": true}], "size": 100}
