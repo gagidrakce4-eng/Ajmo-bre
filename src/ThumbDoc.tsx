@@ -8,15 +8,17 @@ export type ThumbDocProps = {
   bg?: string; bgTint?: string;            // pozadinska slika (zamućena) + boja preko
   logo?: string; logoColor?: string;       // crni/providni logo -> obojen
   person: string; personH?: number; personX?: number;   // isečen PNG
-  circle?: string; circlePos?: string;     // slika u krugu
+  circle?: string; circlePos?: string; circleD?: number;  // slika u krugu
+  chart?: boolean;                         // crvena linija pada berze u pozadini
+  bgBlur?: number;
   lines: {t: string; box?: boolean}[];     // tekst; box = crvena kutija
   size?: number;
 };
 
-export const ThumbDoc: React.FC<ThumbDocProps> = ({bg, bgTint = 'rgba(120,10,16,0.55)', logo, logoColor = '#76B900', person, personH = 820, personX = 560,
-  circle, circlePos = '50% 25%', lines, size = 104}) => (
+export const ThumbDoc: React.FC<ThumbDocProps> = ({bg, bgTint = 'rgba(120,10,16,0.55)', logo, logoColor = '#76B900', person, personH = 900,
+  circle, circlePos = '50% 25%', circleD = 390, chart = false, bgBlur = 10, lines, size = 104}) => (
   <AbsoluteFill style={{background: '#0B0B0D', overflow: 'hidden'}}>
-    {bg && <Img src={staticFile(bg)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(6px) saturate(0.6) brightness(0.55)', transform: 'scale(1.08)'}} />}
+    {bg && <Img src={staticFile(bg)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: `blur(${bgBlur}px) saturate(0.7) brightness(0.5)`, transform: 'scale(1.1)'}} />}
     <AbsoluteFill style={{background: `linear-gradient(100deg, ${bgTint} 0%, rgba(11,11,13,0.5) 55%, rgba(11,11,13,0.2) 100%)`}} />
     {logo && <>
       {/* logo sa blagim RGB pomakom (glitch) */}
@@ -24,9 +26,16 @@ export const ThumbDoc: React.FC<ThumbDocProps> = ({bg, bgTint = 'rgba(120,10,16,
         <div key={i} style={{position: 'absolute', right: -40 + (dx as number), top: 46, width: 880, height: 166, background: c as string, opacity: i < 2 ? 0.9 : 0.95,
           WebkitMaskImage: `url(${staticFile(logo)})`, WebkitMaskSize: 'contain', WebkitMaskRepeat: 'no-repeat', WebkitMaskPosition: 'right center'}} />)}
     </>}
-    <Img src={staticFile(person)} style={{position: 'absolute', left: personX, bottom: -40, height: personH,
-      filter: 'drop-shadow(0 0 2px rgba(255,255,255,0.9)) drop-shadow(0 18px 40px rgba(0,0,0,0.85)) contrast(1.08) saturate(1.05)'}} />
-    {circle && <div style={{position: 'absolute', left: 54, top: 40, width: 320, height: 320, borderRadius: 160, overflow: 'hidden',
+    {chart && <svg width={1280} height={720} style={{position: 'absolute', left: 0, top: 0}}>
+      <defs><filter id="gl"><feGaussianBlur stdDeviation="6" /></filter></defs>
+      {[0, 1].map((k) => <polyline key={k} points="0,150 90,135 160,190 230,170 300,250 370,225 450,320 520,300 600,390 680,370 760,470 840,450 930,560 1010,540 1100,650 1280,720"
+        fill="none" stroke="#FF2D3A" strokeWidth={k ? 7 : 16} opacity={k ? 0.75 : 0.35} filter={k ? undefined : 'url(#gl)'} strokeLinejoin="round" />)}
+    </svg>}
+    {/* osoba: isečak poravnat uz desnu i donju ivicu kadra (ramena izlaze iz kadra, nema odsečenih ivica) */}
+    <Img src={staticFile(person)} style={{position: 'absolute', right: 0, bottom: 0, height: personH,
+      filter: 'drop-shadow(-14px 10px 30px rgba(0,0,0,0.85)) contrast(1.08) saturate(1.05)',
+      WebkitMaskImage: 'linear-gradient(to right, transparent 0px, #000 60px)'}} />
+    {circle && <div style={{position: 'absolute', left: 46, top: 28, width: circleD, height: circleD, borderRadius: circleD / 2, overflow: 'hidden',
       border: '9px solid #fff', boxShadow: '0 16px 50px rgba(0,0,0,0.8)'}}>
       <Img src={staticFile(circle)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: circlePos, transform: 'scale(1.25)', transformOrigin: circlePos}} />
     </div>}
