@@ -1,0 +1,25 @@
+{
+ "title": "e03 chapter announcements",
+ "scenes": [
+  {
+   "say": "Chapter one: The Warning.",
+   "robot": false
+  },
+  {
+   "say": "Chapter two: The Lock.",
+   "robot": false
+  },
+  {
+   "say": "Chapter three: What the AI Found.",
+   "robot": false
+  },
+  {
+   "say": "Chapter four: The Ghosts.",
+   "robot": false
+  },
+  {
+   "say": "Chapter five: Satoshi's Coins.",
+   "robot": false
+  }
+ ]
+}
