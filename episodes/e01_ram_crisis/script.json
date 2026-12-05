@@ -214,7 +214,7 @@
      "num": 29,
      "suffix": " YEARS",
      "size": 150,
-     "caption": "CRUCIAL \u00b7 1996 \u2013 2025"
+     "caption": "CRUCIAL · 1996 – 2025"
     }
    ]
   },
@@ -265,7 +265,7 @@
     {
      "t": "quote",
      "at": "said this",
-     "label": "MICRON \u00b7 SUMIT SADANA, CHIEF BUSINESS OFFICER",
+     "label": "MICRON · SUMIT SADANA, CHIEF BUSINESS OFFICER",
      "text": "The AI-driven growth in the data center has led to a surge in demand for memory and storage.",
      "hl": [
       "surge in demand"
@@ -341,7 +341,7 @@
     {
      "t": "note",
      "at": "TrendForce",
-     "label": "SOURCE \u00b7 TRENDFORCE",
+     "label": "SOURCE · TRENDFORCE",
      "c": "amber",
      "text": "Market research firm tracking memory contract prices",
      "w": 1100,
@@ -350,25 +350,25 @@
     {
      "t": "bars",
      "at": "regular DRAM",
-     "title": "FORECAST \u00b7 Q4 2026 vs Q3 \u00b7 UP TO",
+     "title": "FORECAST · Q4 2026 vs Q3 · UP TO",
      "unit": "%",
      "items": [
       {
        "label": "DRAM",
-       "sub": "CONVENTIONAL \u00b7 10\u201315%",
+       "sub": "CONVENTIONAL · 10–15%",
        "v": 15,
        "at": "regular DRAM"
       },
       {
        "label": "DRAM + HBM",
-       "sub": "ALL DRAM \u00b7 15\u201320%",
+       "sub": "ALL DRAM · 15–20%",
        "v": 20,
        "at": "Including high",
        "c": "amber"
       },
       {
        "label": "NAND",
-       "sub": "SSD CHIPS \u00b7 15\u201320%",
+       "sub": "SSD CHIPS · 15–20%",
        "v": 20,
        "at": "NAND flash",
        "c": "teal"
@@ -589,12 +589,12 @@
      "prefix": "+",
      "suffix": "%",
      "size": 180,
-     "caption": "RTX 50 US LISTINGS \u00b7 AUG 2026 \u00b7 UP TO"
+     "caption": "RTX 50 US LISTINGS · AUG 2026 · UP TO"
     },
     {
      "t": "bars",
      "at": "fifty sixty",
-     "title": "RTX 5060 TI 16GB \u00b7 US LISTINGS",
+     "title": "RTX 5060 TI 16GB · US LISTINGS",
      "prefix": "$",
      "lw": 260,
      "items": [
@@ -625,8 +625,8 @@
      "at": "also reports",
      "source": "INDUSTRY REPORTS",
      "date": "JULY 2026",
-     "text": "Nvidia kit prices to partners up 20\u201330%",
-     "hl": "20\u201330%",
+     "text": "Nvidia kit prices to partners up 20–30%",
+     "hl": "20–30%",
      "hlCue": "20 to 30",
      "w": 880
     },
@@ -796,7 +796,7 @@
     {
      "t": "punch",
      "at": "thousands",
-     "text": "\u00d710,000s",
+     "text": "×10,000s",
      "c": "orange",
      "size": 240,
      "dur": 1.1
@@ -814,16 +814,16 @@
      "at": "Micron has said",
      "label": "MICRON, 2024",
      "c": "teal",
-     "text": "HBM takes ~3\u00d7 the wafer supply of DDR5 for the same number of bits",
+     "text": "HBM takes ~3× the wafer supply of DDR5 for the same number of bits",
      "w": 1000
     },
     {
      "t": "stat",
      "at": "three times",
      "num": 3,
-     "suffix": "\u00d7",
+     "suffix": "×",
      "size": 200,
-     "caption": "WAFER SUPPLY \u00b7 HBM vs DDR5"
+     "caption": "WAFER SUPPLY · HBM vs DDR5"
     }
    ]
   },
@@ -937,7 +937,7 @@
     {
      "t": "note",
      "at": "Acer's CEO",
-     "label": "ACER CEO \u00b7 REPORTED",
+     "label": "ACER CEO · REPORTED",
      "c": "amber",
      "text": "Doesn't expect the crisis to last until 2030",
      "w": 940
@@ -1049,7 +1049,7 @@
     {
      "t": "punch",
      "at": "Boom, then",
-     "text": "BOOM \u2192 BUST",
+     "text": "BOOM → BUST",
      "c": "white",
      "size": 170,
      "dur": 1.4
@@ -1121,7 +1121,7 @@
     {
      "t": "note",
      "at": "need RAM",
-     "label": "01 \u00b7 NEED IT NOW?",
+     "label": "01 · NEED IT NOW?",
      "c": "orange",
      "text": "Waiting for a crash is a gamble.",
      "w": 960,
@@ -1151,7 +1151,7 @@
     {
      "t": "note",
      "at": "single price",
-     "label": "02 \u00b7 CHECK THE HISTORY",
+     "label": "02 · CHECK THE HISTORY",
      "c": "teal",
      "text": "Listings jump around from week to week.",
      "w": 960,
@@ -1181,7 +1181,7 @@
     {
      "t": "note",
      "at": "panic buy",
-     "label": "03 \u00b7 DON'T PANIC BUY",
+     "label": "03 · DON'T PANIC BUY",
      "c": "amber",
      "text": "Buy what you need, not what you fear.",
      "w": 960,
@@ -1270,5 +1270,27 @@
     }
    ]
   }
+ ],
+ "yt_title": "The RAM Crisis: What's Real and What's Hype (Every Claim Checked)",
+ "yt_intro": "RAM prices are exploding. Graphics cards will cost a fortune. The shortage won't end until 2030. You've seen the headlines, but which of them actually hold up? We took the six biggest claims about the 2026 memory crisis and checked each one against the paper trail: VERIFIED if it's on the record, REPORTED if it comes from forecasts or unconfirmed reports, UNPROVEN if nobody can back it up.\n\nNot financial or buying advice. Prices and forecasts change every few weeks; check the date.",
+ "sources": [
+  "Micron Technology press release: Micron to exit the Crucial consumer business (Dec 3, 2025), investors.micron.com",
+  "TrendForce: Q4 2026 DRAM and NAND Flash contract price forecast (Sep 30, 2026), trendforce.com",
+  "Industry reports on Nvidia GPU + memory kit pricing to board partners (July 2026); not confirmed by Nvidia",
+  "Analysis of US retail listings for RTX 50 series graphics cards (August 2026)",
+  "Nvidia product pages: B200 / RTX 50 series memory specifications, nvidia.com"
+ ],
+ "tags": [
+  "RAM prices",
+  "memory shortage",
+  "DRAM",
+  "RTX 50",
+  "GPU prices",
+  "Micron Crucial",
+  "TrendForce",
+  "HBM",
+  "AI data centers",
+  "fact check",
+  "PC building 2026"
  ]
 }

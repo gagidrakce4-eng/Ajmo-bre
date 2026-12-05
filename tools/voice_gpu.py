@@ -49,8 +49,11 @@ def worker(rank, ep, jobs, dev):
 
 def main():
     import torch, torch.multiprocessing as mp
-    eps = [os.path.dirname(p) for p in sorted(glob.glob(os.path.join(ROOT, "episodes", "*", "script.json")))
-           if not os.path.exists(os.path.join(os.path.dirname(p), "voice", "done.json"))]
+    # bez argumenata: sve epizode bez done.json; sa argumentima: samo navedene (npr. episodes/robot_demo)
+    eps = [os.path.abspath(a) for a in sys.argv[1:]] or [
+        os.path.dirname(p) for p in sorted(glob.glob(os.path.join(ROOT, "episodes", "*", "script.json")))
+        if not os.path.exists(os.path.join(os.path.dirname(p), "voice", "done.json"))
+        and not os.path.exists(os.path.join(os.path.dirname(p), "skip_voice"))]
     if not eps:
         print("Nema novih skripti.")
         return

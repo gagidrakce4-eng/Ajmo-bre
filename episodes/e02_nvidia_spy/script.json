@@ -1,0 +1,253 @@
+{
+ "title": "Did She Give Nvidia's Secrets to China?",
+ "scenes": [
+  {
+   "say": "Did she get inside the phone of the most powerful man in artificial intelligence? | And is China now building its own Nvidia, with what she found?",
+   "robot": false
+  },
+  {
+   "say": "This is Jensen Huang. The man in the leather jacket who runs Nvidia, the company whose chips power almost every serious AI system on Earth.",
+   "robot": false
+  },
+  {
+   "say": "And this is Alice Huang, who is not related to him. A Chinese executive whose company bought billions of dollars of Nvidia hardware. According to The New York Times, American officials suspected she had been recruited by China's Ministry of State Security.",
+   "robot": false
+  },
+  {
+   "say": "The two had an affair. | And according to a congressional committee, at least once she had unmonitored access to his smartphone and his computer, in China, while they held secret Nvidia business information.",
+   "robot": false
+  },
+  {
+   "say": "Now China's biggest tech companies are moving billions of dollars away from Nvidia, toward chips built at home. | A lot of people online do not think that is a coincidence.",
+   "robot": false
+  },
+  {
+   "say": "So did the secrets of the world's most valuable chip company end up in Beijing? || Let's find out.",
+   "robot": true
+  },
+  {
+   "say": "To understand why this matters, you need to understand what Nvidia has become. In 1993, three engineers sat in a Denny's in San Jose, and sketched out a company that would make graphics chips for video games.",
+   "robot": false
+  },
+  {
+   "say": "Those chips were built to do thousands of tiny calculations at the same time. That turned out to be exactly what artificial intelligence needs. | When the AI boom arrived, Nvidia was the only company ready for it.",
+   "robot": false
+  },
+  {
+   "say": "Its GPUs, and the software around them, became the engine of the entire industry. Chatbots, self-driving cars, and the giant data centers being built across the planet. Almost all of it runs on Nvidia.",
+   "robot": false
+  },
+  {
+   "say": "By October 2026, Nvidia was one of the most valuable companies in history. And because whoever has the best chips wins the AI race, those chips became a matter of national security.",
+   "robot": false
+  },
+  {
+   "say": "Washington banned the export of its most advanced chips to China. | And at the center of it all stood one man, who had argued again and again against those very restrictions. Jensen Huang.",
+   "robot": false
+  },
+  {
+   "say": "So who is Alice Huang? She was born in Hunan province in 1982. Reporters describe her as a dealmaker with formidable networking skills, the kind of person who turns a dinner into a contract.",
+   "robot": false
+  },
+  {
+   "say": "In early 2023, she and a group of investors took over a small Singapore company that used to belong to a Chinese video game firm. | They renamed it Megaspeed.",
+   "robot": false
+  },
+  {
+   "say": "Megaspeed rented out AI computing power. Its biggest customer, according to reporting, was the Chinese giant Alibaba. | And in October 2023, just four days after a change in ownership, Megaspeed became an official Nvidia Cloud Partner.",
+   "robot": false
+  },
+  {
+   "say": "According to The Wall Street Journal, Alice was introduced to Jensen by her own husband, a Chinese businessman named Kang Wei, whom Jensen had known for a decade. The Journal reported that Kang appeared to accept the relationship.",
+   "robot": false
+  },
+  {
+   "say": "In December 2023, the two were photographed together at a restaurant in Singapore. In June 2024, they were seen together again. And in May 2025, they left a group dinner in Taipei in the same car.",
+   "robot": false
+  },
+  {
+   "say": "According to The New York Times, when Alice and her husband pitched investors in Shanghai on their AI business, they claimed that Jensen Huang would guarantee them a supply of chips.",
+   "robot": false
+  },
+  {
+   "say": "Jensen says he never believed she was a spy. | But by then, American intelligence was already watching her.",
+   "robot": false
+  },
+  {
+   "say": "On December first, Reuters published an investigation based on internal Megaspeed records. One hundred and ten contract approvals. | Thirteen point three billion dollars in deals for Nvidia hardware that America restricts for China.",
+   "robot": false
+  },
+  {
+   "say": "The biggest single line was a two point one billion dollar deposit from Apex Enterprise Solutions, a Singapore subsidiary of Alibaba, for six hundred and fifteen computing systems. Another order, worth one and a half billion, was for systems built on Nvidia's newest Blackwell chips.",
+   "robot": false
+  },
+  {
+   "say": "Here is the trick that made all of this possible. A Chinese company does not need the chips to be in China. It can simply rent them. | The servers sit in a data center in Malaysia, and the customer uses them from China, over the internet.",
+   "robot": false
+  },
+  {
+   "say": "According to The New York Times, that is exactly what happened in Johor, Malaysia, where a Megaspeed subsidiary ran Nvidia chips for Alibaba.",
+   "robot": false
+  },
+  {
+   "say": "But not everything stayed in Malaysia. When an American official visited a Megaspeed data center in 2024, the Nvidia equipment was still packed in boxes. | As if it was passing through, instead of being installed.",
+   "robot": false
+  },
+  {
+   "say": "And on the same day as the Reuters report, The New York Times found nearly four hundred servers with Nvidia chips at companies in China with ties to Alice Huang and her family. Some of them had Blackwell chips, which America does not allow to be exported to China at all.",
+   "robot": false
+  },
+  {
+   "say": "Reuters noted that its documents do not show the hardware reaching China, and Megaspeed says the reports are not supported by verifiable evidence. | But by now, Washington was not just watching the chips. It was watching her.",
+   "robot": false
+  },
+  {
+   "say": "On October twenty ninth, The New York Times published the story that changed everything. American officials, it reported, had concluded that Alice Huang was a Chinese intelligence asset. And surveillance of her had revealed her relationship with Jensen Huang.",
+   "robot": false
+  },
+  {
+   "say": "Then came the details. A classified memo, written by Secretary of State Marco Rubio in March, warned top officials about the relationship. | A few weeks later, Jensen Huang flew to China with the President. According to the Times, Rubio even briefed the President about it on Air Force One. The White House disputed that account.",
+   "robot": false
+  },
+  {
+   "say": "According to the Times, American intelligence officials later told Congress that Alice had been in contact with an officer of China's Ministry of State Security, from the spring of 2025 until the fall of 2026. | The officials did not dispute that she passed intelligence back to the agency.",
+   "robot": false
+  },
+  {
+   "say": "Her husband, according to briefers cited by both the Times and the Journal, was described as an asset of the same ministry.",
+   "robot": false
+  },
+  {
+   "say": "And the Times reported something even bigger. For at least two years, China's Ministry of State Security had been running a campaign to get advanced AI chips into China, and to collect intelligence on the chip industry itself.",
+   "robot": false
+  },
+  {
+   "say": "China called the reports groundless speculation, and an attempt to smear China. The FBI reportedly found that the intelligence did not prove she was an asset. | The CIA left the door open.",
+   "robot": false
+  },
+  {
+   "say": "But the internet had already made up its mind. Within days, the scandal was the number one trending topic on Weibo. | And one theory started spreading faster than any other.",
+   "robot": false
+  },
+  {
+   "say": "The theory goes like this. She did not need to steal a blueprint. She only needed to be close. | Close enough to see the phone, the laptop, and the roadmap of what Nvidia is building next.",
+   "robot": false
+  },
+  {
+   "say": "Because a company like Nvidia guards a lot more than chip designs. Future products, factory partners, prices, which customers get chips first. | For a country trying to catch up, knowing where the leader is going is almost as good as having the map.",
+   "robot": false
+  },
+  {
+   "say": "And here is the part that makes people nervous. Right as all of this was happening, Reuters reported that Tencent, Alibaba and ByteDance were moving parts of their AI budgets toward Chinese chips. A Bloomberg Intelligence survey found that Chinese companies plan to spend almost half of their AI chip budgets on homegrown hardware.",
+   "robot": false
+  },
+  {
+   "say": "Huawei shipped more than eight hundred thousand AI chips in China last year. Alibaba is designing its own. Cambricon expects to sell half a million accelerators. | To believers of the theory, these are Nvidia copies, built with Nvidia's secrets.",
+   "robot": false
+  },
+  {
+   "say": "So is any of it true? || Let's see what Jensen Huang said under oath.",
+   "robot": true
+  },
+  {
+   "say": "On December first, Jensen sat in a closed room with members of Congress for about eleven hours. In a prepared statement, he said he did not believe she was a Chinese intelligence asset or a spy, and that he never gave her sensitive or confidential information.",
+   "robot": false
+  },
+  {
+   "say": "But the House Foreign Affairs Committee told a different story. At least once, it said, Alice Huang had unmonitored access to his devices in China, including a smartphone and a PC, which held sensitive, nonpublic Nvidia business information.",
+   "robot": false
+  },
+  {
+   "say": "The committee chairman, Brian Mast, called it a very willful blindness. According to the committee, Jensen could not recall how many chips Nvidia sold to Megaspeed, what checks were done, or why the sales stopped. He did not even recall whether he still had an active security clearance.",
+   "robot": false
+  },
+  {
+   "say": "The next day, Nvidia's own general counsel, Tim Teter, testified. Mast said his testimony absolutely contradicted what Jensen had told them. | And it revealed one more detail. Alice Huang had wanted a job at Nvidia.",
+   "robot": false
+  },
+  {
+   "say": "In the Senate, Jensen confirmed it. He said she asked his team for a meeting about the kind of role she wanted, because she thought Nvidia's position in China really needed to be enhanced. He said the company decided not to hire her.",
+   "robot": false
+  },
+  {
+   "say": "Think about that for a second. A woman whose company was under American investigation, asking for a job representing Nvidia in China.",
+   "robot": false
+  },
+  {
+   "say": "On December third came the public showdown. The Senate Banking Committee, for nearly four hours. | Chairman Tim Scott opened with one sentence. Our national security was jeopardized.",
+   "robot": false
+  },
+  {
+   "say": "Jensen was asked directly whether he had given Alice unsupervised access to his phone and his computer. He denied it. | Two days earlier, the House chairman had said Jensen admitted his devices had at times been left alone with her.",
+   "robot": false
+  },
+  {
+   "say": "Then Senator Elizabeth Warren took her turn. In 2025, Jensen had said there was no evidence of any chip diversion. | Now, under oath, he said this. Regretfully, I do believe that computers are being smuggled with our chips in it.",
+   "robot": false
+  },
+  {
+   "say": "Warren did not hold back. She said he lied about chip smuggling, and lied about his affair with the suspected Chinese spy. After the hearing, she said he demonstrably lied to Congress, and that this is a felony.",
+   "robot": false
+  },
+  {
+   "say": "Jensen insisted his statements were truthful, and that he still believes Megaspeed did not divert chips to China.",
+   "robot": false
+  },
+  {
+   "say": "Then Senator Catherine Cortez Masto asked why he never reported the relationship to the government. His answer was simple. His attorneys told him he did not have to.",
+   "robot": false
+  },
+  {
+   "say": "And Tim Scott summed up what Washington fears most about China. First they let you in. Then they copy your stuff. And then, they replace you.",
+   "robot": false
+  },
+  {
+   "say": "So is China copying Nvidia? Here is where it gets complicated. Huawei unveiled its Ascend 910 AI chip back in 2019, years before Jensen ever met Alice.",
+   "robot": false
+  },
+  {
+   "say": "Building a competitive AI chip takes far more than a stolen file. You need factories that can print transistors a few nanometers wide, high bandwidth memory, advanced packaging, software, and thousands of engineers. | China is still short on several of those.",
+   "robot": false
+  },
+  {
+   "say": "But the theory does not need a stolen blueprint. It only needs a head start. | Knowing what Nvidia plans to build, who it sells to, and how many chips it can make, could save a rival years of work and billions of dollars.",
+   "robot": false
+  },
+  {
+   "say": "And then there is the kind of leak that nobody disputes. According to Bloomberg, Megaspeed imported about one hundred and thirty six thousand Nvidia GPUs, more than half of them Blackwell. Where all of them are today, nobody has publicly shown.",
+   "robot": false
+  },
+  {
+   "say": "Even Jensen admits that chips are being smuggled. | The question is no longer whether Nvidia's technology reached China. It is how much of it, and who helped.",
+   "robot": false
+  },
+  {
+   "say": "And the story is still moving. On December fourth, reports said Nvidia would miss the deadline for its quarterly filing. The stock fell almost eight percent in a single day, wiping out roughly two hundred and eighty billion dollars.",
+   "robot": false
+  },
+  {
+   "say": "Megaspeed is now on America's Entity List. The Justice Department is running a criminal inquiry into suspected chip smuggling. California's attorney general has subpoenaed Nvidia. And Warren wants a criminal referral.",
+   "robot": false
+  },
+  {
+   "say": "Jensen Huang was forced out of his own company, and eleven days later he was back, after the President pushed the board. | Alice Huang is banned from Singapore and Taiwan. And she has never answered the allegations in public.",
+   "robot": false
+  },
+  {
+   "say": "And then there is a second conspiracy theory, the exact opposite of the first. Some of Silicon Valley's biggest names believe Jensen was set up. Shopify's CEO called the sequence of allegations choreographed. The research firm SemiAnalysis suggested American intelligence wanted him gone, and called it their best conspiracy theory take.",
+   "robot": false
+  },
+  {
+   "say": "Even the President weighed in. | We spy on China, he said. They spy on us.",
+   "robot": false
+  },
+  {
+   "say": "A suspected spy. An affair with the most powerful man in AI. Thirteen billion dollars in chip deals. Unmonitored access to his phone. | And a China that is suddenly building its own chips.",
+   "robot": false
+  },
+  {
+   "say": "So what do you think? Did Alice Huang hand Nvidia's secrets to China? | Or is this the biggest witch hunt in tech history? || Tell me in the comments.",
+   "robot": true
+  }
+ ]
+}

@@ -88,10 +88,17 @@ for fr, path, g in ev:
 m = load(music)
 reps = int(np.ceil(n / len(m)))
 m = np.tile(m, (reps, 1))[:n]
-env = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
+def movavg(x, k):  # brzi pokretni prosek (kumulativna suma) umesto spore np.convolve
+    c = np.concatenate([[0.0], np.cumsum(x, dtype=np.float64)])
+    h = k // 2
+    i = np.clip(np.arange(len(x)) - h, 0, len(x)); j = np.clip(np.arange(len(x)) + k - h, 0, len(x))
+    return ((c[j] - c[i]) / k).astype(np.float32)
+
+
+env = movavg(np.abs(voice), int(0.25 * SR))
 active = (env > 0.02).astype(np.float32)
 k = int(0.6 * SR)
-active = np.convolve(active, np.ones(k) / k, mode="same")
+active = movavg(active, k)
 duck = 1 - 0.35 * active
 fade = np.minimum(1, np.arange(n) / (2.5 * SR)) * np.minimum(1, (n - np.arange(n)) / (3.5 * SR))
 vr = np.sqrt(np.mean(voice[voice != 0] ** 2)) + 1e-9

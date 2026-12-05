@@ -81,7 +81,10 @@ const SceneView: React.FC<{sc: SceneT; idx: number; chapterStart: boolean; amp?:
   const rel = (el: El): El => ({...el, at: el.at - sc.start, hlAt: el.hlAt !== undefined ? el.hlAt - sc.start : undefined,
     sayAt: el.sayAt !== undefined ? el.sayAt - sc.start : undefined,
     items: el.items?.map((it) => ({...it, at: it.at !== undefined ? it.at - sc.start : undefined}))});
-  const els = sc.els.map(rel);
+  // kad je robot na ekranu, široki elementi se sužavaju da ne izađu van kadra (kamera još zumira ~12%)
+  const hasMascot = sc.els.some((e) => e.t === 'mascot');
+  const NARROW: Record<string, number> = {timeline: 1050, bars: 620, title: 1150};
+  const els = sc.els.map(rel).map((e) => (hasMascot && e.w === undefined && NARROW[e.t] ? {...e, w: NARROW[e.t]} : e));
   const main = els.map((e, i) => ({e, i})).filter(({e}) => !['mascot', 'punch'].includes(e.t) && !(e.t === 'stamp' && e.on !== undefined));
   const stampsFor = (i: number) => els.filter((e) => e.t === 'stamp' && e.on === i);
   const mascot = els.find((e) => e.t === 'mascot');

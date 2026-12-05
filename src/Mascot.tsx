@@ -67,7 +67,7 @@ export const Mascot: React.FC<{at: number; end: number; pose?: string; mood?: st
   const tk = talk ? Math.min(1, lvl * 1.6) : 0;
   const speak = tk * (Math.sin(f / 3.1) * 0.5 + Math.sin(f / 5.3) * 0.35 + Math.sin(f / 8.7) * 0.15) + (amp ? (A(f) - 0.4) * 0.8 : 0);
   const nod = speak * 4.5, tilt = tk * (Math.sin(f / 17) * 5 + speak * 2);
-  const blink = (f % 96) < 4 ? 0.1 : 1;
+  const blink = ((f + 40) % 96) < 4 ? 0.1 : 1;
   const look = Math.sin(f / 40) * 4 - (pose === 'point' ? 6 : 0);
   const P = POSES[pose] ?? POSES.idle;
   const g = tk * Math.sin(f / 7) * 7;
@@ -80,12 +80,12 @@ export const Mascot: React.FC<{at: number; end: number; pose?: string; mood?: st
     <div style={{position: 'absolute', right: 70, bottom: -24, width: 320, height: 480,
       transform: `translateY(${(1 - s) * 500 + out * 500 + bob}px) rotate(${(1 - s) * 8}deg)`, zIndex: 20}}>
       {say && sl >= 0 && (
-        <div style={{position: 'absolute', right: 270, top: -20, width: 360, background: C.paper, color: C.paperInk,
+        <div style={{position: 'absolute', right: 10, bottom: 470, width: 'max-content', maxWidth: 360, background: C.paper, color: C.paperInk,
           borderRadius: 16, padding: '16px 20px', fontFamily: F.mono, fontWeight: 600, fontSize: 24, lineHeight: 1.3,
-          transform: `scale(${bs})`, transformOrigin: '100% 100%', boxShadow: '8px 8px 0 rgba(0,0,0,0.45)'}}>
+          transform: `scale(${bs})`, transformOrigin: '75% 100%', boxShadow: '8px 8px 0 rgba(0,0,0,0.45)'}}>
           {say}
-          <div style={{position: 'absolute', right: -14, bottom: 22, width: 0, height: 0, borderTop: '12px solid transparent',
-            borderBottom: '12px solid transparent', borderLeft: `16px solid ${C.paper}`}} />
+          <div style={{position: 'absolute', right: 110, bottom: -15, width: 0, height: 0, borderLeft: '12px solid transparent',
+            borderRight: '12px solid transparent', borderTop: `16px solid ${C.paper}`}} />
         </div>
       )}
       <svg viewBox="0 0 300 450" width={320} height={480} style={{overflow: 'visible'}}>
@@ -119,6 +119,9 @@ export const Mascot: React.FC<{at: number; end: number; pose?: string; mood?: st
         <rect x={98} y={316} width={104} height={18} rx={6} fill="url(#gBlue)" />
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect key={i} x={104 + i * 12} y={319} width={4} height={12} fill="#0E2E48" opacity={0.75} />)}
         <path d="M104 244 Q150 236 196 244" stroke="#ffffff" strokeWidth={6} strokeLinecap="round" opacity={0.7} fill="none" />
+        {/* svetlo na grudima: pulsira sa glasom */}
+        <circle cx={150} cy={276} r={17} fill="#0B1620" stroke={SHADE} strokeWidth={3} />
+        <circle cx={150} cy={276} r={9 + tk * 3} fill={CYAN} opacity={0.45 + tk * 0.55} filter="url(#glow)" />
         {/* vrat */}
         <rect x={138} y={208} width={24} height={26} rx={6} fill={SHADE} />
         {/* GLAVA (klima/naginje se dok priča) */}
