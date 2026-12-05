@@ -211,7 +211,7 @@ export const Checklist: React.FC<{el: El}> = ({el}) => {
 export const Title: React.FC<{el: El}> = ({el}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const words = String(el.text).split(' ');
-  const hl = (Array.isArray(el.hl) ? el.hl : el.hl ? [el.hl] : []).map((w: string) => w.toLowerCase());
+  const hl = (Array.isArray(el.hl) ? el.hl : el.hl ? [el.hl] : []).map((w: string) => w.toLowerCase().replace(/[^a-z0-9$%]/g, ''));
   return (
     <div style={{maxWidth: el.w ?? 1500, textAlign: 'center', fontFamily: F.head, fontWeight: 700, fontSize: el.size ?? 104,
       lineHeight: 1.08, letterSpacing: -2, color: C.white}}>

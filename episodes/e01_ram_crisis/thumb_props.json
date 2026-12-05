@@ -1,0 +1,4 @@
+{"tl":{"fps":30,"durationInFrames":90,"scenes":[{"start":0,"end":300,"layout":"col","els":[
+ {"t":"title","at":0,"kicker":"EVERY CLAIM, CHECKED","text":"THE RAM CRISIS.","hl":["CRISIS."],"size":210,"w":1250},
+ {"t":"stamp","on":0,"kind":"unproven","at":4,"size":66,"rot":-10},
+ {"t":"mascot","at":0,"pose":"point","mood":"sus"}]}],"amp":[]}}

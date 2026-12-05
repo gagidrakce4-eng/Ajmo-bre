@@ -1,0 +1,35 @@
+NASLOV:
+The RAM Crisis: What's Real and What's Hype (Every Claim Checked)
+
+OPIS:
+RAM prices are "exploding." GPUs "will cost a fortune." The shortage "won't end until 2030." But which of these claims actually hold up?
+In this video, every claim gets a stamp: VERIFIED, REPORTED, or UNPROVEN.
+
+Chapters:
+0:00 The headlines
+0:39 How we got here
+1:00 Claim 1: Micron quit consumer RAM
+2:11 Claim 2: Memory prices are still rising
+3:21 Claim 3: Nvidia raised GPU prices
+4:31 Claim 4: It's all because of AI
+5:43 Claim 5: The shortage lasts until 2030
+6:31 Claim 6: Prices will crash soon
+7:07 What it means for you
+7:37 The scorecard
+
+Sources:
+- Micron press release: Micron to exit the Crucial consumer business (Dec 3, 2025): https://micron.gcs-web.com/node/49841
+- Coverage: https://www.tomshardware.com/pc-components/dram/micron-is-killing-crucial-ssds-and-memory-in-ai-pivot-company-refocuses-on-hbm-and-enterprise-customers
+- TrendForce Q4 2026 memory contract price forecast (Sep 30, 2026), via Guru3D: https://www.guru3d.com/story/dram-and-nand-contract-prices-forecast-to-rise-as-much-as-in-q4-2026/
+- RTX 50 series retail price increases (2026 reports): https://thinkcomputers.org/rtx-50-series-prices-spike-as-ai-demand-pushes-consumer-gpus-further-above-msrp/
+- Reported Nvidia kit price increases to board partners: https://tech-insider.org/gpu-price-increase-2026/
+- Micron on HBM wafer supply vs DDR5: Micron fiscal Q3 2024 earnings call
+- RAM & GPU price tracker (incl. reported Acer CEO comments): https://www.eteknix.com/hub/ram-gpu-prices/
+
+Music: original composition. Sound effects: CC0 (wyzowl/sfx-kit, Kenney).
+This video is not financial or buying advice. Prices change fast, so always check current listings.
+
+#RAM #GPU #PCBuild #TechNews #FactCheck
+
+TAGOVI:
+ram prices, ram crisis, memory shortage, gpu prices 2026, micron crucial, trendforce, ddr5 prices, nvidia price increase, pc build 2026, fact check
