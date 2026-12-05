@@ -1,0 +1,122 @@
+[
+ {
+  "id": "nsa_pr",
+  "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+  "phrase": "immediately accelerate the transition to post-quantum cryptography"
+ },
+ {
+  "id": "usnews",
+  "url": "https://www.usnews.com/news/top-news/articles/2026-12-02/us-says-ai-advances-do-not-pose-immediate-and-widespread-threat-to-encryption",
+  "phrase": "the risk was not immediate and widespread"
+ },
+ {
+  "id": "ctimes",
+  "url": "https://www.cryptotimes.io/2026/12/05/bitcoin-price-crashes-below-44000-down-50-in-2026/",
+  "phrase": "wiping out more than half of its value"
+ },
+ {
+  "id": "heise",
+  "url": "https://www.heise.de/en/news/NSA-asked-OpenAI-and-Anthropic-to-pause-AI-cryptography-research-11548799.html",
+  "phrase": "the NSA had asked OpenAI and Anthropic to pause related research"
+ },
+ {
+  "id": "gizmodo",
+  "url": "https://gizmodo.com/nsa-asks-ai-labs-to-please-stop-trying-to-break-cryptography-2000848817",
+  "phrase": "Please Stop Trying to Break Cryptography"
+ },
+ {
+  "id": "ft",
+  "url": "https://cryptobriefing.com/openai-anthropic-rsa-2048-encryption-secure/",
+  "phrase": "Undisclosed discoveries indicate"
+ },
+ {
+  "id": "cirg",
+  "url": "https://cirg.org/statements/1/",
+  "phrase": "galactic"
+ },
+ {
+  "id": "tc_hf",
+  "url": "https://techcrunch.com/2026/07/21/openai-says-hugging-face-was-breached-by-its-pre-release-models/",
+  "phrase": "Hugging Face was breached"
+ },
+ {
+  "id": "tc_ant",
+  "url": "https://techcrunch.com/2026/07/30/anthropic-says-its-own-ai-models-breached-three-companies-during-security-tests/",
+  "phrase": "breached three companies"
+ },
+ {
+  "id": "eu",
+  "url": "https://www.businesspost.ie/tech/eu-prepares-probes-into-anthropic-and-openai-over-ai-agent-escapes/",
+  "phrase": "over AI agent escapes"
+ },
+ {
+  "id": "whales",
+  "url": "https://finscans.com/news/2026/12/03/bitcoin-whales-move-1449-btc-after-17-years-amid-quantum",
+  "phrase": "1,449 BTC"
+ },
+ {
+  "id": "musk",
+  "url": "https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614",
+  "phrase": "safe for now"
+ },
+ {
+  "id": "net17",
+  "url": "https://cryptoslate.com/cloudflare-rockets-17-as-adam-back-refutes-bitcoin-investors-fears-of-an-impending-cryptography-breakthrough/",
+  "phrase": "Cloudflare rockets 17%"
+ },
+ {
+  "id": "manip",
+  "url": "https://beincrypto.com/cloudflare-ceo-bitcoin-crash-stock-manipulation-investigation/",
+  "phrase": "Crash Bitcoin To Pump His Own Stock"
+ },
+ {
+  "id": "glass",
+  "url": "https://insights.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
+  "phrase": "6.04M BTC, or 30.2% of the issued supply, is exposed"
+ },
+ {
+  "id": "freeze",
+  "url": "https://www.coindesk.com/business/2026/07/04/bitcoin-experts-split-over-plan-to-freeze-satoshi-s-1-1-million-bitcoin-as-quantum-threat-grows",
+  "phrase": "freeze"
+ },
+ {
+  "id": "ardoino",
+  "url": "https://bitcoinworld.co.in/satoshi-bitcoin-quantum-freeze-ardoino/",
+  "phrase": "canary"
+ },
+ {
+  "id": "cbc",
+  "url": "https://www.cbc.ca/news/world/us-ai-tech-cryptography-joint-warning-9.7446062",
+  "phrase": "as soon as possible"
+ },
+ {
+  "id": "cf2027",
+  "url": "https://postquantum.com/security-pqc/cloudflare-post-quantum-acceleration/",
+  "phrase": "2027"
+ },
+ {
+  "id": "ionq",
+  "url": "https://www.techtimes.com/articles/332239/20261205/post-quantum-encryption-ionq-jumps-20-bitcoin-sinks-11-nsa-warns-then-sees-no-immediate-threat.htm",
+  "phrase": "IonQ Jumps 20%"
+ },
+ {
+  "id": "tenable",
+  "url": "https://www.tenable.com/blog/anthropics-lattice-cryptography-papers-what-they-mean-for-post-quantum-security",
+  "phrase": "lattice cryptography papers"
+ },
+ {
+  "id": "nbc",
+  "url": "https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556",
+  "phrase": "break two types of common encryption sooner than previously thought"
+ },
+ {
+  "id": "prince",
+  "url": "https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614",
+  "phrase": "assume systems using RSA or elliptic-curve cryptography"
+ },
+ {
+  "id": "sold",
+  "url": "https://coinpedia.org/news/bitcoin-crashes-to-52k-as-quantum-fears-trigger-dormant-wallets-whale-sell-off/",
+  "phrase": "I just sold also"
+ }
+]

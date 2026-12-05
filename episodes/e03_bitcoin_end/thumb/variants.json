@@ -1,0 +1,12 @@
+[
+ {"bg": "img/e03/trade2.jpg", "bgBlur": 10, "bgTint": "rgba(140,10,16,0.6)", "chart": true, "person": "img/thumb/btc_coin_cut.png", "personH": 640,
+  "circle": "img/e03/nsa.png", "circlePos": "50% 50%", "circleD": 330, "rim": "rgba(255,170,40,0.85)", "halo": "rgba(255,150,30,0.5)",
+  "arrow": {"x1": 390, "y1": 230, "x2": 700, "y2": 300},
+  "lines": [{"t": "AI cracked it?", "box": true}], "size": 112},
+ {"bg": "img/e03/miner1.jpg", "bgBlur": 8, "bgTint": "rgba(20,30,60,0.55)", "person": "img/thumb/satoshi_bust.png", "personH": 660,
+  "circle": "img/e03/btc5.png", "circlePos": "50% 50%", "circleD": 360, "rim": "rgba(255,190,60,0.85)", "halo": "rgba(255,170,40,0.45)",
+  "stamp": {"t": "FROZEN?", "x": 150, "y": 300, "rot": -9, "size": 86},
+  "lines": [{"t": "His 1.1M coins"}, {"t": "locked forever?", "box": true}], "size": 84},
+ {"bg": "img/e03/wallst.jpg", "bgBlur": 12, "chart": true, "person": "img/thumb/btc_coin_cut.png", "personH": 600, "rim": "rgba(255,60,40,0.9)",
+  "lines": [{"t": "-29%"}, {"t": "in 4 days", "box": true}], "size": 150}
+]

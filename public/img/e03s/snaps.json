@@ -1,0 +1,424 @@
+{
+ "nsa_pr": {
+  "clip": {
+   "x": 6,
+   "y": 556.53125,
+   "w": 1508,
+   "h": 321
+  },
+  "w": 1508,
+  "h": 294,
+  "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+  "marks": [
+   {
+    "x": 198.84375,
+    "y": 77.1875,
+    "w": 1066.65625,
+    "h": 44
+   }
+  ]
+ },
+ "gizmodo": {
+  "clip": {
+   "x": 16,
+   "y": 250,
+   "w": 1488,
+   "h": 232
+  },
+  "w": 1488,
+  "h": 232,
+  "url": "https://gizmodo.com/nsa-asks-ai-labs-to-please-stop-trying-to-break-cryptography-2000848817",
+  "marks": [
+   {
+    "x": 562.21875,
+    "y": 14,
+    "w": 739,
+    "h": 110
+   },
+   {
+    "x": 24,
+    "y": 106,
+    "w": 376.53125,
+    "h": 110
+   }
+  ]
+ },
+ "cirg": {
+  "clip": {
+   "x": 131.1875,
+   "y": 1226,
+   "w": 1257.59375,
+   "h": 366
+  },
+  "w": 1257,
+  "h": 366,
+  "url": "https://cirg.org/statements/1/",
+  "marks": [
+   {
+    "x": 326.40625,
+    "y": 200,
+    "w": 134.40625,
+    "h": 42
+   }
+  ]
+ },
+ "tc_hf": {
+  "clip": {
+   "x": 8,
+   "y": 1185.1875,
+   "w": 1212,
+   "h": 198
+  },
+  "w": 1212,
+  "h": 198,
+  "url": "https://techcrunch.com/2026/07/21/openai-says-hugging-face-was-breached-by-its-pre-release-models/",
+  "marks": [
+   {
+    "x": 413.5625,
+    "y": 22,
+    "w": 555.53125,
+    "h": 76
+   },
+   {
+    "x": 24,
+    "y": 97.15625,
+    "w": 289.34375,
+    "h": 76
+   }
+  ]
+ },
+ "tc_ant": {
+  "clip": {
+   "x": 8,
+   "y": 1185.1875,
+   "w": 1212,
+   "h": 273
+  },
+  "w": 1212,
+  "h": 273,
+  "url": "https://techcrunch.com/2026/07/30/anthropic-says-its-own-ai-models-breached-three-companies-during-security-tests/",
+  "marks": [
+   {
+    "x": 24,
+    "y": 97.15625,
+    "w": 814.84375,
+    "h": 76
+   }
+  ]
+ },
+ "eu": {
+  "clip": {
+   "x": 16,
+   "y": 136,
+   "w": 1488,
+   "h": 176
+  },
+  "w": 1488,
+  "h": 176,
+  "url": "https://www.businesspost.ie/tech/eu-prepares-probes-into-anthropic-and-openai-over-ai-agent-escapes/",
+  "marks": [
+   {
+    "x": 24,
+    "y": 82,
+    "w": 601.9375,
+    "h": 74
+   }
+  ]
+ },
+ "whales": {
+  "clip": {
+   "x": 235.65625,
+   "y": 88,
+   "w": 695.71875,
+   "h": 90
+  },
+  "w": 696,
+  "h": 90,
+  "url": "https://finscans.com/news/2026/12/03/bitcoin-whales-move-1449-btc-after-17-years-amid-quantum",
+  "marks": [
+   {
+    "x": 280.875,
+    "y": 28,
+    "w": 122.1875,
+    "h": 30
+   }
+  ]
+ },
+ "manip": {
+  "clip": {
+   "x": 8,
+   "y": 214,
+   "w": 1504,
+   "h": 176
+  },
+  "w": 1504,
+  "h": 176,
+  "url": "https://beincrypto.com/cloudflare-ceo-bitcoin-crash-stock-manipulation-investigation/",
+  "marks": [
+   {
+    "x": 773.34375,
+    "y": 24,
+    "w": 598.90625,
+    "h": 62
+   },
+   {
+    "x": 24,
+    "y": 88,
+    "w": 250.4375,
+    "h": 62
+   }
+  ]
+ },
+ "freeze": {
+  "clip": {
+   "x": 56,
+   "y": 1343,
+   "w": 1408,
+   "h": 112
+  },
+  "w": 1408,
+  "h": 112,
+  "url": "https://www.coindesk.com/business/2026/07/04/bitcoin-experts-split-over-plan-to-freeze-satoshi-s-1-1-million-bitcoin-as-quantum-threat-grows",
+  "marks": [
+   {
+    "x": 24,
+    "y": 26,
+    "w": 132.125,
+    "h": 58
+   }
+  ]
+ },
+ "ardoino": {
+  "clip": {
+   "x": 99.5,
+   "y": 1387.8125,
+   "w": 1364.5,
+   "h": 151
+  },
+  "w": 1365,
+  "h": 151,
+  "url": "https://bitcoinworld.co.in/satoshi-bitcoin-quantum-freeze-ardoino/",
+  "marks": [
+   {
+    "x": 677.125,
+    "y": 28,
+    "w": 98.96875,
+    "h": 42
+   }
+  ]
+ },
+ "cbc": {
+  "clip": {
+   "x": 24,
+   "y": 309.125,
+   "w": 1472,
+   "h": 298
+  },
+  "w": 1472,
+  "h": 298,
+  "url": "https://www.cbc.ca/news/world/us-ai-tech-cryptography-joint-warning-9.7446062",
+  "marks": [
+   {
+    "x": 1203.875,
+    "y": 109.1875,
+    "w": 230.125,
+    "h": 76
+   },
+   {
+    "x": 24,
+    "y": 192.375,
+    "w": 334.59375,
+    "h": 76
+   }
+  ]
+ },
+ "ionq": {
+  "clip": {
+   "x": 6,
+   "y": 1171.65625,
+   "w": 1508,
+   "h": 327
+  },
+  "w": 1508,
+  "h": 327,
+  "url": "https://www.techtimes.com/articles/332239/20261205/post-quantum-encryption-ionq-jumps-20-bitcoin-sinks-11-nsa-warns-then-sees-no-immediate-threat.htm",
+  "marks": [
+   {
+    "x": 973,
+    "y": 28,
+    "w": 421.84375,
+    "h": 82
+   },
+   {
+    "x": 24,
+    "y": 121,
+    "w": 146.125,
+    "h": 82
+   }
+  ]
+ },
+ "tenable": {
+  "clip": {
+   "x": 24,
+   "y": 377,
+   "w": 1472,
+   "h": 288
+  },
+  "w": 1472,
+  "h": 288,
+  "url": "https://www.tenable.com/blog/anthropics-lattice-cryptography-papers-what-they-mean-for-post-quantum-security",
+  "marks": [
+   {
+    "x": 443.1875,
+    "y": 18,
+    "w": 979.15625,
+    "h": 92
+   }
+  ]
+ },
+ "ctimes": {
+  "clip": {
+   "x": 16,
+   "y": 886,
+   "w": 1488,
+   "h": 293
+  },
+  "w": 1488,
+  "h": 293,
+  "url": "https://www.cryptotimes.io/2026/12/05/bitcoin-price-crashes-below-44000-down-50-in-2026/",
+  "marks": [
+   {
+    "x": 147.21875,
+    "y": 91.1875,
+    "w": 594.34375,
+    "h": 48
+   }
+  ]
+ },
+ "heise": {
+  "clip": {
+   "x": 0,
+   "y": 160,
+   "w": 1520,
+   "h": 240
+  },
+  "w": 1520,
+  "h": 240,
+  "url": "https://www.heise.de/en/news/NSA-asked-OpenAI-and-Anthropic-to-pause-AI-cryptography-research-11548799.html",
+  "marks": [
+   {
+    "x": 297.5625,
+    "y": 74,
+    "w": 890.84375,
+    "h": 42
+   }
+  ]
+ },
+ "ft": {
+  "clip": {
+   "x": 16,
+   "y": 343.96875,
+   "w": 1488,
+   "h": 156
+  },
+  "w": 1488,
+  "h": 156,
+  "url": "https://cryptobriefing.com/openai-anthropic-rsa-2048-encryption-secure/",
+  "marks": [
+   {
+    "x": 24,
+    "y": 28,
+    "w": 525.3125,
+    "h": 46
+   }
+  ]
+ },
+ "glass": {
+  "clip": {
+   "x": 96,
+   "y": 130.125,
+   "w": 1328,
+   "h": 454
+  },
+  "w": 1328,
+  "h": 454,
+  "url": "https://insights.glassnode.com/measuring-bitcoins-quantum-exposed-supply/",
+  "marks": [
+   {
+    "x": 728.46875,
+    "y": 200,
+    "w": 464.46875,
+    "h": 42
+   },
+   {
+    "x": 24,
+    "y": 259.375,
+    "w": 425,
+    "h": 42
+   }
+  ]
+ },
+ "usnews": {
+  "clip": {
+   "x": 360.90625,
+   "y": 268,
+   "w": 388,
+   "h": 79
+  },
+  "w": 388,
+  "h": 79,
+  "url": "https://www.usnews.com/news/top-news/articles/2026-12-02/us-says-ai-advances-do-not-pose-immediate-and-widespread-threat-to-encryption",
+  "marks": [
+   {
+    "x": 532.28125,
+    "y": 24,
+    "w": 187.28125,
+    "h": 28
+   }
+  ]
+ },
+ "musk": {
+  "clip": {
+   "x": 8,
+   "y": 401.96875,
+   "w": 1504,
+   "h": 248
+  },
+  "w": 1504,
+  "h": 248,
+  "url": "https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614",
+  "marks": [
+   {
+    "x": 24,
+    "y": 20,
+    "w": 1086.65625,
+    "h": 106
+   }
+  ]
+ },
+ "prince": {
+  "clip": {
+   "x": 56,
+   "y": 2102.125,
+   "w": 1456,
+   "h": 154
+  },
+  "w": 1456,
+  "h": 129,
+  "url": "https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614",
+  "marks": [
+   {
+    "x": 284.46875,
+    "y": 32,
+    "w": 1029.4375,
+    "h": 42
+   },
+   {
+    "x": 56,
+    "y": 76.78125,
+    "w": 382.9375,
+    "h": 42
+   }
+  ]
+ }
+}

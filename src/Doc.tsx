@@ -138,9 +138,10 @@ const PhotoShot: React.FC<{s: Shot}> = ({s}) => {
   const side = layout === 'left' ? -1 : layout === 'right' ? 1 : 0;
   const w = side ? (s.w ?? 640) : (s.w ?? 1240), h = side ? (s.h ?? 700) : (s.h ?? 660);
   const left = side === 0 ? 960 - w / 2 : side < 0 ? 150 : 1920 - 150 - w;
+  const top = s.top ?? Math.max(50, Math.round((950 - h - 60) / 2));   // centrirano iznad titlova
   return <>
     <BgBlur src={s.src} from={s.from} to={s.to} />
-    <div style={{position: 'absolute', left, top: side ? 90 : 70, width: w, opacity, transform: `translateX(${dx * (side || 1)}px)`, filter: `blur(${blur}px)`}}>
+    <div style={{position: 'absolute', left, top, width: w, opacity, transform: `translateX(${dx * (side || 1)}px)`, filter: `blur(${blur}px)`}}>
       <div style={{width: w, height: h, overflow: 'hidden', borderRadius: 10, boxShadow: '0 30px 80px rgba(0,0,0,0.7)', outline: '1px solid rgba(255,255,255,0.12)', background: s.white ? '#fff' : '#111'}}>
         <Img src={img(s.src)} style={{width: '100%', height: '100%', objectFit: s.contain ? 'contain' : 'cover', objectPosition: pos, transform: `scale(${s.contain ? 1 : kb})`,
           filter: s.contain ? undefined : 'saturate(0.85) contrast(1.06)'}} />
@@ -148,7 +149,7 @@ const PhotoShot: React.FC<{s: Shot}> = ({s}) => {
       </div>
       <Credit label={s.label} credit={s.credit} />
     </div>
-    {s.lines && side !== 0 && <div style={{position: 'absolute', top: s.textTop ?? 280, width: 900, opacity,
+    {s.lines && side !== 0 && <div style={{position: 'absolute', top: s.textTop ?? top + h / 2, transform: 'translateY(-50%)', width: 900, opacity,
       ...(side < 0 ? {left: 150 + w + 90} : {right: 150 + w + 90, textAlign: 'right' as const})}}>
       <Lines lines={s.lines} at={s.from} size={s.size ?? 96} align={side < 0 ? 'left' : 'right'} maxW={880} /></div>}
   </>;
@@ -228,7 +229,8 @@ const QuoteShot: React.FC<{s: Shot}> = ({s}) => {
   const rev = interpolate(f, [s.from + 8, s.from + 8 + n * 2.2], [0, n], cl);
   return <>
     <BgBlur src={s.img} from={s.from} to={s.to} opacity={0.25} />
-    <div style={{position: 'absolute', left: 150, top: 110, opacity, transform: `translateX(${dx}px)`, filter: `blur(${blur}px)`, display: 'flex', gap: 80, alignItems: 'center', width: 1620}}>
+    <div style={s.img ? {position: 'absolute', left: 150, top: 110, opacity, transform: `translateX(${dx}px)`, filter: `blur(${blur}px)`, display: 'flex', gap: 80, alignItems: 'center', width: 1620}
+      : {position: 'absolute', left: 260, width: 1400, top: 0, height: 950, opacity, transform: `translateX(${dx}px)`, filter: `blur(${blur}px)`, display: 'flex', alignItems: 'center'}}>
       {s.img && <div style={{flex: '0 0 auto'}}>
         <div style={{width: 470, height: 580, overflow: 'hidden', borderRadius: 10, boxShadow: '0 30px 80px rgba(0,0,0,0.7)', outline: '1px solid rgba(255,255,255,0.12)'}}>
           <Img src={img(s.img)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? '50% 20%', transform: `scale(${kb})`, filter: 'grayscale(0.25)'}} />
@@ -237,10 +239,11 @@ const QuoteShot: React.FC<{s: Shot}> = ({s}) => {
       </div>}
       <div style={{flex: 1}}>
         <div style={{fontFamily: 'Georgia, serif', fontSize: 170, lineHeight: 0.6, color: D.red, height: 70}}>“</div>
-        <div style={{fontFamily: D.font, fontWeight: 800, fontSize: s.size ?? 62, lineHeight: 1.18, color: D.white}}>
+        <div style={{fontFamily: D.font, fontWeight: 800, fontSize: s.size ?? (s.img ? 62 : 76), lineHeight: 1.18, color: D.white}}>
           {words.map((w, i) => <span key={i} style={{opacity: i < rev ? 1 : 0.12, color: s.hl && (s.hl as string[]).some((h) => w.toLowerCase().includes(h)) ? D.red : undefined}}>{w} </span>)}
         </div>
-        <div style={{marginTop: 30, fontFamily: D.font, fontWeight: 700, fontSize: 24, letterSpacing: 2, color: D.muted}}>{s.role}</div>
+        {!s.img && s.who && <div style={{marginTop: 34, fontFamily: D.font, fontWeight: 900, fontSize: 34, letterSpacing: 3, color: D.white}}>— {s.who}</div>}
+        <div style={{marginTop: s.img ? 30 : 8, fontFamily: D.font, fontWeight: 700, fontSize: 24, letterSpacing: 2, color: D.muted}}>{s.role}</div>
       </div>
     </div>
     <Tag t={s.tag} at={s.from} />
@@ -344,9 +347,9 @@ const GridShot: React.FC<{s: Shot}> = ({s}) => {
   const n = items.length; const w = Math.min(460, 1600 / n - 40);
   return <>
     <BgBlur src={s.bg} from={s.from} to={s.to} opacity={0.25} />
-    <AbsoluteFill style={{opacity}}>
-      {s.title && <div style={{position: 'absolute', top: 100, width: '100%', textAlign: 'center', fontFamily: D.font, fontWeight: 900, fontSize: 60, color: D.white}}>{s.title}</div>}
-      <div style={{position: 'absolute', top: s.title ? 250 : 180, width: '100%', display: 'flex', justifyContent: 'center', gap: 40}}>
+    <AbsoluteFill style={{opacity, justifyContent: 'center', alignItems: 'center', paddingBottom: 120}}>
+      {s.title && <div style={{width: '100%', textAlign: 'center', fontFamily: D.font, fontWeight: 900, fontSize: 60, color: D.white, marginBottom: 56}}>{s.title}</div>}
+      <div style={{width: '100%', display: 'flex', justifyContent: 'center', gap: 40}}>
         {items.map((it, i) => {
           const at = it.at ?? s.from + 6 + i * 9;
           const q = interpolate(f, [at, at + 14], [0, 1], {...cl, easing: ease});
@@ -379,9 +382,9 @@ const VersusShot: React.FC<{s: Shot}> = ({s}) => {
     </div>;
   };
   return <AbsoluteFill style={{opacity}}>
-    <div style={{position: 'absolute', top: 260, width: '100%', display: 'flex', justifyContent: 'center', gap: 60, alignItems: 'flex-start'}}>
-      {side(s.a, 0)}{side(s.b, 1)}
-    </div>
+    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: 120}}>
+      <div style={{display: 'flex', justifyContent: 'center', gap: 60, alignItems: 'stretch'}}>{side(s.a, 0)}{side(s.b, 1)}</div>
+    </AbsoluteFill>
     <Tag t={s.tag} at={s.from} />
   </AbsoluteFill>;
 };

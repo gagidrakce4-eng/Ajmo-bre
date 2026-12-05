@@ -27,9 +27,9 @@ dip = np.ones(n, np.float32)
 for e in X["sfx"]:
     if e["k"] == "chapter":
         t = int(e["t"] * SR)
-        for a, b, v0, v1 in ((t - int(1.1 * SR), t - int(0.8 * SR), 1, 0.08), (t - int(0.8 * SR), t, 0.08, 0.08), (t, t + int(1.5 * SR), 0.08, 1)):
-            a, b = max(0, a), min(n, b)
-            if b > a: dip[a:b] = np.minimum(dip[a:b], np.linspace(v0, v1, b - a))
+        for a, z, v0, v1 in ((t - int(1.1 * SR), t - int(0.8 * SR), 1, 0.08), (t - int(0.8 * SR), t, 0.08, 0.08), (t, t + int(1.5 * SR), 0.08, 1)):
+            a, z = max(0, a), min(n, z)
+            if z > a: dip[a:z] = np.minimum(dip[a:z], np.linspace(v0, v1, z - a))
 mix += m * (0.11 * duck * fade * dip)[:, None]
 # tihi "room tone" (-55 dB) da glas ne zvuči sterilno
 rng = np.random.default_rng(3); rt = rng.standard_normal(n).astype(np.float32)

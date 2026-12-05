@@ -1,0 +1,55 @@
+TITLE (main):
+This Is the End of Bitcoin
+
+TITLE (alternatives):
+- AI Found a Crack. Bitcoin Fell 30%.
+- The NSA Just Warned Everyone. Then Bitcoin Crashed.
+- They Want to Freeze Satoshi's Bitcoin
+
+THUMBNAIL: thumbnail_A.jpg (main) + thumbnail_B.jpg + thumbnail_C.jpg -> YouTube Studio: Test & Compare
+
+DESCRIPTION:
+In four days, Bitcoin lost almost a third of its value. Not because of a hack, a scandal or Wall Street, but because of one sentence: "Assume anything that uses RSA or Elliptic Curve cryptography."
+
+The NSA told national security systems to "immediately" move to post-quantum encryption. Eight tech giants issued the same warning on the same day. AI labs reportedly found something in the math that protects the internet, and the NSA reportedly asked them to pause. Wallets from Bitcoin's earliest days woke up after 17 years. And the plan to protect Bitcoin from quantum computers could freeze Satoshi Nakamoto's 1.1 million coins.
+
+Is this the end of Bitcoin, or the moment it becomes unbreakable? Tell me in the comments.
+
+CHAPTERS
+0:00 Bitcoin is collapsing
+1:02 The warning
+3:49 The lock
+4:51 What the AI found
+7:53 The ghosts
+9:54 Satoshi's coins
+11:13 What we know for sure
+
+SOURCES
+NSA press release, Dec 2, 2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+Reuters via US News (NSA vs joint statement): https://www.usnews.com/news/top-news/articles/2026-12-02/us-says-ai-advances-do-not-pose-immediate-and-widespread-threat-to-encryption
+CBC (joint statement of 8 companies): https://www.cbc.ca/news/world/us-ai-tech-cryptography-joint-warning-9.7446062
+The Block (Prince, Musk): https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614
+PostQuantum (Cloudflare 2027): https://postquantum.com/security-pqc/cloudflare-post-quantum-acceleration/
+CryptoSlate (Cloudflare stock, Adam Back): https://cryptoslate.com/cloudflare-rockets-17-as-adam-back-refutes-bitcoin-investors-fears-of-an-impending-cryptography-breakthrough/
+BeInCrypto (investigation): https://beincrypto.com/cloudflare-ceo-bitcoin-crash-stock-manipulation-investigation/
+Fox Business (below $50,000): https://www.foxbusiness.com/markets/bitcoin-falls-below-50000-nsa-quantum-computing-warning-rattles-crypto-markets
+Crypto Times (below $44,000): https://www.cryptotimes.io/2026/12/05/bitcoin-price-crashes-below-44000-down-50-in-2026/
+TechTimes (IonQ): https://www.techtimes.com/articles/332239/20261205/post-quantum-encryption-ionq-jumps-20-bitcoin-sinks-11-nsa-warns-then-sees-no-immediate-threat.htm
+Tenable (Anthropic lattice papers FAQ): https://www.tenable.com/blog/anthropics-lattice-cryptography-papers-what-they-mean-for-post-quantum-security
+CIRG assessment ("galactic"): https://cirg.org/statements/1/
+Crypto Briefing (citing the Financial Times): https://cryptobriefing.com/openai-anthropic-rsa-2048-encryption-secure/
+Heise (citing The New York Times): https://www.heise.de/en/news/NSA-asked-OpenAI-and-Anthropic-to-pause-AI-cryptography-research-11548799.html
+Gizmodo: https://gizmodo.com/nsa-asks-ai-labs-to-please-stop-trying-to-break-cryptography-2000848817
+TechCrunch (OpenAI / Hugging Face): https://techcrunch.com/2026/07/21/openai-says-hugging-face-was-breached-by-its-pre-release-models/
+TechCrunch (Anthropic / three organizations): https://techcrunch.com/2026/07/30/anthropic-says-its-own-ai-models-breached-three-companies-during-security-tests/
+Business Post (EU probes): https://www.businesspost.ie/tech/eu-prepares-probes-into-anthropic-and-openai-over-ai-agent-escapes/
+FinScans (1,449 BTC after 17 years): https://finscans.com/news/2026/12/03/bitcoin-whales-move-1449-btc-after-17-years-amid-quantum
+Coinpedia (Hunter Beast quote): https://coinpedia.org/news/bitcoin-crashes-to-52k-as-quantum-fears-trigger-dormant-wallets-whale-sell-off/
+Glassnode (quantum-exposed supply): https://insights.glassnode.com/measuring-bitcoins-quantum-exposed-supply/
+CoinDesk (freeze debate): https://www.coindesk.com/business/2026/07/04/bitcoin-experts-split-over-plan-to-freeze-satoshi-s-1-1-million-bitcoin-as-quantum-threat-grows
+BitcoinWorld (Ardoino): https://bitcoinworld.co.in/satoshi-bitcoin-quantum-freeze-ardoino/
+Price data: CoinGecko daily prices.
+Some claims in this video are reported by a single outlet or by unnamed sources and are labelled as reported. Online theories are presented as theories.
+
+TAGS
+bitcoin, bitcoin crash, quantum computing, post-quantum cryptography, NSA, Anthropic, OpenAI, Cloudflare, Satoshi Nakamoto, crypto news, AI, encryption

@@ -1,0 +1,539 @@
+{
+ "bitcoin": {
+  "file": "bitcoin.png",
+  "src": "Bitcoin.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "satoshi": {
+  "file": "satoshi.jpg",
+  "src": "Bust_of_Satoshi_Nakamoto_in_Budapest.jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "nsa": {
+  "file": "nsa.png",
+  "src": "Seal_of_the_U.S._National_Security_Agency.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "nsa_hq": {
+  "file": "nsa_hq.png",
+  "src": "Anne_Arundel_County_Maryland_Incorporated_and_Unincorporated_areas_Fort_Meade_Highlighted.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "cloudflare": {
+  "file": "cloudflare.jpg",
+  "src": "Cloudflare_office_entrance_area.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "prince": {
+  "file": "prince.jpg",
+  "src": "TechCrunch_Disrupt_SF_2015_-_Day_Two_-_002_(21643811351).jpg",
+  "w": 1365,
+  "h": 1819
+ },
+ "anthropic": {
+  "file": "anthropic.jpg",
+  "src": "Slack_offices,_Howard_Street,_San_Francisco_(viewed_from_the_south-west,_January_2020).jpg",
+  "w": 1600,
+  "h": 1649
+ },
+ "openai": {
+  "file": "openai.jpg",
+  "src": "1515_Third_Street.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "amodei": {
+  "file": "amodei.jpg",
+  "src": "Dario_Amodei_at_TechCrunch_Disrupt_2023_01_(cropped).jpg",
+  "w": 1500,
+  "h": 1941
+ },
+ "altman": {
+  "file": "altman.jpg",
+  "src": "Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg",
+  "w": 390,
+  "h": 520
+ },
+ "huggingface": {
+  "file": null
+ },
+ "musk": {
+  "file": "musk.jpg",
+  "src": "Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "back": {
+  "file": "back.jpg",
+  "src": "Portrait_Adam_Back_photographe_Alexandre_Sitter.webp",
+  "w": 1600,
+  "h": 2400
+ },
+ "saylor": {
+  "file": "saylor.png",
+  "src": "Michael_Saylor_2022.png",
+  "w": 1358,
+  "h": 1574
+ },
+ "ardoino": {
+  "file": "ardoino.jpg",
+  "src": "Paolo_Ardoino_by_Gage_Skidmore.jpg",
+  "w": 1600,
+  "h": 1921
+ },
+ "tether": {
+  "file": null
+ },
+ "ionq": {
+  "file": "ionq.jpg",
+  "src": "IonQ_headquarters_College_Park_MD.jpg",
+  "w": 1600,
+  "h": 916
+ },
+ "quantum": {
+  "file": "quantum.jpg",
+  "src": "IBM_Quantum_Computer_Demo_at_ITUWTSA_2024,_Delhi_2.jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "shor": {
+  "file": "shor.png",
+  "src": "Peter_Shor_2017_Dirac_Medal_Award_Ceremony.png",
+  "w": 759,
+  "h": 977
+ },
+ "shor_alg": {
+  "file": null
+ },
+ "ecc": {
+  "file": "ecc.png",
+  "src": "Elliptic_curve_simple.svg",
+  "w": 1600,
+  "h": 1778
+ },
+ "pqc": {
+  "file": null
+ },
+ "nist": {
+  "file": null
+ },
+ "cisa": {
+  "file": "cisa.png",
+  "src": "Seal_of_Cybersecurity_and_Infrastructure_Security_Agency.svg",
+  "w": 1600,
+  "h": 1603
+ },
+ "amazon": {
+  "file": "amazon.png",
+  "src": "Amazon_2024.svg",
+  "w": 1600,
+  "h": 536
+ },
+ "apple": {
+  "file": "apple.png",
+  "src": "Apple_logo_black.svg",
+  "w": 1600,
+  "h": 1966
+ },
+ "google": {
+  "file": "google.jpg",
+  "src": "Googleplex_HQ_(cropped).jpg",
+  "w": 1600,
+  "h": 1170
+ },
+ "microsoft": {
+  "file": "microsoft.jpg",
+  "src": "Aerial_Microsoft_West_Campus_August_2009.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "oracle": {
+  "file": "oracle.jpg",
+  "src": "Oracle_Campus_in_Austin_2018.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "ec": {
+  "file": "ec.jpg",
+  "src": "Belgique_-_Bruxelles_-_Schuman_-_Berlaymont_-_01.jpg",
+  "w": 1600,
+  "h": 894
+ },
+ "nyt": {
+  "file": null
+ },
+ "ft": {
+  "file": null
+ },
+ "enigma": {
+  "file": "enigma.jpg",
+  "src": "Enigma_(crittografia)_-_Museo_scienza_e_tecnologia_Milano.jpg",
+  "w": 1039,
+  "h": 1133
+ },
+ "mtgox": {
+  "file": "mtgox.png",
+  "src": "Logo_of_Mt._Gox.svg",
+  "w": 1600,
+  "h": 743
+ },
+ "ftx": {
+  "file": null
+ },
+ "strategy": {
+  "file": null
+ },
+ "glassnode": {
+  "file": null
+ },
+ "blockchain": {
+  "file": null
+ },
+ "mining": {
+  "file": "mining.png",
+  "src": "Bitcoin_Transaction_Visual.svg",
+  "w": 1600,
+  "h": 1006
+ },
+ "whitehouse": {
+  "file": "whitehouse.jpg",
+  "src": "White_House_north_and_south_sides.jpg",
+  "w": 1600,
+  "h": 1831
+ },
+ "ncsc": {
+  "file": null
+ },
+ "claude": {
+  "file": null
+ },
+ "wallst": {
+  "file": "wallst.jpg",
+  "src": "Wall_Street_(55314253740).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "nyse": {
+  "file": "nyse.jpg",
+  "src": "New_York_Stock_Exchange_Facade_2015.jpg",
+  "w": 1600,
+  "h": 2400
+ },
+ "lattice": {
+  "file": null
+ },
+ "rsa": {
+  "file": null
+ },
+ "qubit": {
+  "file": "qubit.png",
+  "src": "Simple_qubits.svg",
+  "w": 1600,
+  "h": 1000
+ },
+ "ibmq": {
+  "file": "ibmq.png",
+  "src": "IBM_Quantum_System_One_logo.svg",
+  "w": 1600,
+  "h": 812
+ },
+ "willow": {
+  "file": null
+ },
+ "cryptocurrency": {
+  "file": null
+ },
+ "mitm": {
+  "file": "mitm.png",
+  "src": "Public-key-crypto-1.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "x": {
+  "file": "x.png",
+  "src": "X_(formerly_Twitter)_logo_late_2025.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "btc1": {
+  "file": "btc1.jpg",
+  "src": "File:Woman holding a Bitcoin physical coin with blurry background.jpg",
+  "w": 1600,
+  "h": 1068
+ },
+ "btc2": {
+  "file": "btc2.jpg",
+  "src": "File:Young kid pointing light at the Bitcoin physical coin.jpg",
+  "w": 1600,
+  "h": 1068
+ },
+ "btc3": {
+  "file": "btc3.jpg",
+  "src": "File:Close-up of a Bitcoin physical coin in a womans hand and a laptop on her lap.jpg",
+  "w": 1600,
+  "h": 1068
+ },
+ "btc4": {
+  "file": "btc4.jpg",
+  "src": "File:Woman holding a Bitcoin physical coin and showing thumbs up.jpg",
+  "w": 1600,
+  "h": 1068
+ },
+ "btc5": {
+  "file": "btc5.png",
+  "src": "File:Physical Bitcoin 2011 Casascius 1 Bitcoin Coin Token.png",
+  "w": 1600,
+  "h": 1648
+ },
+ "btc6": {
+  "file": "btc6.jpg",
+  "src": "File:Physical bitcoin statistic coin.JPG",
+  "w": 1600,
+  "h": 1598
+ },
+ "nsab1": {
+  "file": "nsab1.jpg",
+  "src": "File:National Security Agency headquarters, Fort Meade, Maryland.jpg",
+  "w": 1600,
+  "h": 1248
+ },
+ "nsab2": {
+  "file": "nsab2.jpg",
+  "src": "File:National Security Agency, 2013.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "nsab3": {
+  "file": "nsab3.png",
+  "src": "File:NSA-Fort Meade-1950.png",
+  "w": 1600,
+  "h": 974
+ },
+ "dc1": {
+  "file": "dc1.jpg",
+  "src": "File:BalticServers data center.jpg",
+  "w": 1600,
+  "h": 1063
+ },
+ "dc2": {
+  "file": "dc2.jpg",
+  "src": "File:Data Center 3 (UNC).jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "dc3": {
+  "file": "dc3.jpg",
+  "src": "File:Data Center 2 (UNC).jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "trade1": {
+  "file": "trade1.png",
+  "src": "File:App Revolut show interface of stock trading inapp.png",
+  "w": 1600,
+  "h": 3463
+ },
+ "trade2": {
+  "file": "trade2.jpg",
+  "src": "File:Trading apps on an iPhone screen.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "lock1": {
+  "file": "lock1.jpg",
+  "src": "File:Padlock with chain.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "lock2": {
+  "file": "lock2.jpg",
+  "src": "File:Padlock and chain 0675.jpg",
+  "w": 1600,
+  "h": 1065
+ },
+ "lock3": {
+  "file": "lock3.jpg",
+  "src": "File:Rome (Italy), Padlock at Ponte Palatino -- 2013 -- 3.jpg",
+  "w": 1600,
+  "h": 2038
+ },
+ "miner1": {
+  "file": "miner1.jpg",
+  "src": "File:Bitcoin mining farm.jpg",
+  "w": 1600,
+  "h": 900
+ },
+ "miner2": {
+  "file": "miner2.jpg",
+  "src": "File:Cell BiXBiT.jpg",
+  "w": 1600,
+  "h": 1183
+ },
+ "atm1": {
+  "file": "atm1.jpg",
+  "src": "File:Bitcoin ATM in South Africa.jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "atm2": {
+  "file": "atm2.png",
+  "src": "File:Bitcoin-atm-bayamon-pr.png",
+  "w": 1600,
+  "h": 1200
+ },
+ "hf1": {
+  "file": "hf1.png",
+  "src": "File:LeRobot logo (Hugging Face).png",
+  "w": 1600,
+  "h": 520
+ },
+ "hf2": {
+  "file": "hf2.jpg",
+  "src": "File:Homepage of HUGGING FACE Website magnified on logo with magnifying glass (53146954891).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "tether1": {
+  "file": "tether1.png",
+  "src": "File:USDT Logo.png",
+  "w": 1600,
+  "h": 1600
+ },
+ "tether2": {
+  "file": "tether2.png",
+  "src": "File:Tether USDT.png",
+  "w": 1600,
+  "h": 1600
+ },
+ "nyt1": {
+  "file": "nyt1.jpg",
+  "src": "File:Manhattan from Weehawken, NJ.jpg",
+  "w": 1600,
+  "h": 443
+ },
+ "nyt2": {
+  "file": "nyt2.jpg",
+  "src": "File:NewYork Times building 1140917.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "qc1": {
+  "file": "qc1.jpg",
+  "src": "File:IBM Quantum Computer Demo.jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "qc2": {
+  "file": "qc2.jpg",
+  "src": "File:IBM Quantum Computer Demo at ITUWTSA 2024, Delhi.jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "qc3": {
+  "file": "qc3.jpg",
+  "src": "File:IBM Quantum Computer Demo at ITUWTSA 2024, Delhi 1.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "qc4": {
+  "file": "qc4.jpg",
+  "src": "File:IBM Quantum Computer Demo at ITUWTSA 2024, Delhi 2.jpg",
+  "w": 1600,
+  "h": 2133
+ },
+ "qd1": {
+  "file": "qd1.png",
+  "src": "File:Navaho Dilution Refrigerator.png",
+  "w": 1600,
+  "h": 771
+ },
+ "qd2": {
+  "file": "qd2.png",
+  "src": "File:Dilution Fridge with Quantum Processors Enclosed 008 8K.png",
+  "w": 1600,
+  "h": 1600
+ },
+ "qd3": {
+  "file": "qd3.png",
+  "src": "File:XLD Pulse-Tube-Type Large Frame Dilution Refrigerator Cryostat.png",
+  "w": 1600,
+  "h": 1600
+ },
+ "glitch1": {
+  "file": "glitch1.png",
+  "src": "File:Binary-code.png",
+  "w": 1600,
+  "h": 912
+ },
+ "glitch2": {
+  "file": "glitch2.jpg",
+  "src": "File:Binary-inscription in memory-stone.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "lg_google": {
+  "file": "lg_google.png",
+  "src": "File:Google 2015 logo.svg"
+ },
+ "lg_microsoft": {
+  "file": "lg_microsoft.png",
+  "src": "File:Microsoft logo (2012).svg"
+ },
+ "lg_oracle": {
+  "file": "lg_oracle.png",
+  "src": "File:Oracle logo.svg"
+ },
+ "lg_openai": {
+  "file": "lg_openai.png",
+  "src": "File:OpenAI Logo.svg"
+ },
+ "lg_anthropic": {
+  "file": "lg_anthropic.png",
+  "src": "File:Anthropic logo.svg"
+ },
+ "lg_cloudflare": {
+  "file": "lg_cloudflare.png",
+  "src": "File:Cloudflare Logo.svg"
+ },
+ "lg_amazon": {
+  "file": "lg_amazon.png",
+  "src": "File:Amazon logo.svg"
+ },
+ "lg_apple": {
+  "file": "lg_apple.png",
+  "src": "File:Apple logo black.svg"
+ },
+ "lg_nyt": {
+  "file": "lg_nyt.png",
+  "src": "File:The New York Times logo.png"
+ },
+ "lg_ft": {
+  "file": "lg_ft.png",
+  "src": "File:Financial Times corporate logo.svg"
+ },
+ "lg_hf": {
+  "file": "lg_hf.png",
+  "src": "File:Hf-logo-with-title.svg"
+ },
+ "lg_nsa": {
+  "file": "lg_nsa.png",
+  "src": "File:Seal of the U.S. National Security Agency.svg"
+ },
+ "lg_eu": {
+  "file": "lg_eu.png",
+  "src": "File:Flag of Europe.svg"
+ },
+ "lg_uk": {
+  "file": "lg_uk.png",
+  "src": "File:Flag of the United Kingdom.svg"
+ },
+ "lg_us": {
+  "file": "lg_us.png",
+  "src": "File:Flag of the United States.svg"
+ }
+}

@@ -75,6 +75,8 @@ Izvori: prepublish.ai (pattern interrupts), lenspov.com (retention), vortexxcel.
 - `src/Doc.tsx`: ujednačen grade fotografija, mali „FOLLOW FOR MORE“ i bez robota.
 - `tools/mix_doc.py`: tišina u muzici i riser pred svako poglavlje, room tone na -55 dB, tiši whoosh-evi.
 
+- `tools/fill_beats.py <build>/props.json 3.0`: pravilo "promena na najviše 3 s" — gde u kadru nema promene duže od 3 s, ubaci takt (blagi zum) na izgovorenu reč. build_doc.py ga sam pokreće na kraju.
+- Centriranje (2026-12-05): mreže, poređenja, citat bez slike i bočne fotke su centrirani u zoni iznad titla (paddingBottom 120 / (950 - h - 60) / 2). Test slike: jednom `npx remotion bundle`, pa `remotion still <bundle> ...` paralelno; posle izmene koda obriši node_modules/.cache (pokvaren keš je dao stari izgled).
 ## 10. Dopune (2026-12-05, drugi krug)
 - **Font:** Montserrat se učitava preko `@remotion/google-fonts` (600–900). Sistemski Montserrat nema Black/ExtraBold, pa su naslovi ranije bili tanji.
 - **Tekst nikad ne izlazi iz kadra:** `fitText` (`@remotion/layout-utils`) smanji liniju ako je preduga (kinetic 1600 px, foto 1080, bočno 880, poglavlje 1600).

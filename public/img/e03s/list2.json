@@ -1,0 +1,17 @@
+[
+ {
+  "id": "usnews",
+  "url": "https://www.usnews.com/news/top-news/articles/2026-12-02/us-says-ai-advances-do-not-pose-immediate-and-widespread-threat-to-encryption",
+  "phrase": "Significant Threat"
+ },
+ {
+  "id": "musk",
+  "url": "https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614",
+  "phrase": "Elon Musk says Bitcoin is safe"
+ },
+ {
+  "id": "prince",
+  "url": "https://www.theblock.co/news/ecosystems/2026-12-03-elon-musk-says-bitcoin-is-safe-for-now-as-cryptography-concerns-spread-449614",
+  "phrase": "Matthew Prince had earlier urged users to assume systems using RSA or elliptic-curve cryptography"
+ }
+]
