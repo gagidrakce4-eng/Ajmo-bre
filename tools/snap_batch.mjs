@@ -20,7 +20,7 @@ for (const key of Object.keys(byUrl)) {
   await page.evaluate(() => document.querySelectorAll('header, .vector-header-container, #mw-head, .mw-cookiewarning-container, [class*=cookie], [id*=cookie], [class*=consent], [id*=consent], .vector-sticky-header, sup.reference, sup.noprint, [class*=banner], [class*=Banner], [class*=popup], [class*=modal], [class*=newsletter]').forEach((e) => e.remove()));
   for (const it of byUrl[key]) {
     console.log('..', it.id, new Date().toISOString().slice(11,19));
-    const res = await page.evaluate((phrase) => {
+    let res; try { res = await page.evaluate((phrase) => {
       const q = phrase.toLowerCase();
       if (!window.__blocks) {
         // jednom po stranici: blokovi sa svojim tekstom (keš)
@@ -45,7 +45,7 @@ for (const key of Object.keys(byUrl)) {
           marks: [...r.getClientRects()].filter((c) => c.width > 2).map((c) => ({x: c.x + sx, y: c.y + sy, w: c.width, h: c.height}))};
       }
       return null;
-    }, it.phrase);
+    }, it.phrase); } catch (e) { console.log('ERR', it.id, e.message.slice(0, 80)); continue; }
     if (!res || !res.marks.length) { console.log('NEMA', it.id, it.phrase); continue; }
     // spoji pravougaonike u istoj liniji
     const lines = [];

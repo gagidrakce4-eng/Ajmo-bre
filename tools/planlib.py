@@ -38,7 +38,7 @@ def ST(at, value, label, sub=None, prefix="", suffix="", decimals=0, color="gree
 
 
 def Q(at, text, who, role, img, credit=None, hl=None, tag=None, size=None, **x):
-    return dict(**x, type="quote", at=at, text=text, who=who, role=role, img=I(img), credit=credit, hl=hl, tag=tag, size=size)
+    return dict(**x, type="quote", at=at, text=text, who=who, role=role, img=I(img) if img else None, credit=credit, hl=hl, tag=tag, size=size)
 
 
 def CH(num, title, bg, pos=None, **x):
@@ -70,6 +70,12 @@ def DV(at, stamp, stampCue=None, note="ILLUSTRATION · GENERIC DEVICES", **x):
 
 def DS(at, name, rows, stamp=None, kicker="PROOF MODE FILE", photoNote="", bg=None, img="alice.jpg"):
     return dict(type="dossier", at=at, name=name, rows=rows, stamp=stamp, kicker=kicker, photoNote=photoNote, bg=I(bg) if bg else None, img=I(img) if img else None)
+
+
+def CHART(at, data, xt=None, events=None, title=None, sub=None, drawCue=None, tag=None, **x):
+    """events: [(index, tekst, cue)] -> vertikalna linija + natpis na reč"""
+    return dict(**x, type="chart", at=at, data=data, xt=xt, title=title, sub=sub, drawCue=drawCue, tag=tag,
+                items=[dict(i=e[0], t=e[1], atCue=(e[2] if len(e) > 2 else None)) for e in (events or [])])
 
 
 TEC = dict(site="techpolicy.press", page="Transcript: Senate Banking hearing, Dec 3")

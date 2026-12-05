@@ -15,7 +15,8 @@ spec = importlib.util.spec_from_file_location("plan", os.path.join(ep, "plan.py"
 PLAN = plan.PLAN
 ROBOT, ROBOT_AT = {}, {}   # robot izbačen (pravilo korisnika)
 assert len(PLAN) == len(S["scenes"]), (len(PLAN), len(S["scenes"]))
-snaps = json.load(open(os.path.join(ROOT, "public/img/e02s/snaps.json")))
+SNAPDIR = os.environ.get("EP_IMG", "e02") + "s"   # isečci epizode: public/img/<EP_IMG>s/
+snaps = json.load(open(os.path.join(ROOT, f"public/img/{SNAPDIR}/snaps.json")))
 build = os.path.join(ep, "build"); os.makedirs(build, exist_ok=True)
 
 
@@ -119,7 +120,7 @@ for i, shotlist in enumerate(PLAN):
         sh["to"] = (nxt + 3) if nxt is not None else None   # minimalni preklop: bez mešanja teksta dva kadra
     for sh in st:
         if sh["type"] == "snap":
-            sn = snaps[sh["id"]]; sh.update(src=f"img/e02s/{sh['id']}.png", iw=sn["w"], ih=sn["h"], marks=sn["marks"])
+            sn = snaps[sh["id"]]; sh.update(src=f"img/{SNAPDIR}/{sh['id']}.png", iw=sn["w"], ih=sn["h"], marks=sn["marks"])
             k0 = find(i, sh["mark"][0]); k1 = find(i, sh["mark"][1], end=True, after=k0 or 0)
             sh["markFrom"] = fr(ws[k0]["s"]) if k0 is not None else sh["from"] + 15
             sh["markTo"] = fr(ws[k1]["e"]) if k1 is not None else sh["markFrom"] + 45
@@ -140,6 +141,8 @@ for i, shotlist in enumerate(PLAN):
             sfx.append({"t": (an["at"] or 0) / FPS, "k": "pen"})
         if sh.get("pullCue"):                                   # kamera unazad na reč (otkrivanje šire slike)
             k = find(i, sh["pullCue"]); sh["pull"] = fr(ws[k]["s"]) if k is not None else None
+        if sh.get("drawCue"):                                   # grafik: linija stigne do kraja na reč
+            k = find(i, sh["drawCue"]); sh["drawTo"] = fr(ws[k]["s"]) if k is not None else None
         if sh.get("secondCue"):
             k = find(i, sh["secondCue"]); sh["second"] = fr(ws[k]["s"]) - 6 if k is not None else None
         sfx.append({"t": sh["from"] / FPS, "k": {"chapter": "chapter", "stat": "stat", "kinetic": "hit"}.get(sh["type"], "whoosh")})
@@ -170,7 +173,7 @@ wstarts = [(fr(w["s"]), w["w"]) for w in words]
 strong = lambda w: any(c.isdigit() for c in w) or (w[:1].isupper()) or len(w.strip(".,?!;:")) >= 7
 for sh in shots:
     ev = [sh["from"]]
-    for k in ("markFrom", "markTo", "stampAt", "second", "pull"):
+    for k in ("markFrom", "markTo", "stampAt", "second", "pull", "drawTo"):
         if sh.get(k): ev.append(sh[k])
     ev += [it["at"] for it in sh.get("items", []) if it.get("at")]
     ev += [ln["ulAt"] for ln in (sh.get("lines") or []) if isinstance(ln, dict) and ln.get("ulAt")]

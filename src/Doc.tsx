@@ -417,8 +417,60 @@ const DevicesShot: React.FC<{s: Shot}> = ({s}) => {
   </AbsoluteFill>;
 };
 
+
+// grafik cene (pravi podaci): linija se iscrtava, tačka sa cenom prati vrh, događaji iskaču na reč (items: {i, t, at})
+const ChartShot: React.FC<{s: Shot}> = ({s}) => {
+  const {f, opacity} = useIO(s.from, s.to, 0);
+  const data = s.data as number[]; const n = data.length;
+  const X0 = 230, X1 = 1690, Y0 = 250, Y1 = 760;
+  const lo = s.min ?? Math.floor(Math.min(...data) / 10000) * 10000, hi = s.max ?? Math.ceil(Math.max(...data) / 10000) * 10000;
+  const px = (i: number) => X0 + (X1 - X0) * i / (n - 1), py = (v: number) => Y1 - (Y1 - Y0) * (v - lo) / (hi - lo);
+  const end = s.drawTo ?? s.from + 75;
+  const p = interpolate(f, [s.from + 8, end], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
+  const k = p * (n - 1); const ki = Math.floor(k);
+  const pts: [number, number][] = [];
+  for (let i = 0; i <= ki; i++) pts.push([px(i), py(data[i])]);
+  const vk = ki < n - 1 ? data[ki] + (data[ki + 1] - data[ki]) * (k - ki) : data[n - 1];
+  if (ki < n - 1) pts.push([px(k), py(vk)]);
+  const d = pts.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
+  const tip = pts[pts.length - 1];
+  const ticks: number[] = []; for (let v = lo; v <= hi; v += s.step ?? 20000) ticks.push(v);
+  const money = (v: number) => '$' + Math.round(v).toLocaleString('en-US');
+  return <AbsoluteFill style={{opacity}}>
+    {s.title && <div style={{position: 'absolute', top: 92, width: '100%', textAlign: 'center', fontFamily: D.font, fontWeight: 900, fontSize: 58, color: D.white}}>{s.title}</div>}
+    {s.sub && <div style={{position: 'absolute', top: 166, width: '100%', textAlign: 'center', fontFamily: D.font, fontWeight: 600, fontSize: 24, color: D.muted}}>{s.sub}</div>}
+    <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
+      <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={D.red} stopOpacity={0.35} /><stop offset="1" stopColor={D.red} stopOpacity={0} /></linearGradient>
+        <filter id="lg"><feGaussianBlur stdDeviation="7" /></filter></defs>
+      {ticks.map((v) => <g key={v}><line x1={X0} x2={X1} y1={py(v)} y2={py(v)} stroke="rgba(255,255,255,0.08)" strokeWidth={2} />
+        <text x={X0 - 18} y={py(v) + 9} textAnchor="end" fontFamily="Montserrat" fontWeight={700} fontSize={26} fill="rgba(244,245,242,0.5)">${v / 1000}K</text></g>)}
+      {(s.xt as [number, string][] | undefined)?.map(([i, t]) => <text key={t} x={px(i)} y={Y1 + 46} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={24} fill="rgba(244,245,242,0.5)">{t}</text>)}
+      {pts.length > 1 && <path d={`${d} L${tip[0]},${Y1} L${X0},${Y1} Z`} fill="url(#ar)" />}
+      {pts.length > 1 && <path d={d} fill="none" stroke={D.red} strokeWidth={14} opacity={0.45} filter="url(#lg)" />}
+      {pts.length > 1 && <path d={d} fill="none" stroke={D.red} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" />}
+      {(s.items as {i: number; t: string; at?: number}[] | undefined)?.map((e, j) => {
+        const a = e.at ?? s.from + 20 + j * 20; const q = interpolate(f, [a, a + 12], [0, 1], {...cl, easing: ease});
+        if (q <= 0) return null; const x = px(e.i), y = py(data[e.i]);
+        return <g key={j} opacity={q}><line x1={x} x2={x} y1={Y0 - 10} y2={Y1} stroke="rgba(244,245,242,0.6)" strokeWidth={3} strokeDasharray="10 10" />
+          <circle cx={x} cy={y} r={11} fill={D.white} /></g>;
+      })}
+      {pts.length > 0 && <circle cx={tip[0]} cy={tip[1]} r={13} fill={D.red} stroke="#fff" strokeWidth={4} />}
+    </svg>
+    {(s.items as {i: number; t: string; at?: number}[] | undefined)?.map((e, j) => {
+      const a = e.at ?? s.from + 20 + j * 20; const q = interpolate(f, [a, a + 12], [0, 1], {...cl, easing: ease});
+      if (q <= 0) return null; const x = px(e.i);
+      return <div key={j} style={{position: 'absolute', left: Math.min(x - 150, X1 - 300), top: Y0 - 70 - (j % 2) * 0, width: 300, textAlign: 'center', opacity: q,
+        transform: `translateY(${(1 - q) * -16}px)`, fontFamily: D.font, fontWeight: 800, fontSize: 24, color: D.white, background: 'rgba(20,22,26,0.92)',
+        border: '1px solid rgba(255,255,255,0.18)', borderRadius: 8, padding: '8px 10px'}}>{e.t}</div>;
+    })}
+    {pts.length > 0 && <div style={{position: 'absolute', left: Math.min(tip[0] + 24, 1880 - 260), top: tip[1] - 34, fontFamily: D.font, fontWeight: 900, fontSize: 44,
+      color: '#fff', background: D.red, borderRadius: 8, padding: '2px 14px', fontVariantNumeric: 'tabular-nums', boxShadow: '0 10px 30px rgba(0,0,0,0.5)'}}>{money(vk)}</div>}
+    <Tag t={s.tag} at={s.from} />
+  </AbsoluteFill>;
+};
+
 const MAP: Record<string, React.FC<{s: Shot}>> = {photo: PhotoShot, snap: SnapShot, kinetic: KineticShot, stat: StatShot, quote: QuoteShot, dossier: DossierShot,
-  flow: FlowShot, timeline: TimelineShot, grid: GridShot, versus: VersusShot, chapter: ChapterShot, devices: DevicesShot};
+  flow: FlowShot, timeline: TimelineShot, grid: GridShot, versus: VersusShot, chapter: ChapterShot, devices: DevicesShot, chart: ChartShot};
 
 // omotač kadra: vrsta prelaza (s.tr), taktovi zuma na ključne reči (s.beats) i anotacije (s.ann)
 const ShotWrap: React.FC<{s: Shot; children: React.ReactNode}> = ({s, children}) => {
