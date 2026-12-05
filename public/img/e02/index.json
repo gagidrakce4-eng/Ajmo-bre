@@ -604,5 +604,155 @@
   "src": "File:Grafica Nvidia B200.jpg",
   "w": 1600,
   "h": 1136
+ },
+ "nyt_bldg": {
+  "file": "nyt_bldg.jpg",
+  "src": "New_york_times_building.jpg",
+  "w": 1600,
+  "h": 2613
+ },
+ "bloomberg_hq": {
+  "file": "bloomberg_hq.jpg",
+  "src": "Bloomberg_Tower_(55273671683).jpg",
+  "w": 1600,
+  "h": 2400
+ },
+ "tsmc": {
+  "file": "tsmc.jpg",
+  "src": "TSMC_Global_R\uff06D_Center_at_night.jpg",
+  "w": 1600,
+  "h": 1068
+ },
+ "shopify": {
+  "file": null
+ },
+ "rayburn": {
+  "file": "rayburn.jpg",
+  "src": "RayburnOfficefromDome.jpg",
+  "w": 640,
+  "h": 271
+ },
+ "hart": {
+  "file": "hart.jpg",
+  "src": "Hart_Senate_Office_Building_(55256306854).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "white_house": {
+  "file": "white_house.jpg",
+  "src": "White_House_north_and_south_sides.jpg",
+  "w": 1600,
+  "h": 1831
+ },
+ "state_dept": {
+  "file": "state_dept.jpg",
+  "src": "P1020386edit.JPG",
+  "w": 1600,
+  "h": 638
+ },
+ "mbs": {
+  "file": "mbs.jpg",
+  "src": "Marina_Bay_Sands_(I).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "geforce256": {
+  "file": "geforce256.jpg",
+  "src": "VisionTek_GeForce_256.jpg",
+  "w": 1600,
+  "h": 950
+ },
+ "zgc": {
+  "file": "zgc.jpg",
+  "src": "Zhongguancun_from_Huangzhuang_North_Footbridge_(20201214122926).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "smic": {
+  "file": "smic.png",
+  "src": "SMIC_logo.svg",
+  "w": 1600,
+  "h": 867
+ },
+ "port_sg": {
+  "file": "port_sg.jpg",
+  "src": "Port_of_Singapore.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "shanghai_tower": {
+  "file": "shanghai_tower.jpg",
+  "src": "20191114_Shanghai_Tower_(2).jpg",
+  "w": 1600,
+  "h": 3288
+ },
+ "semianalysis": {
+  "file": null
+ },
+ "huawei_hq": {
+  "file": "huawei_hq.png",
+  "src": "Huawei_Standard_logo.svg",
+  "w": 1600,
+  "h": 1625
+ },
+ "hk": {
+  "file": "hk.png",
+  "src": "Flag_of_Hong_Kong.svg",
+  "w": 1600,
+  "h": 1067
+ },
+ "kl": {
+  "file": "kl.jpg",
+  "src": "Bukit_Bintang_junction_in_2024_2.jpg",
+  "w": 1600,
+  "h": 901
+ },
+ "gpu_card": {
+  "file": "gpu_card.png",
+  "src": "Palit_GeForce_RTX_5090_Gamerock_20250530_HOF4166_RAW-Export.png",
+  "w": 1600,
+  "h": 1099
+ },
+ "video_games": {
+  "file": "video_games.jpg",
+  "src": "Universum_TV_Multispiel_2006.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "chatgpt_pg": {
+  "file": "chatgpt_pg.png",
+  "src": "OpenAI_logo_2025_(symbol).svg",
+  "w": 1600,
+  "h": 1584
+ },
+ "nv1": {
+  "file": "nv1.jpg",
+  "src": "NV1_GPU_(SGS-Thomson_STG2000).jpg",
+  "w": 977,
+  "h": 1003
+ },
+ "jensen_young": {
+  "file": "jensen_young.jpg",
+  "src": "Jensen_Huang_Stanford_2026-04-30_010_(cropped).jpg",
+  "w": 1745,
+  "h": 2324
+ },
+ "hbmx1": {
+  "file": "hbmx1.jpg",
+  "src": "File:AMD@14nm@GCN 5th gen@Vega10@Radeon RX Vega 64@HBM DRAM Die@ Stack-DSC08838-DSC08973 - ZS-retouched.jpg",
+  "w": 1600,
+  "h": 1014
+ },
+ "cambr1": {
+  "file": "cambr1.jpg",
+  "src": "File:\u7389\u6eaa\u5e02\u535a\u7269\u9986-\u5bd2\u6b66\u7eaa\u65e9\u671f-\u4e91\u5357\u6f84\u6c5f-\u7caa\u5316\u77f3.jpg",
+  "w": 1600,
+  "h": 580
+ },
+ "reuterslogo1": {
+  "file": "reuterslogo1.jpg",
+  "src": "File:Thomson Reuters logo (2020).jpg",
+  "w": 1600,
+  "h": 486
  }
 }

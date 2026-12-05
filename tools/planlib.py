@@ -68,8 +68,8 @@ def DV(at, stamp, stampCue=None, note="ILLUSTRATION · GENERIC DEVICES", **x):
     return dict(**x, type="devices", at=at, imgs=[I("smartphone.jpg"), I("laptop.jpg")], stamp=stamp, stampCue=stampCue, note=note)
 
 
-def DS(at, name, rows, stamp=None, kicker="PROOF MODE FILE", photoNote="", bg=None, img="alice.jpg"):
-    return dict(type="dossier", at=at, name=name, rows=rows, stamp=stamp, kicker=kicker, photoNote=photoNote, bg=I(bg) if bg else None, img=I(img) if img else None)
+def DS(at, name, rows, stamp=None, kicker="PROOF MODE FILE", photoNote="", bg=None, img="alice.jpg", **x):
+    return dict(**x, type="dossier", at=at, name=name, rows=rows, stamp=stamp, kicker=kicker, photoNote=photoNote, bg=I(bg) if bg else None, img=I(img) if img else None)
 
 
 def CHART(at, data, xt=None, events=None, title=None, sub=None, drawCue=None, tag=None, **x):
@@ -80,3 +80,97 @@ def CHART(at, data, xt=None, events=None, title=None, sub=None, drawCue=None, ta
 
 TEC = dict(site="techpolicy.press", page="Transcript: Senate Banking hearing, Dec 3")
 
+
+
+# ---------- novi kadrovi (2026-12-05): sve "...At" vrednosti su reči iz teksta scene ("reč" ili "reč#2" = drugo pojavljivanje) ----------
+import json as _json
+_SN = None
+
+
+def _snaps():
+    global _SN
+    if _SN is None:
+        _SN = _json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public", "img", EP_IMG + "s", "snaps.json")))
+    return _SN
+
+
+def L(t, at=None, c=None):
+    """linija teksta koja se pojavi na izgovorenu reč"""
+    return {k: v for k, v in dict(t=t, inAt=at, c=c).items() if v is not None}
+
+
+def CARD(name, img, at, say=None, quote=None, role=None, kicker=None, c="green", hl=None, stamp=None, stampAt=None, side=None, pos=None, plain=None):
+    """plain=True: prepričano (bez navodnika, samo crta) - za izjave koje nisu doslovni citat"""
+    return {k: v for k, v in dict(name=name, img=I(img) if img else None, inAt=at, sayAt=say, quote=quote, role=role, kicker=kicker, c=c, hl=hl,
+                                   stamp=stamp, stampAt=stampAt, side=side, pos=pos, plain=plain).items() if v is not None}
+
+
+def TALK(at, *cards, title=None, bg=None, **x):
+    return dict(**x, type="talk", at=at, cards=list(cards), title=title, bg=I(bg) if bg else None)
+
+
+def PIN(n, ll, at=None, c=None, sub=None, img=None, lx=None, ly=None):
+    return {k: v for k, v in dict(n=n, ll=ll, inAt=at, c=c, sub=sub, img=I(img) if img else None, lx=lx, ly=ly).items() if v is not None}
+
+
+def ROUTE(a, b, at=None, c=None, t=None, dash=None, bend=None):
+    return {k: v for k, v in dict(a=a, b=b, inAt=at, c=c, t=t, dash=dash, bend=bend).items() if v is not None}
+
+
+def MAPV(at, views, pins=(), routes=(), hl=(), title=None, sub=None, **x):
+    """views: [(lon, lat, zoom, cue|None)]  zoom 1 = ceo svet"""
+    return dict(**x, type="map", at=at, title=title, sub=sub, pins=list(pins), routes=list(routes),
+                hl=[{"n": h[0], "inAt": h[1], **({"c": h[2]} if len(h) > 2 else {})} for h in hl],
+                views=[{k: v for k, v in dict(c=[v[0], v[1]], z=v[2], at=(v[3] if len(v) > 3 else None)).items() if v is not None} for v in views])
+
+
+def CI(src, at=None, label=None, **k):
+    """stavka kolaža: 'ime.jpg' (fotografija epizode) ili 's_xxx' (isečak)"""
+    if src.endswith((".jpg", ".png")):
+        d = dict(src=I(src))
+    else:
+        sn = _snaps()[src]; d = dict(src=f"img/{EP_IMG}s/{src}.png", ar=round(min(0.75, max(0.22, sn["h"] / sn["w"])), 3))
+    return {**d, **{kk: v for kk, v in dict(inAt=at, label=label, **k).items() if v is not None}}
+
+
+def COL(at, *items, title=None, bg=None, tag=None, **x):
+    return dict(**x, type="collage", at=at, items=list(items), title=title, bg=I(bg) if bg else None, tag=tag)
+
+
+def FOC(at, src, steps, site=None, bg=None, tag=None, **x):
+    """zum na detalj: src = 's_xxx' (isečak) ili slika; steps: [(x, y, w, h, cue, natpis)] u delovima slike 0..1"""
+    if src.endswith((".jpg", ".png")):
+        d = dict(src=I(src)); sn = None
+    else:
+        sn = _snaps()[src]; d = dict(src=f"img/{EP_IMG}s/{src}.png", iw=sn["w"], ih=sn["h"])
+    st2 = []
+    for s in steps:   # ("mark", cue, natpis) = okvir oko obeleženog dela isečka
+        if s[0] == "mark" and sn:
+            ms = sn["marks"]; x0 = min(m["x"] for m in ms); y0 = min(m["y"] for m in ms)
+            x1 = max(m["x"] + m["w"] for m in ms); y1 = max(m["y"] + m["h"] for m in ms)
+            s = (max(0, x0 / sn["w"] - 0.01), max(0, y0 / sn["h"] - 0.02), min(1, (x1 - x0) / sn["w"] + 0.02), min(1, (y1 - y0) / sn["h"] + 0.04)) + tuple(s[1:])
+        st2.append(s)
+    steps = st2
+    return dict(**x, **d, type="focus", at=at, site=site, bg=I(bg) if bg else None, tag=tag,
+                steps=[{k: v for k, v in dict(x=s[0], y=s[1], w=s[2], h=s[3], inAt=s[4], label=(s[5] if len(s) > 5 else None)).items() if v is not None} for s in steps])
+
+
+def LST(at, items, title=None, img=None, icon=None, bg=None, tag=None, **x):
+    """items: [(tekst, cue[, ikona 'x'|'check'|'dot'|'num'[, sub]])]"""
+    return dict(**x, type="list", at=at, title=title, img=I(img) if img else None, icon=icon, bg=I(bg) if bg else None, tag=tag,
+                items=[{k: v for k, v in dict(t=i[0], inAt=i[1], icon=(i[2] if len(i) > 2 else None), sub=(i[3] if len(i) > 3 else None)).items() if v is not None} for i in items])
+
+
+def PAN(at, items, title=None, **x):
+    """items: [(slika, natpis, cue[, sub[, boja]])]"""
+    return dict(**x, type="panels", at=at, title=title,
+                items=[{k: v for k, v in dict(img=I(i[0]), label=i[1], inAt=i[2], sub=(i[3] if len(i) > 3 else None), c=(i[4] if len(i) > 4 else None)).items() if v is not None} for i in items])
+
+
+def LT(name, role=None, at=None):
+    """natpis sa imenom (lower third) za bilo koji kadar: P(..., lt=LT('Marco Rubio', 'Secretary of State', 'Rubio'))"""
+    return {k: v for k, v in dict(name=name, role=role, inAt=at).items() if v is not None}
+
+
+def ROW(k, v, at=None):
+    return {kk: vv for kk, vv in dict(k=k, v=v, inAt=at).items() if vv is not None}

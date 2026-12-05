@@ -76,6 +76,7 @@ Izvori: prepublish.ai (pattern interrupts), lenspov.com (retention), vortexxcel.
 - `tools/mix_doc.py`: tišina u muzici i riser pred svako poglavlje, room tone na -55 dB, tiši whoosh-evi.
 
 - `tools/fill_beats.py <build>/props.json 3.0`: pravilo "promena na najviše 3 s" — gde u kadru nema promene duže od 3 s, ubaci takt (blagi zum) na izgovorenu reč. build_doc.py ga sam pokreće na kraju.
+- VAŽNO (korisnik 2026-12-05): taktovi više NE skaču zumom (izgledalo je kao seckanje). ShotWrap radi jedan glatki zum kroz ceo kadar (jačina raste sa brojem taktova, max 10%). Promena na 2-3 s = novi sadržaj (linija, marker, stavka, rez), ne skok zuma.
 - Uvod (2026-12-05, korisnik): prve 3-4 s = prava fotografija + naslov videa krupno (npr. "THIS IS THE END / OF BITCOIN" pa posle 1.5 s "OR IS IT?" preko `{"t":..,"d":42}`), tek onda grafik. Nikad grafik/tabela kao prvi kadar (izgleda kao AI slop). Poglavlje: 4 s na ekranu (build_doc to sam drži) + 1.4 s pauze u glasu.
 - Najava poglavlja glasom (korisnik): napravi `episodes/eNN_chapters/script.json` sa scenama "Chapter one: The Warning." redom po poglavljima, glas u Colabu (`voice_gpu.py episodes/eNN_chapters`). build_doc ih sam ubacuje: 0.7 s pauza, najava, 0.9 s, pa tekst; kartica ~4 s (ne duže od 4.6 s).
 - Hook glasom (korisnik): `episodes/eNN_intro/script.json` sa 2 scene ("This is the end of Bitcoin." / "Or is it?"); build_doc ih stavlja pre prve scene (0.2 s između, dužina na cele frejmove) i poslednju liniju naslova pali tačno na drugu rečenicu. Male izmene na početku: render samo glave (--frames) + ffmpeg concat sa starim videom (pomak = dužina uvoda u frejmovima), ~10 min umesto 40.
@@ -103,3 +104,17 @@ Izvori: prepublish.ai (pattern interrupts), lenspov.com (retention), vortexxcel.
 - **Optužba stvarnoj osobi uvek ide kao pitanje** („SHE GAVE CHINA EVERYTHING?“). Mamac je isti, a nema tužbe.
 - **Uvek 3 različita koncepta** (ne 3 nijanse istog) za YouTube Test & Compare. YouTube bira pobednika po udelu vremena gledanja, ne po CTR-u. Test traje ~2 nedelje.
 - **Alat:** `episodes/<ep>/thumb/variants.json` → `python tools/thumbs.py episodes/<ep>` pravi A/B/C + `_mobile.png` (provera na 360 i 168 px). Isecanje osobe: rembg (`isnet-general-use`, alpha matting), pa crop na bbox.
+
+## 10. Novi kadrovi (2026-12-05, Nvidia v2): sadržaj na izgovorenu reč
+Pravilo korisnika: promena na 2-3 s = NOV SADRŽAJ (tekst, slika, kartica, iglica), ne zum.
+Svaki ključ koji se završava na `At` sa tekstom (npr. `inAt="Jensen"`, `sayAt="said"`, `"Jensen#2"` = drugo pojavljivanje)
+build_doc pretvara u frejm te reči. Helperi u tools/planlib.py:
+- `TALK(at, CARD(...), CARD(...))`: kartice razgovora. Kartica uleti sa svoje strane 0.2 s pre imena (inAt), prazna (skelet + tačkice),
+  citat se ispiše na "said" (sayAt). Druga kartica desno, prva se zatamni. `plain=True` = prepričano (bez navodnika).
+  Logo (.png) ide na belu podlogu; bez slike = silueta "?". `stamp/stampAt` = pečat (DENIED, FELONY?).
+- `MAPV(at, views, pins, routes, hl)`: prava mapa (world-atlas + d3-geo), kamera leti između pogleda, iglice/rute/države na reč.
+- `COL(at, CI(...))`: kolaž, isečci "tresnu" jedan po jedan. `FOC(at, snap, [("mark", cue, natpis)])`: zum na obeleženi deo isečka.
+- `LST(at, items, title, img)`: lista na reč (ikone num/x/check). `PAN(at, items)`: vertikalni paneli. `L(t, cue, boja)`: linija na reč.
+- `lt=LT(ime, uloga, cue)`: natpis sa imenom za bilo koji kadar. `move=out|left|right|up|down`: kretanje kamere po fotografiji.
+- Prelazi: slide, push, zoom, wipe (crvena ivica), up, whip (zamućenje), fade, iris; pokrivajući prelazi sami produže prethodni kadar.
+- Posle build-a: `build/gaps.json` = rupe > 3 s bez novog sadržaja (treba da bude prazno ili skoro prazno).

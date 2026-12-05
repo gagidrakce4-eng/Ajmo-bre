@@ -25,10 +25,19 @@ def events(s):
     for a in s.get('ann') or []:
         if isinstance(a, dict) and isinstance(a.get('at'), (int, float)):
             ev.add(a['at'])
+    def walk(o):   # svi frejmovi '...At' (kartice, iglice, rute, stavke, linije)
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k.endswith('At') and isinstance(v, (int, float)): ev.add(v)
+                elif isinstance(v, (dict, list)): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(s)
     return sorted(e for e in ev if s['from'] <= e <= s['to'])
 
 
 added = 0
+REPORT = []
 worst_before = worst_after = 0.0
 for s in p['shots']:
     if s['type'] == 'chapter':
@@ -39,6 +48,7 @@ for s in p['shots']:
         g, a, b = max(gaps)
         if rnd == 0:
             worst_before = max(worst_before, g / fps)
+            REPORT += [(round(a / fps, 1), round((b - a) / fps, 1), s['type']) for a, b in zip(ev, ev[1:]) if (b - a) / fps > MAX]
         if g / fps <= MAX:
             break
         mid = (a + b) / 2
@@ -50,4 +60,6 @@ for s in p['shots']:
     worst_after = max(worst_after, max(b - a for a, b in zip(events(s), events(s)[1:])) / fps)
 
 json.dump(p, open(path, 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump(REPORT, open(path.replace('props.json', 'gaps.json'), 'w'))
+print(f"rupa > {MAX} s bez sadrzaja: {len(REPORT)} (spisak u gaps.json)")
 print(f"dodato taktova: {added} | najduza rupa pre: {worst_before:.1f} s, posle: {worst_after:.1f} s")

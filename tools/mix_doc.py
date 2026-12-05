@@ -39,7 +39,9 @@ S = lambda c, f: os.path.join(ROOT, "assets_sfx", c, f + ".wav")
 LIB = {"whoosh": (S("whooshes", "whoosh-fast-soft"), 0.11), "pen": (S("writing-and-drawing", "writing-pen-draw"), 0.3),
        "riser": (S("risers-and-fallers", "riser-1s-soft"), 0.16), "marker": (S("writing-and-drawing", "writing-marker-draw"), 0.35),
        "stat": (S("impacts", "impact-deep-soft"), 0.33), "hit": (S("booms-and-bass", "boom-hit-soft"), 0.22),
-       "chapter": (S("cinematic-hits", "cinematic-drum-big"), 0.30), "stamp": (S("impacts", "impact-heavy-firm"), 0.35)}
+       "chapter": (S("cinematic-hits", "cinematic-drum-big"), 0.30), "stamp": (S("impacts", "impact-heavy-firm"), 0.35),
+       "pop": (S("pops", "pop-small-in"), 0.22), "swipe": (S("swipes", "swipe-fast-soft"), 0.16), "tick": (S("data", "data-tick"), 0.18),
+       "flip": (S("appear-and-vanish", "appear-flip-quick"), 0.16)}
 X["sfx"] += [{"t": max(0, e["t"] - 1.0), "k": "riser"} for e in X["sfx"] if e["k"] == "chapter"]   # vrh risera na udaru
 cache = {}
 last = {}

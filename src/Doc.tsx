@@ -3,6 +3,10 @@ import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} fro
 import {LightLeak} from '@remotion/light-leaks';
 import {fitText} from '@remotion/layout-utils';
 import {D, DocBackground, Captions, Word, Mark} from './Sample';
+import {geoMercator, geoPath, geoInterpolate, geoGraticule10} from 'd3-geo';
+import {feature} from 'topojson-client';
+import world110 from 'world-atlas/countries-110m.json';
+import world50 from 'world-atlas/countries-50m.json';
 
 // Dokumentarac: niz "kadrova" (shots) sa apsolutnim frejmovima + karaoke titlovi. Pravila: docs/PLAYBOOK.md
 // Ništa ne drhti. Prelazi se smenjuju (slide / zoom / up / fade); unutar kadra "taktovi" (beats) daju blagi zum na
@@ -15,17 +19,21 @@ type Shot = {type: string; from: number; to: number; [k: string]: any};
 export type DocProps = {fps: number; dur: number; words: Word[]; groups: [number, number][]; shots: Shot[]; robots: {from: number; to: number; say: string; sayAt?: number}[]};
 
 const VarCtx = React.createContext<string>('slide');
+const OutCtx = React.createContext<string | undefined>(undefined);
+// "pokrivajući" prelazi: novi kadar prekriva stari (zavesa, krug, guranje, švrk) -> bez pretapanja unutar kadra
+const COVER = ['wipe', 'iris', 'push', 'whip'];
 const useIO = (from: number, to: number, dist0 = 90) => {
   const f = useCurrentFrame();
   const v = React.useContext(VarCtx);
+  const vo = React.useContext(OutCtx);
   const dist = v === 'slide' ? dist0 : 0;
-  const i = interpolate(f, [from, from + 14], [0, 1], {...cl, easing: ease});
-  const o = interpolate(f, [to - 9, to], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
+  const i = COVER.includes(v) ? 1 : interpolate(f, [from, from + 14], [0, 1], {...cl, easing: ease});
+  const o = vo && COVER.includes(vo) ? 0 : interpolate(f, [to - 9, to], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
   return {f, p: (f - from) / Math.max(1, to - from), opacity: i * (1 - o), dx: (1 - i) * dist - o * dist * 1.4, blur: (1 - i) * 8 + o * 8, i};
 };
 
 // tekst koji se otkriva liniju po liniju i onda miruje
-const Lines: React.FC<{lines: {t: string; c?: string; ulAt?: number; d?: number}[]; at: number; size?: number; align?: 'left' | 'center' | 'right'; weight?: number; typing?: boolean; maxW?: number}> =
+const Lines: React.FC<{lines: {t: string; c?: string; ulAt?: number; d?: number; inAt?: number}[]; at: number; size?: number; align?: 'left' | 'center' | 'right'; weight?: number; typing?: boolean; maxW?: number}> =
   ({lines, at, size: size0 = 100, align = 'left', weight = 900, typing = false, maxW}) => {
   const f = useCurrentFrame();
   // najduža linija mora da stane u maxW (bez prelamanja i izlaska iz kadra)
@@ -45,7 +53,7 @@ const Lines: React.FC<{lines: {t: string; c?: string; ulAt?: number; d?: number}
     <div style={{fontFamily: D.font, fontWeight: weight, fontSize: size, lineHeight: 1.0, letterSpacing: size > 70 ? -2 : 0, textAlign: align,
       textShadow: '0 6px 30px rgba(0,0,0,0.6)'}}>
       {lines.map((l, k) => {
-        const d0 = at + 4 + k * 6 + (l.d ?? 0);   // d = kašnjenje linije (npr. obrt 'OR IS IT?')
+        const d0 = typeof (l as any).inAt === 'number' ? (l as any).inAt - 3 : at + 4 + k * 6 + (l.d ?? 0);   // inAt = linija se pojavi na izgovorenu reč; d = kašnjenje
         const q = interpolate(f, [d0, d0 + 14], [0, 1], {...cl, easing: ease});
         return <div key={k} style={{color: l.c === 'red' ? D.red : l.c === 'green' ? D.green : l.c === 'muted' ? D.muted : D.white,
           opacity: q, transform: `translateY(${(1 - q) * 34}px)`}}>
@@ -120,10 +128,14 @@ const PhotoShot: React.FC<{s: Shot}> = ({s}) => {
   const kb = interpolate(f, [s.from, s.to], [1.03, 1.12], cl);
   const pos = s.pos ?? '50% 30%';
   const layout = s.layout ?? 'full';
+  // kretanje kamere po fotografiji: in (podrazumevano), out, left, right, up, down
+  const mp = interpolate(f, [s.from, s.to], [0, 1], {...cl, easing: Easing.inOut(Easing.sin)});
+  const mv = s.move === 'out' ? `scale(${1.16 - 0.12 * mp})` : s.move === 'left' ? `scale(1.14) translateX(${(0.5 - mp) * 5}%)` : s.move === 'right' ? `scale(1.14) translateX(${(mp - 0.5) * 5}%)`
+    : s.move === 'up' ? `scale(1.14) translateY(${(0.5 - mp) * 5}%)` : s.move === 'down' ? `scale(1.14) translateY(${(mp - 0.5) * 5}%)` : `scale(${kb})`;
   if (layout === 'full') {
     return <AbsoluteFill style={{opacity}}>
       <AbsoluteFill style={{overflow: 'hidden'}}>
-        <Img src={img(s.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${kb})`,
+        <Img src={img(s.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: mv,
           filter: `blur(${blur * 0.6}px) saturate(0.82) contrast(1.07)`}} />
         <Grade />
       </AbsoluteFill>
@@ -144,7 +156,7 @@ const PhotoShot: React.FC<{s: Shot}> = ({s}) => {
     <BgBlur src={s.src} from={s.from} to={s.to} />
     <div style={{position: 'absolute', left, top, width: w, opacity, transform: `translateX(${dx * (side || 1)}px)`, filter: `blur(${blur}px)`}}>
       <div style={{width: w, height: h, overflow: 'hidden', borderRadius: 10, boxShadow: '0 30px 80px rgba(0,0,0,0.7)', outline: '1px solid rgba(255,255,255,0.12)', background: s.white ? '#fff' : '#111'}}>
-        <Img src={img(s.src)} style={{width: '100%', height: '100%', objectFit: s.contain ? 'contain' : 'cover', objectPosition: pos, transform: `scale(${s.contain ? 1 : kb})`,
+        <Img src={img(s.src)} style={{width: '100%', height: '100%', objectFit: s.contain ? 'contain' : 'cover', objectPosition: pos, transform: s.contain ? undefined : mv,
           filter: s.contain ? undefined : 'saturate(0.85) contrast(1.06)'}} />
         {!s.contain && <Grade />}
       </div>
@@ -253,7 +265,8 @@ const QuoteShot: React.FC<{s: Shot}> = ({s}) => {
 
 const DossierShot: React.FC<{s: Shot}> = ({s}) => {
   const {f, opacity, dx, blur} = useIO(s.from, s.to);
-  const st = interpolate(f, [s.from + 30, s.from + 40], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});
+  const sa0 = typeof s.stampAt === 'number' ? s.stampAt : s.from + 30;
+  const st = interpolate(f, [sa0, sa0 + 10], [0, 1], {...cl, easing: Easing.out(Easing.back(2))});
   return <>
     <BgBlur src={s.bg} from={s.from} to={s.to} opacity={0.3} />
     <div style={{position: 'absolute', left: 260, top: 90, width: 1400, height: 700, opacity, transform: `translateX(${dx}px)`, filter: `blur(${blur}px)`,
@@ -269,8 +282,10 @@ const DossierShot: React.FC<{s: Shot}> = ({s}) => {
         <div style={{fontWeight: 700, fontSize: 20, letterSpacing: 5, color: D.red}}>{s.kicker ?? 'PROFILE'}</div>
         <div style={{fontWeight: 900, fontSize: 84, color: D.white, letterSpacing: -2, marginTop: 6}}>{s.name}</div>
         <div style={{marginTop: 26, display: 'flex', flexDirection: 'column', gap: 18}}>
-          {(s.rows as [string, string][]).map(([k, v], i) => {
-            const q = interpolate(f, [s.from + 10 + i * 7, s.from + 22 + i * 7], [0, 1], {...cl, easing: ease});
+          {(s.rows as any[]).map((r, i) => {
+            const [k, v] = Array.isArray(r) ? r : [r.k, r.v];
+            const t0 = !Array.isArray(r) && typeof r.inAt === 'number' ? r.inAt - 4 : s.from + 10 + i * 7;
+            const q = interpolate(f, [t0, t0 + 12], [0, 1], {...cl, easing: ease});
             return <div key={i} style={{display: 'flex', gap: 24, opacity: q, transform: `translateX(${(1 - q) * 30}px)`, borderBottom: '1px solid rgba(255,255,255,0.08)', paddingBottom: 14}}>
               <div style={{width: 210, fontWeight: 700, fontSize: 22, letterSpacing: 3, color: D.muted}}>{k}</div>
               <div style={{flex: 1, fontWeight: 700, fontSize: 32, color: D.white}}>{v}</div></div>;
@@ -473,32 +488,390 @@ const ChartShot: React.FC<{s: Shot}> = ({s}) => {
   </AbsoluteFill>;
 };
 
-const MAP: Record<string, React.FC<{s: Shot}>> = {photo: PhotoShot, snap: SnapShot, kinetic: KineticShot, stat: StatShot, quote: QuoteShot, dossier: DossierShot,
+
+// =================== NOVI KADROVI (2026-12-05): sadržaj se menja na izgovorene reči (inAt / sayAt = frejm reči) ===================
+const isN = (v: any): v is number => typeof v === 'number';
+const fitQ = (t: string, base: number) => t.length < 45 ? base : t.length < 80 ? base * 0.86 : t.length < 130 ? base * 0.74 : base * 0.64;
+const outBack = Easing.bezier(0.34, 1.56, 0.64, 1);
+const snappy = Easing.bezier(0.16, 1, 0.3, 1);
+
+// kartice razgovora: kartica uleti sa svoje strane ~0.2 s pre imena (inAt - 6), prazna (skelet + "kuca..."),
+// citat se ispiše reč po reč kad se izgovori "said / rekao" (sayAt). Starija kartica se blago zatamni kad uđe nova.
+type Card = {side?: string; img?: string; name: string; role?: string; inAt?: number; sayAt?: number; quote?: string; hl?: string[]; c?: string;
+  stamp?: string; stampAt?: number; pos?: string; kicker?: string; plain?: boolean};
+const TalkCard: React.FC<{c: Card; x: number; w: number; dim: number; from: number; to: number; single: boolean}> = ({c, x, w, dim, from, to, single}) => {
+  const f = useCurrentFrame();
+  const {opacity} = useIO(from, to, 0);
+  const a = isN(c.inAt) ? Math.max(from, c.inAt - 6) : from;
+  if (f < a) return null;
+  const k = interpolate(f, [a, a + 16], [0, 1], {...cl, easing: snappy});
+  const dir = c.side === 'right' ? 1 : -1;
+  const acc = c.c === 'red' ? D.red : D.green;
+  const words = (c.quote ?? '').split(' ').filter(Boolean);
+  const sa = isN(c.sayAt) ? c.sayAt - 2 : a + 24;
+  const rev = interpolate(f, [sa, sa + Math.max(8, words.length * 2.0)], [0, words.length], cl);
+  const said = f >= sa && words.length > 0;
+  const hasQ = words.length > 0;
+  const logo = !!c.img && c.img.endsWith('.png');
+  const fs = fitQ(c.quote ?? '', single ? 78 : 60);
+  const ph = single ? 300 : 230;
+  const sk = interpolate(f, [sa - 2, sa + 6], [1, 0], cl);
+  const glow = interpolate(f, [sa, sa + 5, sa + 22], [0, 1, 0], cl);
+  const st = isN(c.stampAt) ? interpolate(f, [c.stampAt, c.stampAt + 9], [0, 1], {...cl, easing: Easing.out(Easing.back(2))}) : 0;
+  const kb = interpolate(f, [a, a + 240], [1.0, 1.08], cl);
+  return <div style={{position: 'absolute', left: x, top: 110, width: w, height: 650, opacity: opacity * Math.min(1, k * 1.6),
+    transform: `translateX(${dir * (1 - k) * (w * 0.7)}px) rotate(${dir * (1 - k) * 4}deg)`, filter: `brightness(${dim})`}}>
+    <div style={{width: '100%', height: '100%', background: 'linear-gradient(165deg, rgba(24,27,32,0.97), rgba(13,14,17,0.97))', borderRadius: 18,
+      border: `1px solid rgba(255,255,255,${0.1 + glow * 0.4})`, boxShadow: `0 40px 100px rgba(0,0,0,0.7), 0 0 ${60 * glow}px ${acc}`, overflow: 'hidden', display: 'flex', flexDirection: 'column', position: 'relative'}}>
+      <div style={{height: 7, background: acc}} />
+      <div style={{display: 'flex', gap: 30, padding: '32px 36px 0', alignItems: 'flex-end'}}>
+        <div style={{width: logo ? ph * 1.3 : ph * 0.82, height: ph, borderRadius: 12, overflow: 'hidden', flex: '0 0 auto', background: logo ? '#fff' : '#16181C',
+          boxShadow: '0 16px 40px rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          {c.img ? <Img src={img(c.img)} style={logo ? {width: '84%', height: '70%', objectFit: 'contain'} : {width: '100%', height: '100%', objectFit: 'cover', objectPosition: c.pos ?? '50% 20%', transform: `scale(${kb})`}} />
+            : <svg viewBox="0 0 400 520" width="100%" height="100%"><circle cx={200} cy={200} r={92} fill="#0A0B0D" /><path d="M40 520 Q50 330 200 318 Q350 330 360 520 Z" fill="#0A0B0D" />
+              <text x={200} y={232} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={96} fill="#2A2D33">?</text></svg>}
+        </div>
+        <div style={{fontFamily: D.font, paddingBottom: 6, minWidth: 0}}>
+          <div style={{fontWeight: 800, fontSize: 20, letterSpacing: 4, color: acc}}>{(c.kicker ?? '').toUpperCase()}</div>
+          <div style={{fontWeight: 900, fontSize: single ? 66 : 50, lineHeight: 1.02, color: D.white, letterSpacing: -1, marginTop: 6}}>{c.name}</div>
+          {c.role && <div style={{fontWeight: 600, fontSize: single ? 27 : 23, color: D.muted, marginTop: 8, lineHeight: 1.2}}>{c.role}</div>}
+          {!said && hasQ && <div style={{display: 'flex', gap: 9, marginTop: 18}}>{[0, 1, 2].map((d) =>
+            <span key={d} style={{width: 12, height: 12, borderRadius: 6, background: D.white, opacity: 0.25 + 0.6 * Math.max(0, Math.sin((f - a) / 4 - d * 0.9))}} />)}</div>}
+        </div>
+      </div>
+      <div style={{position: 'relative', flex: 1, padding: '26px 38px 30px'}}>
+        {hasQ && !c.plain && <div style={{fontFamily: 'Georgia, serif', fontSize: 120, lineHeight: 0.62, height: 46, color: acc, opacity: said ? 1 : 0.35}}>“</div>}
+        {hasQ && c.plain && <div style={{width: 70, height: 6, background: acc, opacity: said ? 1 : 0.35, marginTop: 14, marginBottom: 26}} />}
+        {hasQ && sk > 0 && <div style={{position: 'absolute', left: 38, right: 38, top: 86, opacity: sk}}>
+          {[0.94, 0.8, 0.56].map((wd, q) => <div key={q} style={{height: fs * 0.5, width: `${wd * 100}%`, marginBottom: fs * 0.45, borderRadius: 8,
+            background: `linear-gradient(90deg, rgba(255,255,255,0.05) ${((f * 3 + q * 40) % 200) - 60}%, rgba(255,255,255,0.13) ${((f * 3 + q * 40) % 200) - 30}%, rgba(255,255,255,0.05) ${(f * 3 + q * 40) % 200}%)`}} />)}
+        </div>}
+        {said && <div style={{fontFamily: D.font, fontWeight: 800, fontSize: fs, lineHeight: 1.2, color: D.white, marginTop: 6}}>
+          {words.map((wd, i) => { const q = Math.max(0, Math.min(1, rev - i));
+            return <span key={i} style={{opacity: q, display: 'inline-block', transform: `translateY(${(1 - q) * 14}px)`, marginRight: fs * 0.26,
+              color: c.hl && c.hl.some((h) => wd.toLowerCase().includes(h)) ? D.red : undefined}}>{wd}</span>; })}
+        </div>}
+      </div>
+      {c.stamp && st > 0 && <div style={{position: 'absolute', right: 34, bottom: 30, transform: `rotate(-8deg) scale(${2 - st})`, opacity: st, border: `5px solid ${D.red}`, color: D.red,
+        background: 'rgba(10,11,13,0.8)', fontFamily: D.font, fontWeight: 900, fontSize: single ? 46 : 36, letterSpacing: 4, padding: '8px 24px', borderRadius: 8}}>{c.stamp}</div>}
+    </div>
+  </div>;
+};
+
+const TalkShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const cards = s.cards as Card[];
+  const single = cards.length === 1;
+  const app = cards.map((c) => isN(c.inAt) ? Math.max(s.from, c.inAt - 6) : s.from);
+  return <>
+    <BgBlur src={s.bg ?? cards[0].img} from={s.from} to={s.to} opacity={0.3} />
+    {s.title && <div style={{position: 'absolute', top: 44, width: '100%', textAlign: 'center', fontFamily: D.font, fontWeight: 800, fontSize: 26, letterSpacing: 6, color: D.muted}}>{s.title}</div>}
+    {cards.map((c, i) => {
+      const w = single ? 1240 : 820;
+      const right = c.side === 'right' || (!c.side && i === 1);
+      const x = single ? 340 : right ? 1920 - 110 - w : 110;
+      const later = app.slice(i + 1).filter((t) => f >= t);
+      const dim = later.length ? interpolate(f, [Math.min(...later), Math.min(...later) + 10], [1, 0.58], cl) : 1;
+      return <TalkCard key={i} c={{...c, side: right ? 'right' : 'left'}} x={x} w={w} dim={dim} from={s.from} to={s.to} single={single} />;
+    })}
+    <Tag t={s.tag} at={s.from} />
+  </>;
+};
+
+// mapa sveta (prave granice, world-atlas): kamera leti između pogleda na reč, iglice i rute se crtaju na reč
+const W110 = (feature(world110 as any, (world110 as any).objects.countries) as any).features as any[];
+const W50 = (feature(world50 as any, (world50 as any).objects.countries) as any).features as any[];
+type View = {c: [number, number]; z: number; at?: number};
+const MapShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {opacity} = useIO(s.from, s.to, 0);
+  const views = s.views as View[];
+  let lon = views[0].c[0], lat = views[0].c[1], lz = Math.log(views[0].z);
+  views.slice(1).forEach((v) => {
+    const t0 = isN(v.at) ? v.at - 4 : s.from;
+    const p = interpolate(f, [t0, t0 + 40], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
+    lon += (v.c[0] - lon) * p; lat += (v.c[1] - lat) * p; lz += (Math.log(v.z) - lz) * p;
+  });
+  const z = Math.exp(lz) * interpolate(f, [s.from, s.to], [1, 1.05], cl);
+  const proj = geoMercator().rotate([-lon, 0]).center([0, lat]).scale(305 * z).translate([960, 450]);
+  const path = geoPath(proj);
+  const feats = z > 2.5 ? W50 : W110;
+  const pins = (s.pins ?? []) as {n: string; ll: [number, number]; inAt?: number; c?: string; sub?: string; img?: string; lx?: number; ly?: number}[];
+  const routes = (s.routes ?? []) as {a: number; b: number; inAt?: number; c?: string; dash?: boolean; t?: string; bend?: number}[];
+  const hl = (s.hl ?? []) as {n: string; c?: string; inAt?: number}[];
+  return <AbsoluteFill style={{opacity}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #10161C 0%, #08090B 80%)'}} />
+    <svg width={1920} height={1080} style={{position: 'absolute'}}>
+      <defs><filter id="pinGlow"><feGaussianBlur stdDeviation="6" /></filter></defs>
+      <path d={path(geoGraticule10()) ?? ''} fill="none" stroke="rgba(127,217,154,0.06)" strokeWidth={1} />
+      {feats.map((ft, i) => <path key={i} d={path(ft) ?? ''} fill="#1C2128" stroke="rgba(244,245,242,0.16)" strokeWidth={1} />)}
+      {hl.map((h, i) => {
+        const ft = feats.find((x) => x.properties.name === h.n); if (!ft) return null;
+        const t = isN(h.inAt) ? h.inAt : s.from + 6;
+        const q = interpolate(f, [t, t + 12], [0, 1], cl);
+        return <path key={`h${i}`} d={path(ft) ?? ''} fill={h.c === 'green' ? D.green : D.red} fillOpacity={0.42 * q} stroke={h.c === 'green' ? D.green : D.red} strokeOpacity={q} strokeWidth={2} />;
+      })}
+      {routes.map((r, i) => {
+        const A = pins[r.a], B = pins[r.b]; if (!A || !B) return null;
+        const t = isN(r.inAt) ? r.inAt : s.from + 20 + i * 30;
+        const p = interpolate(f, [t, t + 26], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
+        if (p <= 0) return null;
+        const gi = geoInterpolate(A.ll, B.ll);
+        const dl = ((B.ll[0] - A.ll[0] + 540) % 360) - 180;
+        const P = (u: number) => ((r as any).geo ? proj(gi(u)) : proj([A.ll[0] + dl * u, A.ll[1] + (B.ll[1] - A.ll[1]) * u])) as [number, number];
+        const p0 = P(0), p1 = P(1); const dx = p1[0] - p0[0], dy = p1[1] - p0[1]; const L = Math.hypot(dx, dy) || 1;
+        const bend = (r.bend ?? 0.18) * L;
+        const pt = (u: number): [number, number] => { const q = P(u); const b = Math.sin(Math.PI * u) * bend; return [q[0] + dy / L * b, q[1] - dx / L * b]; };
+        const N = 60; const pts: [number, number][] = []; for (let j = 0; j <= N * p; j++) pts.push(pt(j / N)); pts.push(pt(p));
+        const d = pts.map((q, j) => `${j ? 'L' : 'M'}${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
+        const col = r.c === 'green' ? D.green : r.c === 'white' ? D.white : D.red; const tip = pts[pts.length - 1];
+        const mid = pt(0.5);
+        return <g key={`r${i}`}>
+          <path d={d} fill="none" stroke={col} strokeWidth={14} opacity={0.35} filter="url(#pinGlow)" />
+          <path d={d} fill="none" stroke={col} strokeWidth={5} strokeLinecap="round" strokeDasharray={r.dash ? '14 12' : undefined} strokeDashoffset={r.dash ? -(f - t) * 1.5 : undefined} />
+          {p < 1 && <circle cx={tip[0]} cy={tip[1]} r={10} fill="#fff" />}
+          {r.t && p >= 1 && <g opacity={interpolate(f, [t + 26, t + 34], [0, 1], cl)}>
+            <rect x={mid[0] - (r.t.length * 9.5 + 22)} y={mid[1] - 58} width={r.t.length * 19 + 44} height={44} rx={8} fill="rgba(10,11,13,0.9)" stroke={col} strokeWidth={2} />
+            <text x={mid[0]} y={mid[1] - 27} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={24} fill={D.white}>{r.t}</text></g>}
+        </g>;
+      })}
+    </svg>
+    {pins.map((pn, i) => {
+      const t = isN(pn.inAt) ? pn.inAt - 2 : s.from + 10 + i * 12;
+      const q = interpolate(f, [t, t + 10], [0, 1], {...cl, easing: outBack});
+      if (f < t) return null;
+      const [x, y] = proj(pn.ll) as [number, number];
+      const col = pn.c === 'green' ? D.green : pn.c === 'white' ? D.white : D.red;
+      const ring = ((f - t) % 40) / 40;
+      const lx = pn.lx ?? 26, ly = pn.ly ?? -34;
+      return <React.Fragment key={`p${i}`}>
+        <div style={{position: 'absolute', left: x - 40 * ring, top: y - 40 * ring, width: 80 * ring, height: 80 * ring, borderRadius: '50%', border: `3px solid ${col}`, opacity: (1 - ring) * 0.8}} />
+        <div style={{position: 'absolute', left: x - 11, top: y - 11, width: 22, height: 22, borderRadius: 11, background: col, border: '4px solid #fff', transform: `scale(${q})`, boxShadow: '0 4px 16px rgba(0,0,0,0.6)'}} />
+        <div style={{position: 'absolute', left: lx >= 0 ? x + lx : undefined, right: lx < 0 ? 1920 - x - lx : undefined, top: y + ly, opacity: Math.min(1, q),
+          transform: `translateY(${(1 - Math.min(1, q)) * 10}px)`, display: 'flex', alignItems: 'center', gap: 14, background: 'rgba(10,11,13,0.88)', padding: pn.img ? '8px 18px 8px 8px' : '8px 18px',
+          borderRadius: 10, borderLeft: `5px solid ${col}`, boxShadow: '0 10px 30px rgba(0,0,0,0.6)', whiteSpace: 'nowrap'}}>
+          {pn.img && <Img src={img(pn.img)} style={{width: 64, height: 64, borderRadius: 8, objectFit: 'cover'}} />}
+          <div style={{fontFamily: D.font}}><div style={{fontWeight: 900, fontSize: 30, color: D.white}}>{pn.n}</div>
+            {pn.sub && <div style={{fontWeight: 600, fontSize: 19, color: D.muted, marginTop: 2}}>{pn.sub}</div>}</div>
+        </div>
+      </React.Fragment>;
+    })}
+    {s.title && <div style={{position: 'absolute', left: 80, top: 60, fontFamily: D.font, fontWeight: 900, fontSize: 48, color: D.white, textShadow: '0 4px 20px rgba(0,0,0,0.8)'}}>{s.title}</div>}
+    {s.sub && <div style={{position: 'absolute', left: 80, top: 122, fontFamily: D.font, fontWeight: 600, fontSize: 24, color: D.muted}}>{s.sub}</div>}
+    <AbsoluteFill style={{boxShadow: 'inset 0 0 220px rgba(0,0,0,0.9)', pointerEvents: 'none'}} />
+  </AbsoluteFill>;
+};
+
+// kolaž: isečci/fotografije "tresnu" na sto jedan po jedan (na reč), stariji se zatamne
+const SLOTS: Record<number, [number, number][]> = {1: [[960, 440]], 2: [[580, 430], [1340, 450]], 3: [[470, 400], [960, 470], [1450, 400]],
+  4: [[540, 290], [1380, 300], [580, 600], [1340, 610]], 5: [[420, 290], [960, 270], [1500, 290], [660, 610], [1260, 610]], 6: [[420, 290], [960, 270], [1500, 290], [420, 610], [960, 630], [1500, 610]]};
+const CollageShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {opacity} = useIO(s.from, s.to, 0);
+  const items = s.items as {src: string; inAt?: number; label?: string; w?: number; x?: number; y?: number; rot?: number; ar?: number; white?: boolean; pos?: string}[];
+  const n = items.length; const slots = SLOTS[Math.min(6, n)] ?? SLOTS[6];
+  const ats = items.map((it, i) => { const t = isN(it.inAt) ? it.inAt - 2 : s.from + 4 + i * 14; return i === 0 ? Math.min(t, s.from + 4) : t; });
+  return <AbsoluteFill style={{opacity}}>
+    <BgBlur src={s.bg} from={s.from} to={s.to} opacity={0.25} />
+    {s.title && <div style={{position: 'absolute', top: 40, width: '100%', textAlign: 'center', fontFamily: D.font, fontWeight: 900, fontSize: 50, color: D.white, textShadow: '0 4px 20px rgba(0,0,0,0.8)', zIndex: 50}}>{s.title}</div>}
+    {items.map((it, i) => {
+      const t = ats[i]; if (f < t) return null;
+      const q = interpolate(f, [t, t + 10], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+      const sc = interpolate(f, [t, t + 9, t + 14], [1.45, 0.97, 1], cl);
+      const newer = ats.slice(i + 1).filter((x) => f >= x);
+      const dim = newer.length ? interpolate(f, [Math.min(...newer), Math.min(...newer) + 8], [1, 0.55], cl) : 1;
+      const [cx, cy] = [it.x ?? slots[i % slots.length][0], it.y ?? slots[i % slots.length][1]];
+      const snap = it.src.endsWith('.png');
+      const w = it.w ?? (snap ? (n <= 2 ? 900 : 800) : (n <= 1 ? 1100 : n <= 2 ? 760 : n <= 3 ? 600 : 540));
+      const rot = it.rot ?? ((i % 2 ? 1 : -1) * (1.5 + (i * 1.7) % 3));
+      const flash = interpolate(f, [t + 6, t + 9, t + 20], [0, 1, 0], cl);
+      return <div key={i} style={{position: 'absolute', left: cx - w / 2, top: cy - w * (it.ar ?? 0.6) / 2, width: w, opacity: q, filter: `brightness(${dim})`,
+        transform: `rotate(${rot}deg) scale(${sc})`, zIndex: i + 1}}>
+        <div style={{width: w, height: w * (it.ar ?? 0.6), overflow: 'hidden', borderRadius: 8, background: it.white || it.src.endsWith('.png') ? '#fff' : '#111',
+          boxShadow: `0 30px 70px rgba(0,0,0,0.75), 0 0 0 ${4 * flash}px ${D.red}`, border: '5px solid #F4F5F2'}}>
+          <Img src={img(it.src)} style={{width: '100%', height: '100%', objectFit: snap ? 'contain' : 'cover', objectPosition: it.pos ?? (snap ? '50% 0%' : '50% 30%')}} />
+        </div>
+        {it.label && <div style={{position: 'absolute', left: 14, top: -22, background: D.red, color: '#fff', fontFamily: D.font, fontWeight: 900, fontSize: 22, letterSpacing: 2,
+          padding: '6px 14px', borderRadius: 6, boxShadow: '0 6px 18px rgba(0,0,0,0.5)'}}>{it.label}</div>}
+      </div>;
+    })}
+    <Tag t={s.tag} at={s.from} />
+  </AbsoluteFill>;
+};
+
+// zum na detalj: cela slika/isečak, pa kamera uleti na označeni deo (na reč), ostalo se zatamni, crveni okvir + natpis
+const FocusShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {opacity} = useIO(s.from, s.to, 0);
+  const iw = s.iw as number, ih = s.ih as number;
+  const steps = s.steps as {inAt?: number; x: number; y: number; w: number; h: number; label?: string}[];
+  const fit = Math.min(1500 / iw, 760 / ih);
+  let cx = 0.5, cy = 0.5, sc = fit; let cur = -1; let arr = 0;
+  steps.forEach((st, i) => {
+    const t = isN(st.inAt) ? st.inAt - 3 : s.from + 20 + i * 45;
+    const p = interpolate(f, [t, t + 24], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
+    const tsc = Math.min(1500 / (st.w * iw), 600 / (st.h * ih), fit * 3.2);
+    cx += (st.x + st.w / 2 - cx) * p; cy += (st.y + st.h / 2 - cy) * p; sc = sc * Math.pow(tsc / sc, p);
+    if (p > 0) { cur = i; arr = p; }
+  });
+  sc *= interpolate(f, [s.from, s.to], [1, 1.04], cl);
+  const tx = 960 - cx * iw * sc, ty = 450 - cy * ih * sc;
+  const st = cur >= 0 ? steps[cur] : null;
+  const q = interpolate(arr, [0.75, 1], [0, 1], cl);
+  const rx = st ? st.x * iw * sc + tx : 0, ry = st ? st.y * ih * sc + ty : 0, rw = st ? st.w * iw * sc : 0, rh = st ? st.h * ih * sc : 0;
+  return <AbsoluteFill style={{opacity, overflow: 'hidden'}}>
+    <BgBlur src={s.bg ?? s.src} from={s.from} to={s.to} opacity={0.22} />
+    <div style={{position: 'absolute', left: 0, top: 0, width: iw, height: ih, transform: `translate(${tx}px, ${ty}px) scale(${sc})`, transformOrigin: '0 0',
+      boxShadow: '0 40px 120px rgba(0,0,0,0.8)', background: '#fff'}}>
+      <Img src={img(s.src)} style={{width: iw, height: ih, display: 'block'}} />
+    </div>
+    {st && q > 0 && <>
+      <div style={{position: 'absolute', left: rx - 14, top: ry - 10, width: rw + 28, height: rh + 20, borderRadius: 10, boxShadow: `0 0 0 3000px rgba(6,7,9,${0.6 * q})`}} />
+      <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
+        <rect x={rx - 14} y={ry - 10} width={rw + 28} height={rh + 20} rx={10} fill="none" stroke={D.red} strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - q} />
+      </svg>
+      {st.label && <div style={{position: 'absolute', left: Math.max(80, Math.min(rx, 1920 - 900)), top: ry + rh + 28 > 800 ? ry - 84 : ry + rh + 28, opacity: q, background: D.red, color: '#fff',
+        fontFamily: D.font, fontWeight: 900, fontSize: 34, padding: '8px 20px', borderRadius: 8, boxShadow: '0 10px 30px rgba(0,0,0,0.6)'}}>{st.label}</div>}
+    </>}
+    {s.site && <div style={{position: 'absolute', left: 80, top: 50, fontFamily: D.font, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: D.white, background: 'rgba(10,11,13,0.8)', padding: '8px 16px', borderRadius: 8}}>{s.site}</div>}
+    <Tag t={s.tag} at={s.from} />
+  </AbsoluteFill>;
+};
+
+// lista: stavke se redom pojavljuju na reč (ikona iskoči), poslednja je istaknuta; opciono fotografija levo
+const ListShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {opacity, dx} = useIO(s.from, s.to);
+  const items = s.items as {t: string; inAt?: number; icon?: string; sub?: string}[];
+  const ats = items.map((it, i) => { const t = isN(it.inAt) ? it.inAt - 2 : s.from + 8 + i * 20; return i === 0 ? Math.min(t, s.from + 8) : t; });
+  const n = items.length; const rowH = n > 5 ? 92 : 112;
+  const hasImg = !!s.img;
+  const H = (s.title ? 110 : 0) + n * rowH;
+  const top = Math.max(60, (880 - H) / 2);
+  const lastOn = ats.filter((t) => f >= t).length - 1;
+  return <>
+    <BgBlur src={s.bg ?? s.img} from={s.from} to={s.to} opacity={0.28} />
+    {hasImg && <div style={{position: 'absolute', left: 120, top: 100, width: 600, height: 690, borderRadius: 12, overflow: 'hidden', opacity, transform: `translateX(${-dx}px)`,
+      boxShadow: '0 30px 80px rgba(0,0,0,0.7)'}}>
+      <Img src={img(s.img)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.pos ?? '50% 30%', transform: `scale(${interpolate(f, [s.from, s.to], [1.04, 1.14], cl)})`}} />
+      <Grade />
+    </div>}
+    <div style={{position: 'absolute', left: hasImg ? 800 : 330, top, width: hasImg ? 1020 : 1260, opacity, transform: `translateX(${dx}px)`}}>
+      {s.title && <div style={{fontFamily: D.font, fontWeight: 900, fontSize: 58, color: D.white, marginBottom: 40, letterSpacing: -1}}>{s.title}</div>}
+      {items.map((it, i) => {
+        const t = ats[i]; const q = interpolate(f, [t, t + 12], [0, 1], {...cl, easing: snappy});
+        const ic = interpolate(f, [t + 2, t + 12], [0, 1], {...cl, easing: outBack});
+        const icon = it.icon ?? s.icon ?? 'num';
+        const col = icon === 'x' ? D.red : icon === 'check' ? D.green : D.white;
+        const active = i === lastOn;
+        return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 30, height: rowH, opacity: q * (active || lastOn < 0 ? 1 : 0.55), transform: `translateX(${(1 - q) * 60}px)`}}>
+          <div style={{width: 66, height: 66, borderRadius: 33, flex: '0 0 auto', transform: `scale(${ic})`, display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: icon === 'num' ? 'rgba(244,245,242,0.1)' : col, border: icon === 'num' ? `3px solid ${active ? D.red : 'rgba(244,245,242,0.3)'}` : undefined,
+            fontFamily: D.font, fontWeight: 900, fontSize: 32, color: icon === 'num' ? D.white : '#0A0B0D'}}>{icon === 'x' ? '✕' : icon === 'check' ? '✓' : icon === 'dot' ? '' : i + 1}</div>
+          <div style={{fontFamily: D.font}}>
+            <div style={{fontWeight: 900, fontSize: n > 5 ? 44 : 52, color: D.white, lineHeight: 1.05}}>{it.t}</div>
+            {it.sub && <div style={{fontWeight: 600, fontSize: 24, color: D.muted, marginTop: 4}}>{it.sub}</div>}
+          </div>
+        </div>;
+      })}
+    </div>
+    <Tag t={s.tag} at={s.from} />
+  </>;
+};
+
+// paneli: ekran podeljen na uske vertikalne fotografije, svaka uleti (gore/dole naizmenično) na reč
+const PanelsShot: React.FC<{s: Shot}> = ({s}) => {
+  const f = useCurrentFrame();
+  const {opacity} = useIO(s.from, s.to, 0);
+  const items = s.items as {img: string; label?: string; sub?: string; inAt?: number; pos?: string; c?: string}[];
+  const n = items.length; const w = 1920 / n;
+  return <AbsoluteFill style={{opacity}}>
+    {items.map((it, i) => {
+      const t = i === 0 ? Math.min(isN(it.inAt) ? it.inAt - 3 : s.from, s.from + 2) : isN(it.inAt) ? it.inAt - 3 : s.from + i * 8;
+      const q = interpolate(f, [t, t + 16], [0, 1], {...cl, easing: snappy});
+      if (f < t) return null;
+      const kb = interpolate(f, [t, s.to], [1.12, 1.02], cl);
+      return <div key={i} style={{position: 'absolute', left: i * w, top: 0, width: w + 1, height: 1080, overflow: 'hidden',
+        clipPath: i % 2 ? `inset(${(1 - q) * 100}% 0 0 0)` : `inset(0 0 ${(1 - q) * 100}% 0)`, borderRight: '4px solid #0A0B0D'}}>
+        <Img src={img(it.img)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: it.pos ?? '50% 35%', transform: `scale(${kb})`, filter: 'saturate(0.85) contrast(1.06)'}} />
+        <Grade />
+        <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(10,11,13,0.95) 0%, rgba(10,11,13,0.2) 45%, rgba(10,11,13,0) 70%)'}} />
+        {it.label && <div style={{position: 'absolute', left: 36, right: 30, bottom: 230, opacity: interpolate(f, [t + 10, t + 20], [0, 1], cl), fontFamily: D.font}}>
+          <div style={{width: 60, height: 6, background: it.c === 'green' ? D.green : D.red, marginBottom: 14}} />
+          <div style={{fontWeight: 900, fontSize: n > 3 ? 40 : 52, color: D.white, lineHeight: 1.05}}>{it.label}</div>
+          {it.sub && <div style={{fontWeight: 600, fontSize: 22, color: D.muted, marginTop: 8}}>{it.sub}</div>}
+        </div>}
+      </div>;
+    })}
+    {s.title && <div style={{position: 'absolute', top: 54, width: '100%', textAlign: 'center', fontFamily: D.font, fontWeight: 900, fontSize: 54, color: D.white, textShadow: '0 6px 30px rgba(0,0,0,0.9)'}}>{s.title}</div>}
+  </AbsoluteFill>;
+};
+
+// natpis sa imenom (lower third) preko bilo kog kadra: s.lt = {name, role, inAt}
+const LowerThird: React.FC<{lt?: {name: string; role?: string; inAt?: number}; from: number; to: number}> = ({lt, from, to}) => {
+  const f = useCurrentFrame();
+  if (!lt) return null;
+  const t = isN(lt.inAt) ? lt.inAt - 3 : from + 10;
+  const bar = interpolate(f, [t, t + 10], [0, 1], {...cl, easing: snappy});
+  const tx = interpolate(f, [t + 4, t + 16], [0, 1], {...cl, easing: snappy});
+  const out = interpolate(f, [to - 10, to], [1, 0], cl);
+  if (f < t) return null;
+  return <div style={{position: 'absolute', left: 110, bottom: 210, opacity: out, display: 'flex', alignItems: 'stretch'}}>
+    <div style={{width: 10, background: D.red, transform: `scaleY(${bar})`}} />
+    <div style={{overflow: 'hidden'}}>
+      <div style={{transform: `translateX(${(tx - 1) * 105}%)`, background: 'rgba(10,11,13,0.9)', padding: '14px 26px', fontFamily: D.font}}>
+        <div style={{fontWeight: 900, fontSize: 40, color: D.white}}>{lt.name}</div>
+        {lt.role && <div style={{fontWeight: 600, fontSize: 22, color: D.muted, marginTop: 4}}>{lt.role}</div>}
+      </div>
+    </div>
+  </div>;
+};
+
+const MAP: Record<string, React.FC<{s: Shot}>> = {talk: TalkShot, map: MapShot, collage: CollageShot, focus: FocusShot, list: ListShot, panels: PanelsShot, photo: PhotoShot, snap: SnapShot, kinetic: KineticShot, stat: StatShot, quote: QuoteShot, dossier: DossierShot,
   flow: FlowShot, timeline: TimelineShot, grid: GridShot, versus: VersusShot, chapter: ChapterShot, devices: DevicesShot, chart: ChartShot};
 
 // omotač kadra: vrsta prelaza (s.tr), taktovi zuma na ključne reči (s.beats) i anotacije (s.ann)
 const ShotWrap: React.FC<{s: Shot; children: React.ReactNode}> = ({s, children}) => {
   const f = useCurrentFrame();
   const tr = s.tr ?? 'slide';
+  const cover = COVER.includes(tr);
+  const outCover = !!s.trOut && COVER.includes(s.trOut);
   const i = interpolate(f, [s.from, s.from + 14], [0, 1], {...cl, easing: ease});
-  const o = interpolate(f, [s.to - 9, s.to], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
-  let sc = 1, ty = 0;
+  const o = outCover ? 0 : interpolate(f, [s.to - 9, s.to], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
+  let sc = 1, ty = 0, tx = 0;
   if (tr === 'zoom') sc *= 1 + (1 - i) * 0.14 - o * 0.08;
   if (tr === 'up') ty = (1 - i) * 90 - o * 90;
-  let filt: string | undefined; let gx = 0;
+  let filt: string | undefined; let gx = 0; let clip: string | undefined;
   if (tr === 'glitch') {   // kratko (8 fr) RGB razdvajanje na ulazu, posle potpuno mirno
     const g = interpolate(f, [s.from, s.from + 8], [1, 0], cl);
     if (g > 0) { const k = Math.round(g * 14); filt = `drop-shadow(${k}px 0 0 rgba(255,30,70,0.75)) drop-shadow(${-k}px 0 0 rgba(0,220,255,0.6))`; gx = ((f - s.from) % 2 ? 1 : -1) * k * 0.6; }
   }
+  // pokrivajući prelazi (novi kadar ima svoju neprozirnu pozadinu i prekriva stari)
+  const L = tr === 'whip' ? 10 : 16;
+  const ci = interpolate(f, [s.from, s.from + L], [0, 1], {...cl, easing: tr === 'whip' ? Easing.inOut(Easing.cubic) : Easing.bezier(0.65, 0, 0.35, 1)});
+  if (tr === 'wipe') clip = `inset(0 ${(1 - ci) * 100}% 0 0)`;
+  if (tr === 'iris') clip = `circle(${ci * 80}% at 50% 45%)`;
+  if (tr === 'push' || tr === 'whip') tx = (1 - ci) * 1920;
+  if (tr === 'whip' && ci < 1) filt = 'url(#whipblur)';
+  if (outCover) {
+    const Lo = s.trOut === 'whip' ? 10 : 16;
+    const co = interpolate(f, [s.to - Lo, s.to], [0, 1], {...cl, easing: s.trOut === 'whip' ? Easing.inOut(Easing.cubic) : Easing.bezier(0.65, 0, 0.35, 1)});
+    if (s.trOut === 'push') tx -= co * 1920 * 0.45;
+    if (s.trOut === 'whip') { tx -= co * 1920; if (co > 0) filt = 'url(#whipblur)'; }
+  }
   if (s.pull) sc *= interpolate(f, [s.pull, s.pull + 30], [1, 0.86], {...cl, easing: Easing.inOut(Easing.cubic)});
-  // taktovi: svaki doda ~3.5% zuma (ease-out 12 frejmova) -> vidljiva, mirna promena
-  for (const b of (s.beats as number[] | undefined) ?? []) sc *= 1 + 0.035 * interpolate(f, [b, b + 12], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
-  return <VarCtx.Provider value={tr}>
-    <AbsoluteFill style={{transform: `translate(${gx}px, ${ty}px) scale(${sc})`, transformOrigin: s.origin ?? '50% 45%', filter: filt}}>
+  // glatki zum kroz ceo kadar (korisnik 2026-12-05: "taktovi" od 3.5% su izgledali kao seckanje -> više nikad stepenasto).
+  const nb = ((s.beats as number[] | undefined) ?? []).length;
+  if (!['map', 'focus', 'talk', 'collage'].includes(s.type)) sc *= interpolate(f, [s.from, s.to], [1, 1 + Math.min(0.08, 0.03 + 0.01 * nb)], {...cl, easing: Easing.inOut(Easing.sin)});
+  return <VarCtx.Provider value={tr}><OutCtx.Provider value={s.trOut}>
+    <AbsoluteFill style={{transform: `translate(${gx + tx}px, ${ty}px) scale(${sc})`, transformOrigin: s.origin ?? '50% 45%', filter: filt, clipPath: clip}}>
+      {cover && <DocBackground />}
       {children}
       <Annotations ann={s.ann} />
+      <LowerThird lt={s.lt} from={s.from} to={s.to} />
     </AbsoluteFill>
-  </VarCtx.Provider>;
+    {tr === 'wipe' && ci > 0 && ci < 1 && <div style={{position: 'absolute', top: 0, bottom: 0, left: ci * 1920 - 4, width: 8, background: D.red, boxShadow: `0 0 40px 10px ${D.red}`}} />}
+  </OutCtx.Provider></VarCtx.Provider>;
 };
 
 // mali, nenametljiv poziv dole desno
@@ -519,6 +892,7 @@ export const Doc: React.FC<DocProps> = ({words, groups, shots, dur}) => {
   return (
     <AbsoluteFill>
       <DocBackground />
+      <svg width={0} height={0} style={{position: 'absolute'}}><defs><filter id="whipblur" x="-30%" y="0" width="160%" height="100%"><feGaussianBlur stdDeviation="70 0" /></filter></defs></svg>
       {vis.map((s, i) => { const C = MAP[s.type]; return C ? <ShotWrap key={`${s.from}-${i}`} s={s}><C s={s} /></ShotWrap> : null; })}
       {shots.filter((s) => s.tr === 'leak' && f >= s.from - 12 && f < s.from + 14).map((s, i) =>
         <AbsoluteFill key={`lk${i}`} style={{mixBlendMode: 'screen', opacity: 0.55, pointerEvents: 'none'}}>

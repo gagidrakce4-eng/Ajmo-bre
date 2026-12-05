@@ -23,9 +23,14 @@
     "@remotion/light-leaks": "^4.0.548",
     "@remotion/media-utils": "^4.0.548",
     "@tabler/icons-react": "^3.55.0",
+    "@types/d3-geo": "^3.1.1",
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
     "puppeteer-core": "^26.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.548"
+    "remotion": "^4.0.548",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

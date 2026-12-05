@@ -130,6 +130,35 @@ def find(i, phrase, end=False, after=0):
 
 
 fr = lambda sec: int(round(sec * FPS))
+
+
+def findn(i, phrase, end=False):
+    """fraza sa opcionim '#n' = n-to pojavljivanje u sceni (npr. 'Jensen#2')"""
+    ph, _, nth = phrase.partition("#"); n = int(nth) if nth else 1; k = -1
+    for _ in range(n):
+        k2 = find(i, ph, end=end, after=k + 1)
+        if k2 is None: return k if k >= 0 else None
+        k = k2
+    return k
+
+
+def resolve_at(i, obj, ws, out):
+    """svaki ključ koji se završava na 'At' a vrednost mu je tekst -> frejm te reči (rekurzivno); skuplja događaje u out"""
+    if isinstance(obj, dict):
+        for key, v in list(obj.items()):
+            if key.endswith("At") and len(key) > 2 and isinstance(v, str):
+                k = findn(i, v); obj[key] = fr(ws[k]["s"]) if k is not None else None
+                if obj[key] is not None: out.append((key, obj[key]))
+            elif isinstance(v, (dict, list)):
+                resolve_at(i, v, ws, out)
+    elif isinstance(obj, list):
+        for v in obj: resolve_at(i, v, ws, out)
+
+
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
 shots, sfx, robots = [], [], []
 for i, shotlist in enumerate(PLAN):
     base, ws = scene_words[i]
@@ -137,7 +166,7 @@ for i, shotlist in enumerate(PLAN):
     st = []
     for sh in shotlist:
         sh = dict(sh)
-        k = find(i, sh["at"]) if sh.get("at") else None
+        k = findn(i, sh["at"]) if sh.get("at") else None
         t0 = ws[k]["s"] - 0.12 if k is not None else (s0 - (0.45 if i else 0))
         if sh["type"] == "chapter" and i in ch_say: t0 = ch_say[i] - 0.35   # kartica se pojavi tik pre najave
         if intro and i == 0 and not st:                       # prvi kadar (naslov) kreće sa uvodom; poslednja linija na "Or is it?"
@@ -182,6 +211,13 @@ for i, shotlist in enumerate(PLAN):
             k = find(i, sh["drawCue"]); sh["drawTo"] = fr(ws[k]["s"]) if k is not None else None
         if sh.get("secondCue"):
             k = find(i, sh["secondCue"]); sh["second"] = fr(ws[k]["s"]) - 6 if k is not None else None
+        ev = []; resolve_at(i, sh, ws, ev)
+        SK = {"talk": {"inAt": "swipe", "sayAt": "flip", "stampAt": "stamp"}, "collage": {"inAt": "hit"}, "map": {"inAt": "pop"}, "list": {"inAt": "tick"},
+              "panels": {"inAt": "swipe"}, "focus": {"inAt": "pen"}}.get(sh["type"], {"inAt": "pop", "stampAt": "stamp"})
+        for key, t in ev:
+            if key in SK: sfx.append({"t": max(0, t - (6 if key == "inAt" and sh["type"] == "talk" else 0)) / FPS, "k": SK[key]})
+        if sh["type"] == "focus" and not sh.get("iw") and Image is not None:
+            with Image.open(os.path.join(ROOT, "public", sh["src"])) as im: sh["iw"], sh["ih"] = im.size
         sfx.append({"t": sh["from"] / FPS, "k": {"chapter": "chapter", "stat": "stat", "kinetic": "hit"}.get(sh["type"], "whoosh")})
         shots.append(sh)
     if i in ROBOT:
@@ -197,11 +233,17 @@ for j, sh in enumerate(shots):
 
 # prelazi: smenjuju se (ne isti svaki put); poglavlja kroz svetlosni bljesak (light leak);
 # u hooku (prvih ~45 s) svaki 4. rez je bljesak -> energičniji uvod, posle štedljivo
-CYCLE = ["slide", "zoom", "up", "slide", "fade", "zoom"]
+CYCLE = ["slide", "push", "zoom", "wipe", "up", "whip", "slide", "fade"]
 for j, sh in enumerate(shots):
     if sh["type"] == "chapter": sh.setdefault("tr", "leak")
     elif j and sh["from"] < fr(45) and j % 4 == 0: sh.setdefault("tr", "leak")
     else: sh.setdefault("tr", CYCLE[j % len(CYCLE)])
+# pokrivajući prelaz: prethodni kadar ostaje ispod dok ga novi ne prekrije (i pomera se zajedno sa njim kod push/whip)
+for j in range(1, len(shots)):
+    tr = shots[j]["tr"]
+    if tr in ("wipe", "iris", "push", "whip"):
+        shots[j - 1]["to"] = max(shots[j - 1]["to"], shots[j]["from"] + (10 if tr == "whip" else 16))
+        shots[j - 1]["trOut"] = tr
 
 # taktovi: nijedan trenutak bez promene duži od ~2.5 s (75 fr). Događaji u kadru: ulaz, marker, stavke, pečat,
 # anotacije, podvlačenja; praznine se pune blagim zumom na najbližu "jaču" reč (broj, ime, duga reč)
