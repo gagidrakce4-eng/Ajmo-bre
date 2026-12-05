@@ -10,3 +10,6 @@ episodes/*/build/
 .venv-cb/
 .venv/
 __pycache__/
+
+# tajni kljucevi (ElevenLabs itd.) - nikad na GitHub
+.env
