@@ -8,6 +8,7 @@ import difflib, importlib.util, json, os, re, subprocess, sys
 import numpy as np
 
 ep = os.path.abspath(sys.argv[1]); tempo = float(sys.argv[2]) if len(sys.argv) > 2 else 1.04
+VDIR = os.environ.get("VOICE_DIR", "voice")   # "voice" = Chatterbox (Colab), "voice_el" = ElevenLabs (tools/voice_el.py)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS, SR = 30, 24000
 S = json.load(open(os.path.join(ep, "script.json"), encoding="utf-8"))
@@ -30,10 +31,23 @@ def dec(path):
 parts, starts, t = [], [], 0.0
 CHV = os.path.join(os.path.dirname(os.path.normpath(ep)), os.path.basename(os.path.normpath(ep)).split("_")[0] + "_chapters")   # npr. episodes/e03_chapters          # najave poglavlja ("Chapter one: The Warning."), redom po poglavljima
 ch_say, nch = {}, 0
+# uvod (hook) pre prve scene: episodes/eNN_intro = 2 rečenice ("This is the end of Bitcoin." / "Or is it?"),
+# između 0.2 s, posle 0.12 s; ukupna dužina zaokružena na cele frejmove (tačan pomak ostatka videa)
+INV = os.path.join(os.path.dirname(os.path.normpath(ep)), os.path.basename(os.path.normpath(ep)).split("_")[0] + "_intro", VDIR)
+intro = None
+if os.path.exists(os.path.join(INV, "scene_001.flac")):
+    c0, c1 = dec(os.path.join(INV, "scene_000.flac")), dec(os.path.join(INV, "scene_001.flac"))
+    parts += [c0, np.zeros(int(0.2 * SR), np.float32)]; t = len(c0) / SR + 0.2
+    intro = {"second": t}
+    parts.append(c1); t += len(c1) / SR + 0.12
+    t = np.ceil(t * FPS) / FPS
+    parts.append(np.zeros(int(round(t * SR)) - sum(len(x) for x in parts), np.float32))
+    intro["len"] = t
+    print(f"uvod: {t:.2f} s ({int(round(t * FPS))} frejmova), 'Or is it?' na {intro['second']:.2f} s")
 for i, sc in enumerate(S["scenes"]):
-    a = dec(os.path.join(ep, "voice", f"scene_{i:03d}.flac"))
+    a = dec(os.path.join(ep, VDIR, f"scene_{i:03d}.flac"))
     is_ch = bool(PLAN[i]) and PLAN[i][0]["type"] == "chapter"
-    cf = os.path.join(CHV, "voice", f"scene_{nch:03d}.flac") if is_ch else None
+    cf = os.path.join(CHV, VDIR, f"scene_{nch:03d}.flac") if is_ch else None
     if is_ch and os.path.exists(cf):              # pauza, najava, pauza, pa tekst scene
         nch += 1
         parts.append(np.zeros(int(0.7 * SR), np.float32)); t += 0.7
@@ -51,7 +65,7 @@ subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(
 print(f"glas: {total / 60:.2f} min, {len(S['scenes'])} scena")
 
 # 2) whisper po sceni (keš)
-wcache = os.path.join(build, f"whisper_{tempo}.json")
+wcache = os.path.join(build, f"whisper_{VDIR}_{tempo}.json")
 if os.path.exists(wcache):
     WH = json.load(open(wcache))
 else:
@@ -59,7 +73,7 @@ else:
     m = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=os.cpu_count())
     WH = []
     for i in range(len(S["scenes"])):
-        a = dec(os.path.join(ep, "voice", f"scene_{i:03d}.flac"))
+        a = dec(os.path.join(ep, VDIR, f"scene_{i:03d}.flac"))
         a16 = np.interp(np.arange(0, len(a), SR / 16000), np.arange(len(a)), a).astype(np.float32)
         segs, _ = m.transcribe(a16, language="en", word_timestamps=True, beam_size=1, vad_filter=False,
                                initial_prompt="Nvidia, Jensen Huang, Alice Huang, Megaspeed, Kang Wei, Blackwell, Cambricon, Teter, Cortez Masto")
@@ -126,6 +140,11 @@ for i, shotlist in enumerate(PLAN):
         k = find(i, sh["at"]) if sh.get("at") else None
         t0 = ws[k]["s"] - 0.12 if k is not None else (s0 - (0.45 if i else 0))
         if sh["type"] == "chapter" and i in ch_say: t0 = ch_say[i] - 0.35   # kartica se pojavi tik pre najave
+        if intro and i == 0 and not st:                       # prvi kadar (naslov) kreće sa uvodom; poslednja linija na "Or is it?"
+            t0 = 0.0
+            if sh.get("lines"):
+                k = len(sh["lines"]) - 1
+                sh["lines"][k] = {**sh["lines"][k], "d": max(0, int(round(intro["second"] * FPS)) - 4 - k * 6 - 3)}
         sh["from"] = fr(max(0, t0)); st.append(sh)
     if st and st[0]["type"] == "chapter" and not os.environ.get("CH_SHORT"):   # poglavlje mora da se vidi: najmanje 4 s na ekranu
         lo = st[0]["from"] + fr(4.0)
