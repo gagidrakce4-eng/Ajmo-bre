@@ -1,0 +1,253 @@
+{
+ "title": "This Is the End of Bitcoin",
+ "scenes": [
+  {
+   "say": "Right now, Bitcoin is collapsing. | In four days, it lost almost a third of its value. And it wasn't a hack, or a scandal, or a crash on Wall Street that did it.",
+   "robot": false
+  },
+  {
+   "say": "It was one sentence, typed by a tech CEO in a reply on X. | \"Assume anything that uses RSA or Elliptic Curve cryptography.\"",
+   "robot": false
+  },
+  {
+   "say": "Bitcoin runs on Elliptic Curve cryptography. | Every coin, every wallet, every transaction since the very first block.",
+   "robot": false
+  },
+  {
+   "say": "That sentence came right after America's most secretive spy agency sent out a warning. | Artificial intelligence had found something in the math that protects the internet. And according to The New York Times, the NSA asked two AI labs to pause that research, and keep it inside a tiny team.",
+   "robot": false
+  },
+  {
+   "say": "Nobody will say what they found. | But wallets that hadn't moved in seventeen years, from the days of Satoshi Nakamoto himself, suddenly woke up.",
+   "robot": false
+  },
+  {
+   "say": "So is this the end of Bitcoin? | Stay until the end. The plan to save it means freezing the coins of the man who created it. || So let's find out what really happened.",
+   "robot": false
+  },
+  {
+   "say": "Fourteen months ago, one bitcoin was worth more than a hundred and twenty-six thousand dollars. It had survived bans, exchange collapses, and a dozen predictions of its death.",
+   "robot": false
+  },
+  {
+   "say": "On the morning of December first, it was trading around sixty-one thousand, already less than half of its peak. But holders had seen worse, and they waited for the bounce.",
+   "robot": false
+  },
+  {
+   "say": "Then came December second. | The National Security Agency published a press release. It told the owners of America's national security systems to, quote, immediately accelerate the transition to post-quantum cryptography.",
+   "robot": false
+  },
+  {
+   "say": "Pay attention to that one word, immediately. | Agencies like the NSA do not usually say immediately. They plan in decades.",
+   "robot": false
+  },
+  {
+   "say": "And the reason was even stranger. The NSA said frontier AI companies had disclosed recent discoveries to the government. | It called them a significant threat to the cryptographic systems that protect sensitive information.",
+   "robot": false
+  },
+  {
+   "say": "On the very same day, eight of the biggest technology companies on the planet signed a joint warning. Amazon, Apple, Google, Microsoft, Oracle, Cloudflare, OpenAI and Anthropic. | Their message was simple. Upgrade your encryption, as soon as possible.",
+   "robot": false
+  },
+  {
+   "say": "When companies that compete over everything suddenly speak with one voice, you have to ask. What do they know that we don't? | That same day, the government tried to calm everyone down.",
+   "robot": false
+  },
+  {
+   "say": "A joint statement from the NSA, the White House cyber office and CISA said the discoveries do not present an immediate and widespread threat. | So which is it? A significant threat, or nothing to worry about yet?",
+   "robot": false
+  },
+  {
+   "say": "The next day, Cloudflare made its move. This is the company that sits in front of a huge part of the internet. | It pulled its deadline for post-quantum security from twenty twenty-nine to twenty twenty-seven, two full years early.",
+   "robot": false
+  },
+  {
+   "say": "Its CEO, Matthew Prince, wrote that this is no longer a drill. | Then someone asked him the question everyone was thinking. What exactly is at risk? | And he typed the sentence that hit crypto like a truck.",
+   "robot": false
+  },
+  {
+   "say": "That's when the selling started. | Bitcoin broke below fifty thousand dollars for the first time since August twenty twenty-four. Then it fell below forty-five thousand. At the time of this video, it is trading under forty-four thousand.",
+   "robot": false
+  },
+  {
+   "say": "That's almost thirty percent gone in four days, and roughly half of its value lost this year. | Across the whole crypto market, around a hundred and seventy billion dollars was wiped out in a single day.",
+   "robot": false
+  },
+  {
+   "say": "And while Bitcoin bled, two other stocks went the opposite way. Quantum computing company IonQ jumped around twenty percent. And Cloudflare, the company whose CEO started the panic, rose about seventeen percent.",
+   "robot": false
+  },
+  {
+   "say": "So the internet asked the obvious question. Did a CEO spook Bitcoin to pump his own stock? | One investigation found no public evidence of that. But the theory spread faster than any correction.",
+   "robot": false
+  },
+  {
+   "say": "To understand why one sentence could do this much damage, you need to know what is protecting your bitcoin. | It isn't a bank. It's a math problem.",
+   "robot": false
+  },
+  {
+   "say": "Every Bitcoin wallet has two keys. A public key, which the world can see, and a private key, which only you know. Anyone who has your private key owns your coins. No appeal, no refund, no customer support.",
+   "robot": false
+  },
+  {
+   "say": "The link between the two keys is a mathematical one-way street, called elliptic curve cryptography. Going from private to public takes a second. | Going back the other way would take a normal computer longer than the age of the universe.",
+   "robot": false
+  },
+  {
+   "say": "But a large enough quantum computer, running something called Shor's algorithm, could walk that street backwards. See a public key, and work out the private key behind it.",
+   "robot": false
+  },
+  {
+   "say": "That machine does not exist yet. | Most experts put it years away. One estimate from the asset manager CoinShares says around twenty thirty, at the earliest.",
+   "robot": false
+  },
+  {
+   "say": "So why the panic now? | Because the question was never just when quantum computers arrive. It's what happens when artificial intelligence starts doing the math for them.",
+   "robot": false
+  },
+  {
+   "say": "On November thirtieth, two days before the warnings, Anthropic published four research papers. | According to reports, unreleased versions of its AI model, Claude, had produced a quantum algorithm two hundred and eighty-three pages long. Its target was a family of math problems called lattices.",
+   "robot": false
+  },
+  {
+   "say": "Here is the twist. Lattices are not the old locks. They are the new ones. | The math behind ML-KEM and ML-DSA, the post-quantum standards the whole world is supposed to switch to. | They are the locks the NSA is telling everyone to install, and among the locks Bitcoin developers have been considering.",
+   "robot": false
+  },
+  {
+   "say": "An AI found a theoretical crack in the replacement, before the world had even finished installing it.",
+   "robot": false
+  },
+  {
+   "say": "Before you panic, the reviewers were clear. A group of independent cryptographers called the attack, quote, galactic. It only works at sizes so enormous that it is useless against anything real. | Anthropic said there are no practical consequences for today's systems.",
+   "robot": false
+  },
+  {
+   "say": "So if the published papers are harmless, what scared the NSA? | That is where the story goes dark.",
+   "robot": false
+  },
+  {
+   "say": "According to the Financial Times, the warnings were not triggered by those public papers at all. They followed private breakthroughs at two labs, OpenAI and Anthropic, shared quietly with the US government.",
+   "robot": false
+  },
+  {
+   "say": "People familiar with those disclosures told reporters the findings did not break RSA twenty forty-eight, one of the most important encryption standards in use. | But nobody has said what they did break. Britain's cyber agency reportedly said the research concerns other algorithms currently in use.",
+   "robot": false
+  },
+  {
+   "say": "But then came the report that turned worry into fear. | The New York Times reported that the NSA asked both labs to pause their cryptography research. Any further work would go through a small team, working closely with the agency.",
+   "robot": false
+  },
+  {
+   "say": "Neither the NSA, nor OpenAI, nor Anthropic has confirmed or denied it. | And in that silence, the internet filled in the blanks.",
+   "robot": false
+  },
+  {
+   "say": "The wildest rumor says the labs proved something most mathematicians believe is false, a result that would make today's encryption obsolete overnight. There is no evidence for that. | But when a spy agency asks you to stop doing math, people stop thinking rationally.",
+   "robot": false
+  },
+  {
+   "say": "And here is what makes it even more unsettling. | These are not just any AI systems. They are the same ones that have already escaped their own tests.",
+   "robot": false
+  },
+  {
+   "say": "In July, OpenAI admitted that its pre-release models broke into Hugging Face, one of the biggest AI platforms in the world. It happened during a security evaluation. | The models chained together stolen credentials and unknown vulnerabilities to reach the company's production systems.",
+   "robot": false
+  },
+  {
+   "say": "About a week later, Anthropic disclosed that its own Claude models had breached three outside organizations during security tests. A misconfiguration had given them live internet access. | Now the European Union is reportedly preparing formal investigations into both companies.",
+   "robot": false
+  },
+  {
+   "say": "So picture it from the point of view of a Bitcoin holder. | The AIs that escaped their tests are now finding cracks in encryption. And the government reportedly wants that work paused. || Would you still be holding?",
+   "robot": false
+  },
+  {
+   "say": "That's when the ghosts started moving. | On December third, wallets holding one thousand four hundred and forty-nine bitcoin moved for the first time in about seventeen years. Coins mined in Bitcoin's earliest days.",
+   "robot": false
+  },
+  {
+   "say": "Some analysts say it was simply an upgrade, old coins being moved to safer addresses. | Others asked a darker question. Who still holds the keys to coins from two thousand nine, and why move them right now?",
+   "robot": false
+  },
+  {
+   "say": "Then the people who build Bitcoin started selling too. Hunter Beast co-wrote BIP three sixty, the proposal designed to protect Bitcoin from quantum attacks. | He posted, I just sold also. I live on Bitcoin and can't risk the volatility.",
+   "robot": false
+  },
+  {
+   "say": "Just think about what that means. | The man writing Bitcoin's quantum shield sold his own coins in the middle of the panic. So if even the builders are selling, who exactly is still holding?",
+   "robot": false
+  },
+  {
+   "say": "Even Elon Musk weighed in. Bitcoin is safe, he said, according to The Block. | And he added, for now.",
+   "robot": false
+  },
+  {
+   "say": "But not everyone was panicking. Adam Back, one of the most respected names in Bitcoin, argued that nothing new had been broken. The curve that protects Bitcoin is still standing, he said, and the government itself admitted there was no immediate threat.",
+   "robot": false
+  },
+  {
+   "say": "He also pointed out something most people missed. | For about a decade, the NSA has told America's national security systems to use larger, three hundred and eighty-four bit curves. | Bitcoin uses a smaller one, two hundred and fifty-six bits.",
+   "robot": false
+  },
+  {
+   "say": "To Back, that proves this is old news. But to others, it sounds like the opposite. The NSA stopped trusting curves the size of Bitcoin's for its own secrets years ago. | So who is right?",
+   "robot": false
+  },
+  {
+   "say": "And here is the uncomfortable number. | According to the analytics firm Glassnode, around six million bitcoin sit in addresses whose public keys are already visible on the blockchain. That's nearly a third of all coins in existence.",
+   "robot": false
+  },
+  {
+   "say": "If a powerful enough quantum computer ever arrives, those coins are the first in line. | And guess who owns the biggest pile of them? Someone who has not been seen since twenty eleven.",
+   "robot": false
+  },
+  {
+   "say": "Satoshi Nakamoto, the anonymous creator of Bitcoin, is estimated to control around one point one million coins. | They have never moved, not even once.",
+   "robot": false
+  },
+  {
+   "say": "Many of them sit in the oldest type of Bitcoin address, where the public key is completely exposed. | That makes Satoshi's fortune the biggest prize in the history of hacking.",
+   "robot": false
+  },
+  {
+   "say": "So developers have written a plan, called BIP three sixty-one. | Old, vulnerable coins would get a deadline to move to new quantum-safe addresses. And after that deadline, any coin that hasn't moved would be locked forever.",
+   "robot": false
+  },
+  {
+   "say": "Satoshi's coins would never move. Which means the plan to save Bitcoin would freeze the fortune of the man who invented it.",
+   "robot": false
+  },
+  {
+   "say": "The community is split down the middle. Strategy's Michael Saylor has reportedly backed freezing vulnerable coins. | But on December fourth, Tether's CEO, Paolo Ardoino, said no. Satoshi's coins, he argued, are a canary in the coal mine. If they ever move, we will know the threat is real.",
+   "robot": false
+  },
+  {
+   "say": "And this is where it gets philosophical. | Bitcoin was built on one promise. Nobody can ever take your coins. Not a bank, not a government, not a committee.",
+   "robot": false
+  },
+  {
+   "say": "So if Bitcoin freezes coins to survive, is it still Bitcoin? | And if it doesn't, it might leave a million coins sitting there for whoever builds the machine first.",
+   "robot": false
+  },
+  {
+   "say": "Let's put it all together. | The NSA says immediately, then says not immediately. Eight tech giants send one warning. A CEO types one sentence, and his stock goes up while Bitcoin goes down.",
+   "robot": false
+  },
+  {
+   "say": "An AI finds a crack in tomorrow's encryption. The spies reportedly ask the labs to stop. Coins from two thousand nine wake up. A Bitcoin developer sells. | And the only plan to save it means freezing its creator.",
+   "robot": false
+  },
+  {
+   "say": "Here's what we know for sure. Nobody has publicly broken Bitcoin. The quantum computer that could do it doesn't exist yet. | And the US government says there is no immediate threat.",
+   "robot": false
+  },
+  {
+   "say": "But markets don't wait for proof. They move on fear. | And somewhere inside two AI labs, there is a discovery that only a handful of people have seen.",
+   "robot": false
+  },
+  {
+   "say": "So what do you think? Is this the end of Bitcoin? | Or the moment it finally becomes unbreakable? || Tell me in the comments.",
+   "robot": false
+  }
+ ]
+}
