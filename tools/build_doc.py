@@ -286,4 +286,4 @@ json.dump(props, open(os.path.join(build, "props.json"), "w"))
 json.dump({"sfx": sfx, "dur": dur / FPS}, open(os.path.join(build, "sfx.json"), "w"))
 print(f"kadrova: {len(shots)}, titl grupa: {len(groups)}, trajanje {dur / FPS / 60:.2f} min")
 # pravilo "promena na najvise 3 s": popuni rupe taktovima na izgovorenim recima
-subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fill_beats.py"), os.path.join(build, "props.json"), "3.0"], check=True)
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fill_beats.py"), os.path.join(build, "props.json"), "2.5"], check=True)

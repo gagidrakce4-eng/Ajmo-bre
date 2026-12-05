@@ -118,3 +118,23 @@ build_doc pretvara u frejm te reči. Helperi u tools/planlib.py:
 - `lt=LT(ime, uloga, cue)`: natpis sa imenom za bilo koji kadar. `move=out|left|right|up|down`: kretanje kamere po fotografiji.
 - Prelazi: slide, push, zoom, wipe (crvena ivica), up, whip (zamućenje), fade, iris; pokrivajući prelazi sami produže prethodni kadar.
 - Posle build-a: `build/gaps.json` = rupe > 3 s bez novog sadržaja (treba da bude prazno ili skoro prazno).
+
+## 12. Naučeno sa YouTube-a (2026-12-05): MagnatesMedia tutorijal + ColdFusion "The NVIDIA Scandal Goes Deeper"
+Pravilo za sledeće videe: promena sadržaja na najviše 2.5 s (fill_beats prag 2.5), još više efekata, PRAVIH slika i snimaka, što manje AI kartica.
+ColdFusion (ista tema!): ~7.5 rezova/min, ali unutar kadra stalno nešto stvarno: pravi TV snimci (CNN/Bloomberg/Fox sa trakama),
+foto parovi, isečak članka. Šta da preuzmemo (legalno):
+1. **Pravi snimci umesto fotografija:** C-SPAN / senate.gov / house.gov saslušanja = snimci američke vlade (javno dobro), Wikimedia video,
+   zvanični press snimci. Kratki klip (3-6 s) Jensena pod zakletvom vredi više od bilo koje kartice. (TV kuće: NE, autorska prava.)
+2. **Članak kao novina:** bela strana, naslov + fotografija desno, pa ceo tekst siv a JEDNA rečenica se "upali" (crna/podvučena) dok se
+   izgovara. ColdFusion to radi za NYT. Naš FOC + marker je blizu; dodati varijantu "dim all, light one sentence".
+3. **Mesto i datum** na svakoj fotografiji događaja, dole levo ("Taipei, Taiwan, June 2, 2024"); gledalac odmah zna gde smo.
+4. **Par logotipa na crnom** (FBI + DOJ) kad se pominju institucije; ulaze jedan za drugim.
+5. **Stručnjak u kadru:** kad imamo citat stručnjaka, njegova fotografija + traka sa imenom (lower third), ne samo tekst.
+MagnatesMedia (tutorijal "Vane Motion"):
+6. **2.5D paralaksa:** fotografija isečena u slojeve (osoba / pozadina) na različitoj dubini, kamera široki ugao (10 mm) klizi bočno;
+   sledeći pokret kamere počinje PRE kraja prethodnog -> kamera nikad ne stane (glatko, bez seckanja). Kod nas: rembg/izdvajanje osobe
+   + dva sloja sa različitom brzinom pomeranja (lagano, bez zumiranja teksta).
+7. **Prelaz "kroz" objekat:** kamera uleti kroz prozor/staklo u sledeću scenu (zamućenje iza, tekstura stakla, odsjaj pre prolaska).
+8. **Godina/datum kao naslov** sa narandžastim gradijentom i blagim sjajem, pojavi se tačno kad se izgovori (slovo po slovo).
+9. **Kolor gradacija** za filmski izgled (blaga difuzija svetlih delova, minimalna hromatska aberacija), **motion blur** na svim pokretima.
+10. Meke ivice (feather maska) na isečenim slojevima, nikad oštar rub fotografije.
