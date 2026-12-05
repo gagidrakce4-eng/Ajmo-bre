@@ -1,0 +1,1031 @@
+{
+ "sr": 24000,
+ "scenes": [
+  {
+   "file": "scene_000.flac",
+   "dur": 15.23,
+   "beats": [
+    {
+     "text": "You've probably seen these headlines.",
+     "start": 0.0,
+     "end": 1.77
+    },
+    {
+     "text": "RAM prices are exploding.",
+     "start": 2.24,
+     "end": 4.245
+    },
+    {
+     "text": "Graphics cards will cost a fortune.",
+     "start": 4.715,
+     "end": 6.529
+    },
+    {
+     "text": "And the shortage won't end until 2030.",
+     "start": 6.999,
+     "end": 9.579
+    },
+    {
+     "text": "If you're planning to build or upgrade a PC,",
+     "start": 10.049,
+     "end": 12.546
+    },
+    {
+     "text": "you need to know which of these is real.",
+     "start": 13.016,
+     "end": 15.11
+    }
+   ]
+  },
+  {
+   "file": "scene_001.flac",
+   "dur": 9.657,
+   "beats": [
+    {
+     "text": "Some of this is true.",
+     "start": 0.0,
+     "end": 1.364
+    },
+    {
+     "text": "Some of it is a forecast.",
+     "start": 1.834,
+     "end": 3.552
+    },
+    {
+     "text": "And some of it is just noise.",
+     "start": 4.022,
+     "end": 5.986
+    },
+    {
+     "text": "So in this video, every claim gets a stamp.",
+     "start": 6.856,
+     "end": 9.537
+    }
+   ]
+  },
+  {
+   "file": "scene_002.flac",
+   "dur": 13.216,
+   "beats": [
+    {
+     "text": "Verified means it's in a document, or someone said it on the record, with their name on it.",
+     "start": 0.0,
+     "end": 4.296
+    },
+    {
+     "text": "Reported means serious outlets or analysts are saying it, but it isn't confirmed.",
+     "start": 4.766,
+     "end": 9.104
+    },
+    {
+     "text": "And unproven means it's going around without solid evidence.",
+     "start": 9.573,
+     "end": 13.096
+    }
+   ]
+  },
+  {
+   "file": "scene_003.flac",
+   "dur": 19.606,
+   "beats": [
+    {
+     "text": "But first, how did we get here?",
+     "start": 0.0,
+     "end": 1.934
+    },
+    {
+     "text": "In 2023, the AI boom took off.",
+     "start": 2.404,
+     "end": 5.24
+    },
+    {
+     "text": "In 2024, memory makers started pouring their factories into high bandwidth memory for AI chips.",
+     "start": 5.71,
+     "end": 11.62
+    },
+    {
+     "text": "In December 2025, Micron pulled out of consumer memory.",
+     "start": 12.09,
+     "end": 15.887
+    },
+    {
+     "text": "And through 2026, prices kept climbing.",
+     "start": 16.357,
+     "end": 19.486
+    }
+   ]
+  },
+  {
+   "file": "scene_004.flac",
+   "dur": 13.83,
+   "beats": [
+    {
+     "text": "Claim one.",
+     "start": 0.0,
+     "end": 0.805
+    },
+    {
+     "text": "Micron stopped selling RAM to regular buyers.",
+     "start": 1.655,
+     "end": 4.311
+    },
+    {
+     "text": "That matters, because Micron is one of just three companies that make most of the world's memory.",
+     "start": 4.781,
+     "end": 10.257
+    },
+    {
+     "text": "Samsung, SK Hynix, and Micron.",
+     "start": 10.727,
+     "end": 13.71
+    }
+   ]
+  },
+  {
+   "file": "scene_005.flac",
+   "dur": 15.991,
+   "beats": [
+    {
+     "text": "This one has a paper trail.",
+     "start": 0.0,
+     "end": 1.745
+    },
+    {
+     "text": "On December third, 2025, Micron announced it would exit its Crucial consumer business.",
+     "start": 2.215,
+     "end": 8.152
+    },
+    {
+     "text": "That's the brand a lot of you have inside your PC right now.",
+     "start": 8.622,
+     "end": 11.62
+    },
+    {
+     "text": "A brand that sold memory to regular people for almost thirty years.",
+     "start": 12.09,
+     "end": 15.871
+    }
+   ]
+  },
+  {
+   "file": "scene_006.flac",
+   "dur": 12.604,
+   "beats": [
+    {
+     "text": "Shipments to stores continued until the end of February 2026.",
+     "start": 0.0,
+     "end": 4.0
+    },
+    {
+     "text": "Warranties on existing Crucial products are still honored.",
+     "start": 4.47,
+     "end": 7.663
+    },
+    {
+     "text": "And Micron itself didn't stop making memory.",
+     "start": 8.133,
+     "end": 10.645
+    },
+    {
+     "text": "It just sent it somewhere else.",
+     "start": 11.115,
+     "end": 12.484
+    }
+   ]
+  },
+  {
+   "file": "scene_007.flac",
+   "dur": 12.677,
+   "beats": [
+    {
+     "text": "Where?",
+     "start": 0.0,
+     "end": 0.709
+    },
+    {
+     "text": "Micron told us itself.",
+     "start": 1.559,
+     "end": 3.007
+    },
+    {
+     "text": "Its chief business officer, Sumit Sadana, said this.",
+     "start": 3.477,
+     "end": 6.63
+    },
+    {
+     "text": "The AI driven growth in the data center has led to a surge in demand for memory and storage.",
+     "start": 7.1,
+     "end": 12.557
+    }
+   ]
+  },
+  {
+   "file": "scene_008.flac",
+   "dur": 13.882,
+   "beats": [
+    {
+     "text": "Translation.",
+     "start": 0.0,
+     "end": 0.772
+    },
+    {
+     "text": "The factories that used to make your RAM now make memory for AI servers.",
+     "start": 1.622,
+     "end": 5.779
+    },
+    {
+     "text": "High bandwidth memory, server modules, and enterprise drives.",
+     "start": 6.249,
+     "end": 10.002
+    },
+    {
+     "text": "Claim one.",
+     "start": 10.872,
+     "end": 11.722
+    },
+    {
+     "text": "Verified.",
+     "start": 12.572,
+     "end": 13.382
+    }
+   ]
+  },
+  {
+   "file": "scene_009.flac",
+   "dur": 4.244,
+   "beats": [
+    {
+     "text": "Claim two.",
+     "start": 0.0,
+     "end": 1.135
+    },
+    {
+     "text": "Memory prices are still going up.",
+     "start": 1.985,
+     "end": 4.124
+    }
+   ]
+  },
+  {
+   "file": "scene_010.flac",
+   "dur": 21.896,
+   "beats": [
+    {
+     "text": "The most cited source here is TrendForce, a market research firm that tracks memory contract prices.",
+     "start": 0.0,
+     "end": 5.295
+    },
+    {
+     "text": "At the end of September, it forecast that regular DRAM contract prices would rise 10 to 15 percent in the fourth quarter of 2026.",
+     "start": 5.765,
+     "end": 13.583
+    },
+    {
+     "text": "Including high bandwidth memory, 15 to 20.",
+     "start": 14.053,
+     "end": 17.086
+    },
+    {
+     "text": "And NAND flash, the chips inside your SSD, 15 to 20 percent as well.",
+     "start": 17.556,
+     "end": 21.776
+    }
+   ]
+  },
+  {
+   "file": "scene_011.flac",
+   "dur": 16.815,
+   "beats": [
+    {
+     "text": "Two things to know before you panic.",
+     "start": 0.0,
+     "end": 1.937
+    },
+    {
+     "text": "First, these are contract prices.",
+     "start": 2.407,
+     "end": 4.543
+    },
+    {
+     "text": "That's what big buyers pay the manufacturers, not the price on a store shelf.",
+     "start": 5.013,
+     "end": 9.235
+    },
+    {
+     "text": "Second, these are quarterly numbers.",
+     "start": 9.705,
+     "end": 11.832
+    },
+    {
+     "text": "TrendForce has reportedly cautioned that you can't just multiply them across a whole year.",
+     "start": 12.302,
+     "end": 16.695
+    }
+   ]
+  },
+  {
+   "file": "scene_012.flac",
+   "dur": 12.724,
+   "beats": [
+    {
+     "text": "Still, store prices tend to follow contract prices, usually with a delay.",
+     "start": 0.0,
+     "end": 4.471
+    },
+    {
+     "text": "And these forecasts get revised.",
+     "start": 4.941,
+     "end": 6.893
+    },
+    {
+     "text": "Some later reports put parts of them higher, some lower.",
+     "start": 7.363,
+     "end": 10.166
+    },
+    {
+     "text": "The numbers move every few weeks.",
+     "start": 10.636,
+     "end": 12.604
+    }
+   ]
+  },
+  {
+   "file": "scene_013.flac",
+   "dur": 12.288,
+   "beats": [
+    {
+     "text": "So, are memory prices still rising?",
+     "start": 0.0,
+     "end": 2.223
+    },
+    {
+     "text": "According to the people who track them for a living, yes.",
+     "start": 2.693,
+     "end": 5.604
+    },
+    {
+     "text": "But it's a forecast, not a receipt.",
+     "start": 6.074,
+     "end": 8.209
+    },
+    {
+     "text": "Claim two.",
+     "start": 9.079,
+     "end": 10.237
+    },
+    {
+     "text": "Reported.",
+     "start": 11.087,
+     "end": 11.788
+    }
+   ]
+  },
+  {
+   "file": "scene_014.flac",
+   "dur": 4.046,
+   "beats": [
+    {
+     "text": "Claim three.",
+     "start": 0.0,
+     "end": 0.846
+    },
+    {
+     "text": "Nvidia raised graphics card prices.",
+     "start": 1.696,
+     "end": 3.926
+    }
+   ]
+  },
+  {
+   "file": "scene_015.flac",
+   "dur": 11.181,
+   "beats": [
+    {
+     "text": "This one splits in two.",
+     "start": 0.0,
+     "end": 1.401
+    },
+    {
+     "text": "Nvidia's official starting prices for the RTX fifty series reportedly hadn't changed as of early August.",
+     "start": 1.871,
+     "end": 7.78
+    },
+    {
+     "text": "But the prices you actually pay are a different story.",
+     "start": 8.25,
+     "end": 11.061
+    }
+   ]
+  },
+  {
+   "file": "scene_016.flac",
+   "dur": 14.368,
+   "beats": [
+    {
+     "text": "Why would memory prices hit graphics cards?",
+     "start": 0.0,
+     "end": 2.41
+    },
+    {
+     "text": "Because every graphics card carries its own memory.",
+     "start": 2.88,
+     "end": 5.631
+    },
+    {
+     "text": "The RTX fifty series uses GDDR seven.",
+     "start": 6.101,
+     "end": 9.474
+    },
+    {
+     "text": "And the more memory on a card, the more that card is exposed to memory prices.",
+     "start": 9.944,
+     "end": 14.248
+    }
+   ]
+  },
+  {
+   "file": "scene_017.flac",
+   "dur": 15.72,
+   "beats": [
+    {
+     "text": "One analysis of US store listings in August 2026 found RTX fifty series prices up as much as 39 percent.",
+     "start": 0.0,
+     "end": 7.821
+    },
+    {
+     "text": "It reported the RTX fifty sixty Ti with 16 gigabytes going from about 570 dollars to about 805.",
+     "start": 8.291,
+     "end": 15.6
+    }
+   ]
+  },
+  {
+   "file": "scene_018.flac",
+   "dur": 10.72,
+   "beats": [
+    {
+     "text": "There are also reports that Nvidia charged its board partners 20 to 30 percent more for the chip and memory kits they build cards from.",
+     "start": 0.0,
+     "end": 8.065
+    },
+    {
+     "text": "Nvidia hasn't confirmed those numbers.",
+     "start": 8.535,
+     "end": 10.6
+    }
+   ]
+  },
+  {
+   "file": "scene_019.flac",
+   "dur": 10.906,
+   "beats": [
+    {
+     "text": "So, did Nvidia raise prices?",
+     "start": 0.0,
+     "end": 2.124
+    },
+    {
+     "text": "On paper, not clearly.",
+     "start": 2.594,
+     "end": 4.181
+    },
+    {
+     "text": "At the checkout, you're paying more.",
+     "start": 4.651,
+     "end": 6.344
+    },
+    {
+     "text": "Claim three.",
+     "start": 7.214,
+     "end": 8.365
+    },
+    {
+     "text": "Reported.",
+     "start": 9.215,
+     "end": 10.406
+    }
+   ]
+  },
+  {
+   "file": "scene_020.flac",
+   "dur": 3.348,
+   "beats": [
+    {
+     "text": "Claim four.",
+     "start": 0.0,
+     "end": 0.86
+    },
+    {
+     "text": "It's all because of AI.",
+     "start": 1.71,
+     "end": 3.228
+    }
+   ]
+  },
+  {
+   "file": "scene_021.flac",
+   "dur": 13.917,
+   "beats": [
+    {
+     "text": "Why would AI need so much memory?",
+     "start": 0.0,
+     "end": 2.209
+    },
+    {
+     "text": "A single top end AI chip, like Nvidia's B200, carries 192 gigabytes of high bandwidth memory.",
+     "start": 2.679,
+     "end": 10.033
+    },
+    {
+     "text": "A gaming PC usually has 16 or 32.",
+     "start": 10.503,
+     "end": 13.797
+    }
+   ]
+  },
+  {
+   "file": "scene_022.flac",
+   "dur": 9.392,
+   "beats": [
+    {
+     "text": "High bandwidth memory is stacked, layer on layer, right next to the processor.",
+     "start": 0.0,
+     "end": 4.343
+    },
+    {
+     "text": "It's harder to make, and it pays memory makers much more than the RAM in your PC.",
+     "start": 4.813,
+     "end": 9.272
+    }
+   ]
+  },
+  {
+   "file": "scene_023.flac",
+   "dur": 4.927,
+   "beats": [
+    {
+     "text": "And data centers don't buy one chip.",
+     "start": 0.0,
+     "end": 2.273
+    },
+    {
+     "text": "They buy them by the tens of thousands.",
+     "start": 2.743,
+     "end": 4.807
+    }
+   ]
+  },
+  {
+   "file": "scene_024.flac",
+   "dur": 15.526,
+   "beats": [
+    {
+     "text": "There's a second problem.",
+     "start": 0.0,
+     "end": 1.204
+    },
+    {
+     "text": "Micron has said that its high bandwidth memory takes about three times as much wafer supply as regular DDR five to make the same number of bits.",
+     "start": 1.674,
+     "end": 9.713
+    },
+    {
+     "text": "So every factory line that moves to AI memory takes even more regular memory off the market.",
+     "start": 10.183,
+     "end": 15.406
+    }
+   ]
+  },
+  {
+   "file": "scene_025.flac",
+   "dur": 14.598,
+   "beats": [
+    {
+     "text": "So the AI part holds up.",
+     "start": 0.0,
+     "end": 1.698
+    },
+    {
+     "text": "Micron said it, and every forecast points the same way.",
+     "start": 2.168,
+     "end": 5.25
+    },
+    {
+     "text": "But the word all is a stretch.",
+     "start": 5.72,
+     "end": 7.762
+    },
+    {
+     "text": "Memory has always moved in boom and bust cycles, and AI is the biggest buyer right now, not the only reason.",
+     "start": 8.232,
+     "end": 14.478
+    }
+   ]
+  },
+  {
+   "file": "scene_026.flac",
+   "dur": 7.254,
+   "beats": [
+    {
+     "text": "Claim four, the AI part.",
+     "start": 0.0,
+     "end": 1.873
+    },
+    {
+     "text": "Verified.",
+     "start": 2.343,
+     "end": 3.08
+    },
+    {
+     "text": "The word all.",
+     "start": 3.93,
+     "end": 4.816
+    },
+    {
+     "text": "Unproven.",
+     "start": 5.666,
+     "end": 6.754
+    }
+   ]
+  },
+  {
+   "file": "scene_027.flac",
+   "dur": 4.321,
+   "beats": [
+    {
+     "text": "Claim five.",
+     "start": 0.0,
+     "end": 1.102
+    },
+    {
+     "text": "The shortage will last until 2030.",
+     "start": 1.952,
+     "end": 4.201
+    }
+   ]
+  },
+  {
+   "file": "scene_028.flac",
+   "dur": 12.192,
+   "beats": [
+    {
+     "text": "You'll see a lot of dates thrown around.",
+     "start": 0.0,
+     "end": 1.894
+    },
+    {
+     "text": "2027.",
+     "start": 2.364,
+     "end": 3.72
+    },
+    {
+     "text": "2028.",
+     "start": 4.57,
+     "end": 5.436
+    },
+    {
+     "text": "2029.",
+     "start": 6.286,
+     "end": 7.393
+    },
+    {
+     "text": "2030.",
+     "start": 8.243,
+     "end": 9.419
+    },
+    {
+     "text": "Even the industry doesn't agree.",
+     "start": 10.669,
+     "end": 12.072
+    }
+   ]
+  },
+  {
+   "file": "scene_029.flac",
+   "dur": 17.808,
+   "beats": [
+    {
+     "text": "Acer's CEO has reportedly said he doesn't expect the crisis to last until 2030.",
+     "start": 0.0,
+     "end": 5.637
+    },
+    {
+     "text": "Other reports talk about shortages into 2029.",
+     "start": 6.107,
+     "end": 8.985
+    },
+    {
+     "text": "Nobody can promise you a date,",
+     "start": 9.455,
+     "end": 11.188
+    },
+    {
+     "text": "because it depends on how fast new factories come online,",
+     "start": 11.658,
+     "end": 14.813
+    },
+    {
+     "text": "and how long AI demand keeps growing.",
+     "start": 15.283,
+     "end": 17.688
+    }
+   ]
+  },
+  {
+   "file": "scene_030.flac",
+   "dur": 11.723,
+   "beats": [
+    {
+     "text": "So, will it last until 2030?",
+     "start": 0.0,
+     "end": 2.358
+    },
+    {
+     "text": "Maybe.",
+     "start": 2.828,
+     "end": 3.394
+    },
+    {
+     "text": "Maybe not.",
+     "start": 4.244,
+     "end": 5.086
+    },
+    {
+     "text": "Nobody knows.",
+     "start": 5.936,
+     "end": 7.301
+    },
+    {
+     "text": "Claim five.",
+     "start": 8.551,
+     "end": 9.608
+    },
+    {
+     "text": "Unproven.",
+     "start": 10.458,
+     "end": 11.223
+    }
+   ]
+  },
+  {
+   "file": "scene_031.flac",
+   "dur": 4.151,
+   "beats": [
+    {
+     "text": "Claim six.",
+     "start": 0.0,
+     "end": 0.983
+    },
+    {
+     "text": "Prices will crash soon, so just wait.",
+     "start": 1.833,
+     "end": 4.031
+    }
+   ]
+  },
+  {
+   "file": "scene_032.flac",
+   "dur": 14.754,
+   "beats": [
+    {
+     "text": "This one sounds reasonable, because memory has crashed before.",
+     "start": 0.0,
+     "end": 3.5
+    },
+    {
+     "text": "After the boom of 2017 and 2018, DRAM prices fell hard in 2019.",
+     "start": 3.97,
+     "end": 9.924
+    },
+    {
+     "text": "Boom, then bust.",
+     "start": 10.394,
+     "end": 11.516
+    },
+    {
+     "text": "It has happened again and again.",
+     "start": 12.366,
+     "end": 14.634
+    }
+   ]
+  },
+  {
+   "file": "scene_033.flac",
+   "dur": 12.032,
+   "beats": [
+    {
+     "text": "But right now, nobody serious is forecasting a crash.",
+     "start": 0.0,
+     "end": 3.035
+    },
+    {
+     "text": "Every forecast we found for the end of 2026 still points up.",
+     "start": 3.505,
+     "end": 7.902
+    },
+    {
+     "text": "A crash could come one day.",
+     "start": 8.372,
+     "end": 9.841
+    },
+    {
+     "text": "But nobody can tell you when.",
+     "start": 10.311,
+     "end": 11.912
+    }
+   ]
+  },
+  {
+   "file": "scene_034.flac",
+   "dur": 3.255,
+   "beats": [
+    {
+     "text": "Claim six.",
+     "start": 0.0,
+     "end": 0.997
+    },
+    {
+     "text": "Unproven.",
+     "start": 1.847,
+     "end": 2.755
+    }
+   ]
+  },
+  {
+   "file": "scene_035.flac",
+   "dur": 3.835,
+   "beats": [
+    {
+     "text": "So what does all of this mean for you?",
+     "start": 0.0,
+     "end": 1.906
+    },
+    {
+     "text": "Three things.",
+     "start": 2.376,
+     "end": 3.335
+    }
+   ]
+  },
+  {
+   "file": "scene_036.flac",
+   "dur": 8.984,
+   "beats": [
+    {
+     "text": "One.",
+     "start": 0.0,
+     "end": 1.026
+    },
+    {
+     "text": "If you need RAM or a graphics card right now, waiting for a crash is a gamble.",
+     "start": 1.876,
+     "end": 6.401
+    },
+    {
+     "text": "The forecasts point up, not down.",
+     "start": 6.871,
+     "end": 8.864
+    }
+   ]
+  },
+  {
+   "file": "scene_037.flac",
+   "dur": 8.91,
+   "beats": [
+    {
+     "text": "Two.",
+     "start": 0.0,
+     "end": 0.581
+    },
+    {
+     "text": "Don't trust a single price.",
+     "start": 1.431,
+     "end": 3.349
+    },
+    {
+     "text": "Check the price history before you buy, because listings jump around from week to week.",
+     "start": 3.82,
+     "end": 8.79
+    }
+   ]
+  },
+  {
+   "file": "scene_038.flac",
+   "dur": 7.223,
+   "beats": [
+    {
+     "text": "Three.",
+     "start": 0.0,
+     "end": 0.361
+    },
+    {
+     "text": "Don't panic buy more than you need.",
+     "start": 1.211,
+     "end": 3.062
+    },
+    {
+     "text": "Panic is exactly what makes a shortage feel worse than it is.",
+     "start": 3.532,
+     "end": 7.103
+    }
+   ]
+  },
+  {
+   "file": "scene_039.flac",
+   "dur": 24.702,
+   "beats": [
+    {
+     "text": "Here's the scorecard.",
+     "start": 0.0,
+     "end": 0.94
+    },
+    {
+     "text": "Micron quit consumer RAM.",
+     "start": 1.79,
+     "end": 3.563
+    },
+    {
+     "text": "Verified.",
+     "start": 4.033,
+     "end": 4.776
+    },
+    {
+     "text": "Prices are still rising.",
+     "start": 5.626,
+     "end": 6.882
+    },
+    {
+     "text": "Reported.",
+     "start": 7.352,
+     "end": 7.944
+    },
+    {
+     "text": "Nvidia raised prices.",
+     "start": 8.794,
+     "end": 10.51
+    },
+    {
+     "text": "Reported.",
+     "start": 11.36,
+     "end": 11.971
+    },
+    {
+     "text": "AI is the main driver.",
+     "start": 12.821,
+     "end": 14.284
+    },
+    {
+     "text": "Verified.",
+     "start": 14.754,
+     "end": 15.319
+    },
+    {
+     "text": "Shortage until 2030.",
+     "start": 16.169,
+     "end": 18.011
+    },
+    {
+     "text": "Unproven.",
+     "start": 18.861,
+     "end": 20.475
+    },
+    {
+     "text": "A crash is coming soon.",
+     "start": 21.325,
+     "end": 22.712
+    },
+    {
+     "text": "Unproven.",
+     "start": 23.182,
+     "end": 24.202
+    }
+   ]
+  },
+  {
+   "file": "scene_040.flac",
+   "dur": 9.809,
+   "beats": [
+    {
+     "text": "A headline is a claim.",
+     "start": 0.0,
+     "end": 1.619
+    },
+    {
+     "text": "Proof is what's behind it.",
+     "start": 2.089,
+     "end": 3.419
+    },
+    {
+     "text": "If you want more videos where every claim gets checked, subscribe.",
+     "start": 4.289,
+     "end": 7.995
+    },
+    {
+     "text": "See you in the next one.",
+     "start": 8.465,
+     "end": 9.689
+    }
+   ]
+  }
+ ]
+}

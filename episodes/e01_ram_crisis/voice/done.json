@@ -1,0 +1,8 @@
+{
+ "device": "cpu",
+ "gpu": "cpu",
+ "workers": 1,
+ "audio_min": 7.9,
+ "seconds": 2754,
+ "rtf": 5.81
+}
