@@ -74,3 +74,13 @@ Izvori: prepublish.ai (pattern interrupts), lenspov.com (retention), vortexxcel.
 - `tools/build_doc.py`: sam ubacuje taktove (blagi zum na jaču reč) tako da nijedan trenutak nije miran duže od 2,5 s. Prelazi se smenjuju, a preklop dva kadra je samo 3 frejma.
 - `src/Doc.tsx`: ujednačen grade fotografija, mali „FOLLOW FOR MORE“ i bez robota.
 - `tools/mix_doc.py`: tišina u muzici i riser pred svako poglavlje, room tone na -55 dB, tiši whoosh-evi.
+
+## 10. Dopune (2026-12-05, drugi krug)
+- **Font:** Montserrat se učitava preko `@remotion/google-fonts` (600–900). Sistemski Montserrat nema Black/ExtraBold, pa su naslovi ranije bili tanji.
+- **Tekst nikad ne izlazi iz kadra:** `fitText` (`@remotion/layout-utils`) smanji liniju ako je preduga (kinetic 1600 px, foto 1080, bočno 880, poglavlje 1600).
+- **Svetlosni bljesak (`tr: 'leak'`, `@remotion/light-leaks`):** topao, preko reza, 26 frejmova, opacity 0.55. Automatski ide na sva poglavlja i na svaki 4. rez u prvih 45 s (hook). Ne preteruj: ceo ekran ne sme da ostane žut.
+- **Zatamnjena/zamućena slika iza teksta i kartica je NAŠ STIL** (korisnik je pohvalio) – ne dirati.
+- **J/L rez:** kadar ulazi 0,12 s pre izgovorene reči, a nova scena već tokom pauze pre rečenice (slika vodi glas).
+- **Ritam:** smenjuj brze i mirnije delove („kontrast“). Previše montaže umara gledaoca.
+- **Glas:** tri tačke i crtica su prirodne pauze/promena tona. Pre velikog otkrića ide duža pauza. Glas može da „odluta“ kroz dug tekst, pa proveri energiju na početku i na kraju.
+- **Kraj:** poslednjih 10–15 s je prirodan zaključak i pitanje publici + izgovoren poziv (end screen sam po sebi se lako preskoči).

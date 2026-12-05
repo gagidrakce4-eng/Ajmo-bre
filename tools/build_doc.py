@@ -155,10 +155,13 @@ for j, sh in enumerate(shots):
         sh["to"] = (nxt + 3) if nxt is not None else fr(total + 1.8)
     sh.pop("at", None)
 
-# prelazi: smenjuju se (ne isti svaki put); poglavlja kroz tamu
+# prelazi: smenjuju se (ne isti svaki put); poglavlja kroz svetlosni bljesak (light leak);
+# u hooku (prvih ~45 s) svaki 4. rez je bljesak -> energičniji uvod, posle štedljivo
 CYCLE = ["slide", "zoom", "up", "slide", "fade", "zoom"]
 for j, sh in enumerate(shots):
-    sh.setdefault("tr", "fade" if sh["type"] == "chapter" else CYCLE[j % len(CYCLE)])
+    if sh["type"] == "chapter": sh.setdefault("tr", "leak")
+    elif j and sh["from"] < fr(45) and j % 4 == 0: sh.setdefault("tr", "leak")
+    else: sh.setdefault("tr", CYCLE[j % len(CYCLE)])
 
 # taktovi: nijedan trenutak bez promene duži od ~2.5 s (75 fr). Događaji u kadru: ulaz, marker, stavke, pečat,
 # anotacije, podvlačenja; praznine se pune blagim zumom na najbližu "jaču" reč (broj, ime, duga reč)

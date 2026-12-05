@@ -1,5 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {LightLeak} from '@remotion/light-leaks';
+import {fitText} from '@remotion/layout-utils';
 import {D, DocBackground, Captions, Word, Mark} from './Sample';
 
 // Dokumentarac: niz "kadrova" (shots) sa apsolutnim frejmovima + karaoke titlovi. Pravila: docs/PLAYBOOK.md
@@ -23,9 +25,12 @@ const useIO = (from: number, to: number, dist0 = 90) => {
 };
 
 // tekst koji se otkriva liniju po liniju i onda miruje
-const Lines: React.FC<{lines: {t: string; c?: string; ulAt?: number}[]; at: number; size?: number; align?: 'left' | 'center' | 'right'; weight?: number; typing?: boolean}> =
-  ({lines, at, size = 100, align = 'left', weight = 900, typing = false}) => {
+const Lines: React.FC<{lines: {t: string; c?: string; ulAt?: number}[]; at: number; size?: number; align?: 'left' | 'center' | 'right'; weight?: number; typing?: boolean; maxW?: number}> =
+  ({lines, at, size: size0 = 100, align = 'left', weight = 900, typing = false, maxW}) => {
   const f = useCurrentFrame();
+  // najduža linija mora da stane u maxW (bez prelamanja i izlaska iz kadra)
+  const size = React.useMemo(() => !maxW ? size0 : Math.min(size0, ...lines.map((l) =>
+    fitText({text: l.t, withinWidth: maxW, fontFamily: D.font, fontWeight: weight, letterSpacing: size0 > 70 ? '-2px' : '0px'}).fontSize)), [lines, maxW, size0, weight]);
   if (typing) {   // kucanje: ~1.2 slova po frejmu, kursor treperi samo dok kuca
     let budget = Math.max(0, (f - at - 4) * 1.2);
     return <div style={{fontFamily: D.font, fontWeight: weight, fontSize: size, lineHeight: 1.0, letterSpacing: size > 70 ? -2 : 0, textAlign: align, textShadow: '0 6px 30px rgba(0,0,0,0.6)'}}>
@@ -123,7 +128,7 @@ const PhotoShot: React.FC<{s: Shot}> = ({s}) => {
       </AbsoluteFill>
       <AbsoluteFill style={{background: 'linear-gradient(90deg, rgba(10,11,13,0.88) 0%, rgba(10,11,13,0.45) 45%, rgba(10,11,13,0.1) 75%), linear-gradient(0deg, rgba(10,11,13,0.92) 0%, rgba(10,11,13,0) 38%)'}} />
       {s.lines && <div style={{position: 'absolute', left: 110, top: s.textTop ?? 250, width: 1100, transform: `translateX(${dx * 0.6}px)`}}>
-        <Lines lines={s.lines} at={s.from} size={s.size ?? 104} /></div>}
+        <Lines lines={s.lines} at={s.from} size={s.size ?? 104} maxW={1080} /></div>}
       <div style={{position: 'absolute', right: 60, top: 48, textAlign: 'right', background: 'rgba(10,11,13,0.72)', padding: '10px 16px', borderRadius: 8}}>
         {s.label && <div style={{fontFamily: D.font, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: D.white}}>{s.label}</div>}
         {s.credit && <div style={{fontFamily: D.font, fontWeight: 600, fontSize: 15, color: D.muted, marginTop: 4}}>{s.credit}</div>}
@@ -145,7 +150,7 @@ const PhotoShot: React.FC<{s: Shot}> = ({s}) => {
     </div>
     {s.lines && side !== 0 && <div style={{position: 'absolute', top: s.textTop ?? 280, width: 900, opacity,
       ...(side < 0 ? {left: 150 + w + 90} : {right: 150 + w + 90, textAlign: 'right' as const})}}>
-      <Lines lines={s.lines} at={s.from} size={s.size ?? 96} align={side < 0 ? 'left' : 'right'} /></div>}
+      <Lines lines={s.lines} at={s.from} size={s.size ?? 96} align={side < 0 ? 'left' : 'right'} maxW={880} /></div>}
   </>;
 };
 
@@ -191,7 +196,7 @@ const KineticShot: React.FC<{s: Shot}> = ({s}) => {
   return <>
     <BgBlur src={s.bg} from={s.from} to={s.to} opacity={0.4} />
     <AbsoluteFill style={{opacity, justifyContent: 'center', alignItems: s.align === 'left' ? 'flex-start' : 'center', padding: '0 140px 140px'}}>
-      <Lines lines={s.lines} at={s.from} size={s.size ?? 130} align={s.align ?? 'center'} typing={s.typing} />
+      <Lines lines={s.lines} at={s.from} size={s.size ?? 130} align={s.align ?? 'center'} typing={s.typing} maxW={1600} />
       {s.sub && <div style={{marginTop: 28, fontFamily: D.font, fontWeight: 600, fontSize: 30, color: D.muted, textAlign: s.align ?? 'center'}}>{s.sub}</div>}
     </AbsoluteFill>
     <Tag t={s.tag} at={s.from} />
@@ -391,7 +396,7 @@ const ChapterShot: React.FC<{s: Shot}> = ({s}) => {
     <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', paddingBottom: 120}}>
       <div style={{fontFamily: D.font, fontWeight: 700, fontSize: 28, letterSpacing: 10, color: D.green}}>{s.num}</div>
       <div style={{width: 520 * bar, height: 3, background: D.red, margin: '22px 0'}} />
-      <Lines lines={[{t: s.title}]} at={s.from} size={110} align="center" />
+      <Lines lines={[{t: s.title}]} at={s.from} size={110} align="center" maxW={1600} />
     </AbsoluteFill>
   </AbsoluteFill>;
 };
@@ -459,6 +464,9 @@ export const Doc: React.FC<DocProps> = ({words, groups, shots, dur}) => {
     <AbsoluteFill>
       <DocBackground />
       {vis.map((s, i) => { const C = MAP[s.type]; return C ? <ShotWrap key={`${s.from}-${i}`} s={s}><C s={s} /></ShotWrap> : null; })}
+      {shots.filter((s) => s.tr === 'leak' && f >= s.from - 12 && f < s.from + 14).map((s, i) =>
+        <AbsoluteFill key={`lk${i}`} style={{mixBlendMode: 'screen', opacity: 0.55, pointerEvents: 'none'}}>
+          <LightLeak from={s.from - 12} durationInFrames={26} seed={(s.from % 7) + 1} hueShift={s.leakHue ?? 0} /></AbsoluteFill>)}
       {words.length > 0 && <Captions words={words} groups={groups} />}
       <FollowBadge dur={dur} />
     </AbsoluteFill>
