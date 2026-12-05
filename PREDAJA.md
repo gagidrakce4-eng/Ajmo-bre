@@ -1,5 +1,12 @@
 # PREDAJA POSLA — nastavak u Claude desktop aplikaciji (na korisnikovom PC-u)
 
+> **AŽURIRANJE (5. dec 2026, oblak-sesija): PRVA EPIZODA JE ZAVRŠENA.** Video (8:15), thumbnail i opis su
+> poslati korisniku u chat; thumbnail i opis su u `episodes/e01_ram_crisis/` (`thumbnail.png`, `youtube.txt`,
+> `thumb_props.json`). **Ne radi je ponovo.** Robot je pregledan i izgleda dobro. Izmereno na serveru:
+> glas na CPU 46 min (RTF 5.8), render 17.6 min za 8.2 min videa, miks ~1 min.
+> Sledeće: proveriti Colab put za glas na sledećoj epizodi (cilj ≤ 1,5 h po videu), napraviti `Thumb`
+> kompoziciju u kodu (sada se thumbnail pravi kroz `Main` sa posebnim props-om), outro, avatar i baner kanala.
+
 Prethodna sesija je radila u oblaku (Linux server). Ova sesija radi **na korisnikovom Windows PC-u**
 i ima punu kontrolu (terminal, pregledač, klikovi). Prvo pročitaj `CLAUDE.md` (pravila, stil, format skripte).
 

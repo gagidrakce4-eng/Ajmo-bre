@@ -53,6 +53,7 @@ korisnik će praviti svog karaktera.
 - Chatterbox na serveru (samo test, spor ~RTF 4.7): `.venv-cb` + `setuptools<80` (zbog perth).
 
 ## Izmereno
+Prva epizoda (e01, 8.2 min): glas Chatterbox na CPU 46 min, render 17.6 min (~14 fps), miks 1 min.
 Kokoro ~0.45x realnog vremena (CPU). Chatterbox CPU: Turbo RTF 3.3, standard RTF 4.7 (prespor) →
 zato GPU stanica. Remotion ~14 fps 1080p30. Test epizoda: `episodes/test`.
 
