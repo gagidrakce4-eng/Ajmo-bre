@@ -1020,6 +1020,7 @@ const ShotWrap: React.FC<{s: Shot; children: React.ReactNode}> = ({s, children})
 };
 
 // mali, nenametljiv poziv dole desno
+const SHOW_FOLLOW = false;
 const FollowBadge: React.FC<{dur: number}> = ({dur}) => {
   const f = useCurrentFrame();
   const q = interpolate(f, [90, 110, dur - 40, dur - 20], [0, 1, 1, 0], cl);
@@ -1043,7 +1044,8 @@ export const Doc: React.FC<DocProps> = ({words, groups, shots, dur}) => {
         <AbsoluteFill key={`lk${i}`} style={{mixBlendMode: 'screen', opacity: 0.55, pointerEvents: 'none'}}>
           <LightLeak from={s.from - 12} durationInFrames={26} seed={(s.from % 7) + 1} hueShift={s.leakHue ?? 0} /></AbsoluteFill>)}
       {words.length > 0 && <Captions words={words} groups={groups} />}
-      <FollowBadge dur={dur} />
+      {/* korisnik 2026-12-06: bez "FOLLOW FOR MORE" — YouTube watermark (TECHLEAK logo) ide preko celog videa */}
+      {SHOW_FOLLOW && <FollowBadge dur={dur} />}
     </AbsoluteFill>
   );
 };
