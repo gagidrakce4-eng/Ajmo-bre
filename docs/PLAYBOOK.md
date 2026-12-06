@@ -204,3 +204,9 @@ MagnatesMedia (tutorijal "Vane Motion"):
 - **Svetlosni prelaz preko fotografije:** svetlo prođe preko crno-bele slike i otkriva boju ili jedan deo (osobu). Mirno, bez pulsiranja.
 - **Crvena linija sa teksturom** koja se iscrta kao podvlačenje ili veza (to već imamo; ostaje).
 - Prelaz kroz ram fotografije i 3D prolazi NE (korisnik ne voli 3D).
+
+## 16. Kvalitet crvenih slova (2026-12-06)
+Crvena slova na tamnoj pozadini u H.264 (4:2:0) dobijaju "stepenaste" ivice jer je boja u pola rezolucije; YouTube to još pogorša. Za sledeće videe:
+- render u 1440p: `--scale=1.3333` + `--crf=15` (YouTube za 1440p+ daje VP9/AV1 i veći bitrate -> oštriji tekst i na 1080p).
+- ključne crvene reči: svetlija crvena (~#FF3B47) ili beli tekst na crvenoj kutiji (kao thumbnail) umesto čisto crvenog teksta.
+- pre isporuke: uveličati jedan kadar sa crvenim tekstom i proveriti ivice.
