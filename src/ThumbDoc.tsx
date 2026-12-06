@@ -15,13 +15,14 @@ export type ThumbDocProps = {
   size?: number;
   rim?: string;                            // obojen sjaj oko osobe (odvaja je od pozadine, kao Moon/Magnates)
   halo?: string;                           // topao oreol iza glave
-  arrow?: {x1: number; y1: number; x2: number; y2: number; c?: string};   // ručno nacrtana strelica
+  arrow?: {x1: number; y1: number; x2: number; y2: number; c?: string; bend?: number};   // ručno nacrtana strelica (bend: -1 = luk na drugu stranu)
+  badge?: {src: string; d?: number; pos?: string};          // mala značka (npr. zastava) na ivici kruga, dole desno
   stamp?: {t: string; x: number; y: number; rot?: number; size?: number}; // pečat (npr. CLASSIFIED / SPY?)
   textBottom?: number; textLeft?: number;
 };
 
 export const ThumbDoc: React.FC<ThumbDocProps> = ({bg, bgTint = 'rgba(120,10,16,0.55)', logo, logoColor = '#76B900', person, personH = 900,
-  circle, circlePos = '50% 25%', circleD = 390, chart = false, bgBlur = 10, lines, size = 104, rim, halo, arrow, stamp, textBottom = 46, textLeft = 50}) => (
+  circle, circlePos = '50% 25%', circleD = 390, chart = false, bgBlur = 10, lines, size = 104, rim, halo, arrow, badge, stamp, textBottom = 46, textLeft = 50}) => (
   <AbsoluteFill style={{background: '#0B0B0D', overflow: 'hidden'}}>
     {bg && <Img src={staticFile(bg)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: `blur(${bgBlur}px) saturate(0.7) brightness(0.5)`, transform: 'scale(1.1)'}} />}
     <AbsoluteFill style={{background: `linear-gradient(100deg, ${bgTint} 0%, rgba(11,11,13,0.5) 55%, rgba(11,11,13,0.2) 100%)`}} />
@@ -47,8 +48,12 @@ export const ThumbDoc: React.FC<ThumbDocProps> = ({bg, bgTint = 'rgba(120,10,16,
       border: '9px solid #fff', boxShadow: '0 16px 50px rgba(0,0,0,0.8)'}}>
       <Img src={staticFile(circle)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: circlePos, transform: 'scale(1.25)', transformOrigin: circlePos}} />
     </div>}
+    {circle && badge && (() => { const bd = badge.d ?? 120; const cx = 46 + circleD / 2 + circleD * 0.36, cy = 28 + circleD / 2 + circleD * 0.36;
+      return <div style={{position: 'absolute', left: cx - bd / 2, top: cy - bd / 2, width: bd, height: bd, borderRadius: bd / 2, overflow: 'hidden',
+        border: '6px solid #fff', boxShadow: '0 8px 24px rgba(0,0,0,0.8)'}}>
+        <Img src={staticFile(badge.src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: badge.pos ?? '25% 30%'}} /></div>; })()}
     {arrow && (() => { const {x1, y1, x2, y2} = arrow; const c = arrow.c ?? '#fff';
-      const mx = (x1 + x2) / 2 + (y2 - y1) * 0.25, my = (y1 + y2) / 2 - (x2 - x1) * 0.25;
+      const b = arrow.bend ?? 1; const mx = (x1 + x2) / 2 + (y2 - y1) * 0.25 * b, my = (y1 + y2) / 2 - (x2 - x1) * 0.25 * b;
       const ang = Math.atan2(y2 - my, x2 - mx), L = 34;
       const h1 = [x2 - L * Math.cos(ang - 0.5), y2 - L * Math.sin(ang - 0.5)], h2 = [x2 - L * Math.cos(ang + 0.5), y2 - L * Math.sin(ang + 0.5)];
       return <svg width={1280} height={720} style={{position: 'absolute', left: 0, top: 0, filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.8))'}}>
