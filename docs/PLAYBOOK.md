@@ -167,3 +167,16 @@ MagnatesMedia (tutorijal "Vane Motion"):
 - `YEAR(at, 2024, fromYear=2019, sub=..., subAt=cue, bg=...)` — ogromna godina, narandžasti gradijent + sjaj, broji do godine.
 - `place=PLACE('Santa Clara, California', 'June 2, 2025', cue)` na BILO kom kadru — mesto (pin ikona) se otkuca gore levo, datum ispod.
 - SFX: board=hit, article quote=swipe, year sub=pop.
+
+## 14. Thumbnail + pakovanje + algoritam (2026-12-06; Jake Trinder Ar2DXQorEm4, Kallaway 8cQidXgtGmU, vidIQ studija)
+- **Naslov + thumbnail = JEDNO obećanje.** Thumbnail se "pročita" prvi, za delić sekunde: odmah mora da se vidi problem/ishod i za koga je video. Naslov samo precizira obećanje. (e03 greška: naslov "End of Bitcoin" i thumbnail "AI CRACKED IT?" su dve različite priče.)
+- **Dokazani formati naslova**, ali prvo razumeti ZAŠTO rade za tu publiku: "...so fast it feels like cheating", "If you don't understand X, you don't understand Y", "The new rules of X", "The new era of X has just begun", "X is about to change forever (and nobody realizes)". Šift-formati daju hitnost — idealni za AI/tech priče.
+- **Istraživanje pre snimanja:** u našoj niši (tech/AI/novac/skandali) naći "outlier" videe (5–20x prosek kanala), zapisati naslov, thumbnail, strukturu; gledati i one koji su propali sa istim formatom.
+- **Thumbnail test pre objave:** staviti naš thumbnail u lažni YouTube feed pored 10–20 stvarnih konkurenata iz niše i proveriti da li iskače na veličini telefona.
+- **vidIQ (500 outlier thumbnaila, jul 2026):** 69% ima lice (80% najvećih), 72% tekst, 56% jak kontrast; tekst 3–5 reči max; lice i tekst dalje od ivica (mobilni feed seče).
+- **Crveni blok iza belog teksta** (Diary of a CEO stil) radi; vizuelno očigledna transformacija/kontrast (pre/posle, mi vs. oni) radi.
+- **Prvih ~30 s = obećanje, dokaz, plan:** potvrdi tačno ono za šta su kliknuli, zašto da veruju (izvori/dokumenti), i kuda video ide (šta će sve saznati).
+- **Cilj je zadovoljstvo gledaoca**, ne CTR/retention sami: ispuni pa nadmaši obećanje iz naslova.
+- **Algoritam (Kallaway):** video se prvo pokaže maloj grupi (~200) uglavnom NEpratilaca; ako reaguju dobro, širi se 10x po 10x. Zato kanal mora biti USKO u jednoj temi za istu publiku — jedan viralan video van teme zbuni algoritam za sledeće.
+- **Komentari:** jasan stav (ne sredina), kontra-mišljenje, pojačan izraz, teme sa "kultnim" brendovima/ljudima (Nvidia, Bitcoin, OpenAI, Musk), emocija. Završno pitanje publici da bira stranu.
+- **YouTube A/B test** (Test & compare) bira pobednika po udelu vremena gledanja (watch time share), ~2 nedelje; ako nema jasnog pobednika ostaje prvi.
