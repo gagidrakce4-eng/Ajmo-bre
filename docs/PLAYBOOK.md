@@ -180,3 +180,27 @@ MagnatesMedia (tutorijal "Vane Motion"):
 - **Algoritam (Kallaway):** video se prvo pokaže maloj grupi (~200) uglavnom NEpratilaca; ako reaguju dobro, širi se 10x po 10x. Zato kanal mora biti USKO u jednoj temi za istu publiku — jedan viralan video van teme zbuni algoritam za sledeće.
 - **Komentari:** jasan stav (ne sredina), kontra-mišljenje, pojačan izraz, teme sa "kultnim" brendovima/ljudima (Nvidia, Bitcoin, OpenAI, Musk), emocija. Završno pitanje publici da bira stranu.
 - **YouTube A/B test** (Test & compare) bira pobednika po udelu vremena gledanja (watch time share), ~2 nedelje; ako nema jasnog pobednika ostaje prvi.
+
+## 15. Storytelling + sitne tranzicije (2026-12-06)
+**ODLUKA KORISNIKA:** ostajemo u stilu e02 Nvidia v2 (to "izgleda fantastično"). Od novih animacija (§13) koristi se SAMO `BOARD` (detektivska tabla). DEPTH, ART i YEAR se ne koriste. Unapređujemo samo priču, prelaze i tempo.
+
+**But / therefore (Matt Stone & Trey Parker, South Park):** između svaka dva takta scenarija mora moći da stoji "ALI" ili "ZATO", nikad "i onda". "I onda" = dosadno nabrajanje; "ali/zato" = uzrok i komplikacija = priča.
+
+**Narrative index (Randy Olson, ABT – And/But/Therefore):** broj "but" / broj "and" × 100.
+- Ispod 10: zabrinjavajuće (nabrajanje). 10-20: kao većina političkih govora. Preko 20: dobro (New Yorker). Preko 30: vrlo intenzivno.
+- Udeo reči "and": optimum ~2.5% svih reči; 3-6% = mlitavo, izveštajno.
+- Naši scenariji: **e02 Nvidia NI=11** (and 2.5%), **e03 Bitcoin NI=26** (and 2.0%). Cilj za e04+: **NI ≥ 20**. Izmeri pre snimanja glasa (Python: brojanje reči u script.txt).
+- Novinarstvo (obrnuta piramida) nije priča; mi pričamo priču: stanje (AND) -> problem (BUT) -> posledica (THEREFORE).
+
+**Struktura dokumentarca (Imagine Forest, GWp0-iPN7iE):**
+- Jedno centralno PITANJE, ne tema ("Did she hand Nvidia's secrets to China?" a ne "Nvidia and China"). Naslov = to pitanje.
+- Otvori informacioni jaz u prvih 30 s i ne zatvaraj ga do kraja.
+- Svako poglavlje je mala epizoda i završava se MOSTOM ka sledećem ("But that wasn't the strangest part.").
+- Kraj: puni krug (vrati se na početno pitanje i odgovori / ostavi presudu publici) ili pogled u budućnost.
+- Provera: svaki pasus odgovara na centralno pitanje? Ako ne, seci.
+
+**Sitne tranzicije koje se uklapaju u postojeći stil (Vane Motion, Hishaam Ahmed):**
+- **Match cut:** prelaz preko vizuelno sličnog elementa na ISTOM mestu i veličini (novčić -> novčić, krug logoa -> krug portreta, zgrada -> zgrada). Planirati u plan.py tako da se oblik poklopi; sam rez je običan.
+- **Svetlosni prelaz preko fotografije:** svetlo prođe preko crno-bele slike i otkriva boju ili jedan deo (osobu). Mirno, bez pulsiranja.
+- **Crvena linija sa teksturom** koja se iscrta kao podvlačenje ili veza (to već imamo; ostaje).
+- Prelaz kroz ram fotografije i 3D prolazi NE (korisnik ne voli 3D).
