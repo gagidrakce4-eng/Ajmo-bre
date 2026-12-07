@@ -1,0 +1,350 @@
+{
+ "ellison": {
+  "file": "ellison.png",
+  "src": "Larry_Ellison_2016.png",
+  "w": 940,
+  "h": 1253
+ },
+ "son": {
+  "file": "son.jpg",
+  "src": "Masayoshi_Son_(P066533-522034,_cropped).jpg",
+  "w": 847,
+  "h": 1117
+ },
+ "stargate": {
+  "file": null
+ },
+ "mit": {
+  "file": "mit.png",
+  "src": "MIT_2023_red_logo.svg",
+  "w": 1600,
+  "h": 898
+ },
+ "coreweave": {
+  "file": null
+ },
+ "burry": {
+  "file": null
+ },
+ "worldcom": {
+  "file": null
+ },
+ "cisco": {
+  "file": "cisco.png",
+  "src": "Cisco_logo_blue_2016.svg",
+  "w": 1600,
+  "h": 844
+ },
+ "chambers": {
+  "file": null
+ },
+ "petscom": {
+  "file": null
+ },
+ "dotcom": {
+  "file": "dotcom.png",
+  "src": "Nasdaq_Composite_dot-com_bubble.svg",
+  "w": 1600,
+  "h": 896
+ },
+ "bezos": {
+  "file": "bezos.jpg",
+  "src": "260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_(3x4_cropped_on_Bezos_and_rotated).jpg",
+  "w": 1046,
+  "h": 1395
+ },
+ "broadcom": {
+  "file": "broadcom.jpg",
+  "src": "Broadcom_Headquarters_San_Jose.jpg",
+  "w": 1600,
+  "h": 982
+ },
+ "hocktan": {
+  "file": "hocktan.png",
+  "src": "Hock_Tan_2022.png",
+  "w": 1224,
+  "h": 1783
+ },
+ "fed": {
+  "file": "fed.png",
+  "src": "Seal_of_the_United_States_Federal_Reserve_System.svg",
+  "w": 1600,
+  "h": 1600
+ },
+ "eccles": {
+  "file": "eccles.jpg",
+  "src": "Eccles_Building_(26088200676).jpg",
+  "w": 1600,
+  "h": 1089
+ },
+ "powell": {
+  "file": "powell.jpg",
+  "src": "Jerome_H._Powell,_Federal_Reserve_Chair_(cropped).jpg",
+  "w": 864,
+  "h": 1191
+ },
+ "altman2": {
+  "file": "altman2.jpg",
+  "src": "Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg",
+  "w": 390,
+  "h": 520
+ },
+ "openai_w": {
+  "file": "openai_w.jpg",
+  "src": "1515_Third_Street.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "nvidia_w": {
+  "file": "nvidia_w.jpg",
+  "src": "2788-2888_San_Tomas_Expwy.jpg",
+  "w": 1600,
+  "h": 1076
+ },
+ "oracle_hq": {
+  "file": "oracle_hq.jpg",
+  "src": "Oracle_Campus_in_Austin_2018.jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "amd": {
+  "file": "amd.jpg",
+  "src": "2485_Augustine_Drive_headquarters_in_Santa_Clara,_California.jpg",
+  "w": 1600,
+  "h": 1183
+ },
+ "lisasu": {
+  "file": "lisasu.jpg",
+  "src": "SXSW-2024-alih-OB7A0861-Lisa_Su_(cropped_2).jpg",
+  "w": 1600,
+  "h": 2136
+ },
+ "wsj_w": {
+  "file": null
+ },
+ "ft_w": {
+  "file": null
+ },
+ "bigshort": {
+  "file": null
+ },
+ "ebbers": {
+  "file": "ebbers.jpg",
+  "src": "Bernard_Ebbers_(cropped)(b).jpg",
+  "w": 308,
+  "h": 416
+ },
+ "claude": {
+  "file": null
+ },
+ "mag7": {
+  "file": "mag7.png",
+  "src": "10_Largest_Corporations_by_Market_Capitalization_SVG_Update.svg",
+  "w": 1600,
+  "h": 1200
+ },
+ "sp500": {
+  "file": null
+ },
+ "nasdaq_w": {
+  "file": "nasdaq_w.jpg",
+  "src": "Kelley_School_of_Business_IU_-_Nasdaq.jpg",
+  "w": 1600,
+  "h": 900
+ },
+ "sf": {
+  "file": "sf.jpg",
+  "src": "Zeppelin-ride-020100925-195_(5029394846).jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "gilluria": {
+  "file": null
+ },
+ "amazon_w": {
+  "file": "amazon_w.jpg",
+  "src": "Amazon_Tower_I_topped_out,_June_2015.jpg",
+  "w": 1600,
+  "h": 2400
+ },
+ "index_fund": {
+  "file": null
+ },
+ "pension": {
+  "file": "pension.jpg",
+  "src": "Assorted_United_States_coins.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "bond": {
+  "file": "bond.jpg",
+  "src": "Vereinigte_Ostindische_Compagnie_bond_-_Middelburg_-_Amsterdam_-_1622.jpg",
+  "w": 640,
+  "h": 528
+ },
+ "bubble": {
+  "file": null
+ },
+ "alt1": {
+  "file": "alt1.jpg",
+  "src": "File:Sam Altman speaking at TED (cropped).jpg",
+  "w": 1600,
+  "h": 1500
+ },
+ "alt2": {
+  "file": "alt2.jpg",
+  "src": "File:Sam Altman speaking at TED.jpg",
+  "w": 1600,
+  "h": 1929
+ },
+ "alt3": {
+  "file": "alt3.jpg",
+  "src": "File:Meeting with Masayoshi Son and Sam Altman (February 3, 2025).jpg",
+  "w": 1600,
+  "h": 1067
+ },
+ "alt4": {
+  "file": "alt4.png",
+  "src": "File:Charles Kantor French Sam Altman Le Point.png",
+  "w": 1600,
+  "h": 900
+ },
+ "cw1": {
+  "file": "cw1.jpg",
+  "src": "File:CoreWeave bond yields.jpg",
+  "w": 1600,
+  "h": 960
+ },
+ "cw2": {
+  "file": "cw2.jpg",
+  "src": "File:Principal cast of V for Vendetta.jpg",
+  "w": 1600,
+  "h": 1597
+ },
+ "burry1": {
+  "file": "burry1.jpg",
+  "src": "File:Hide at Pembrey Burrows - geograph.org.uk - 2070763.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "burry2": {
+  "file": "burry2.jpg",
+  "src": "File:Pillbox in Pembrey Forest - geograph.org.uk - 2220100.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "pets1": {
+  "file": "pets1.jpg",
+  "src": "File:Pets.com Sock Puppet (12935451763).jpg",
+  "w": 1600,
+  "h": 2400
+ },
+ "csco1": {
+  "file": "csco1.jpg",
+  "src": "File:Cisco Systems Headquarters (Building 10), Cisco San Jose Main Campus.jpg",
+  "w": 1600,
+  "h": 814
+ },
+ "csco2": {
+  "file": "csco2.jpg",
+  "src": "File:Cisco San Jose Main Campus (3).jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "csco3": {
+  "file": "csco3.jpg",
+  "src": "File:Cisco San Jose (36000457264).jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "dcb1": {
+  "file": "dcb1.jpg",
+  "src": "File:New York City (New York, USA), Manhattan, WTC Construction Site -- 2012 -- 6573.jpg",
+  "w": 1600,
+  "h": 2400
+ },
+ "dcb2": {
+  "file": "dcb2.jpg",
+  "src": "File:New York City (New York, USA), One World Trade Center -- 2012 -- 6566.jpg",
+  "w": 1600,
+  "h": 2560
+ },
+ "dcb3": {
+  "file": "dcb3.jpg",
+  "src": "File:Villingen-Schwenningen, Villingen, M\u00fcnsterbrunnen -- 2025 -- 8240.jpg",
+  "w": 1600,
+  "h": 2400
+ },
+ "tsq1": {
+  "file": "tsq1.jpg",
+  "src": "File:Nasdaq MarketSite (51494550508).jpg",
+  "w": 1600,
+  "h": 1600
+ },
+ "tsq2": {
+  "file": "tsq2.jpg",
+  "src": "File:NASA Mars Perseverance on Nasdaq MarketSite (NHQ202102180118).jpg",
+  "w": 1600,
+  "h": 1117
+ },
+ "tsq3": {
+  "file": "tsq3.jpg",
+  "src": "File:NASA Mars Perseverance on Nasdaq MarketSite (NHQ202102180119).jpg",
+  "w": 1600,
+  "h": 2340
+ },
+ "mitb1": {
+  "file": "mitb1.jpg",
+  "src": "File:Great dome of MIT, Feb 2021.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "mitb2": {
+  "file": "mitb2.jpg",
+  "src": "File:Great dome of MIT, Feb 2021 (2) (cropped).jpg",
+  "w": 1600,
+  "h": 916
+ },
+ "ws1": {
+  "file": "ws1.jpg",
+  "src": "File:Wall Street - New York Stock Exchange.jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "ws2": {
+  "file": "ws2.jpg",
+  "src": "File:Sign of the New York Stock Exchange, Broad Street.jpg",
+  "w": 1600,
+  "h": 1069
+ },
+ "ws3": {
+  "file": "ws3.jpg",
+  "src": "File:Wall Street and the New York Stock Exchange (7236994300).jpg",
+  "w": 1600,
+  "h": 1200
+ },
+ "skull1": {
+  "file": "skull1.jpg",
+  "src": "File:Nyamata Memorial Site 13.jpg",
+  "w": 1600,
+  "h": 1064
+ },
+ "skull2": {
+  "file": "skull2.jpg",
+  "src": "File:Human Skull.jpg",
+  "w": 1600,
+  "h": 2147
+ },
+ "skull3": {
+  "file": "skull3.png",
+  "src": "File:Crane4 Foramen magnum.png",
+  "w": 1600,
+  "h": 1817
+ },
+ "skull4": {
+  "file": "skull4.png",
+  "src": "File:Primate skull series blank.png",
+  "w": 1600,
+  "h": 1150
+ }
+}

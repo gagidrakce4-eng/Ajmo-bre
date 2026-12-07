@@ -1,0 +1,71 @@
+{
+ "sr": 24000,
+ "scenes": [
+  {
+   "file": "scene_000.flac",
+   "dur": 2.088,
+   "beats": [
+    {
+     "text": "Chapter one: The Money Machine.",
+     "start": 0.0,
+     "end": 1.888
+    }
+   ]
+  },
+  {
+   "file": "scene_001.flac",
+   "dur": 1.861,
+   "beats": [
+    {
+     "text": "Chapter two: The Crack.",
+     "start": 0.0,
+     "end": 1.661
+    }
+   ]
+  },
+  {
+   "file": "scene_002.flac",
+   "dur": 2.033,
+   "beats": [
+    {
+     "text": "Chapter three: The Dominoes.",
+     "start": 0.0,
+     "end": 1.833
+    }
+   ]
+  },
+  {
+   "file": "scene_003.flac",
+   "dur": 2.886,
+   "beats": [
+    {
+     "text": "Chapter four: The Ghost of Two Thousand.",
+     "start": 0.0,
+     "end": 2.686
+    }
+   ]
+  },
+  {
+   "file": "scene_004.flac",
+   "dur": 1.962,
+   "beats": [
+    {
+     "text": "Chapter five: The Twist.",
+     "start": 0.0,
+     "end": 1.762
+    }
+   ]
+  },
+  {
+   "file": "scene_005.flac",
+   "dur": 2.459,
+   "beats": [
+    {
+     "text": "Chapter six: What Comes Next.",
+     "start": 0.0,
+     "end": 2.259
+    }
+   ]
+  }
+ ]
+}

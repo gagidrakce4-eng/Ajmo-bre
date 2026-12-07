@@ -1,0 +1,8 @@
+{
+ "device": "cuda",
+ "gpu": "NVIDIA RTX A500 Laptop GPU",
+ "workers": 1,
+ "audio_min": 9.16,
+ "seconds": 5941,
+ "rtf": 10.81
+}

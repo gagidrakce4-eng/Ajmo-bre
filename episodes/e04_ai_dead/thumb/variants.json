@@ -1,0 +1,63 @@
+[
+ {
+  "bg": "img/thumb/ai_dead_bg.jpg",
+  "bgBlur": 0,
+  "bgTint": "rgba(0,0,0,0)",
+  "chart": true,
+  "person": "img/thumb/altman_cut.png",
+  "personH": 745,
+  "circle": "img/thumb/openai_circle.png",
+  "circlePos": "50% 50%",
+  "circleD": 330,
+  "rim": "rgba(255,60,40,0.85)",
+  "lines": [
+   {
+    "t": "AI is"
+   },
+   {
+    "t": "DEAD?",
+    "box": true
+   }
+  ],
+  "size": 150
+ },
+ {
+  "bg": "img/thumb/ai_dead_bg.jpg",
+  "bgBlur": 0,
+  "bgTint": "rgba(0,0,0,0)",
+  "chart": true,
+  "person": "img/thumb/altman_cut.png",
+  "personH": 745,
+  "rim": "rgba(255,60,40,0.9)",
+  "lines": [
+   {
+    "t": "RIP AI?",
+    "box": true
+   }
+  ],
+  "size": 170,
+  "circle": "img/thumb/openai_circle.png",
+  "circleD": 300
+ },
+ {
+  "bg": "img/e04/ws1.jpg",
+  "bgBlur": 12,
+  "chart": true,
+  "person": "img/thumb/altman_cut.png",
+  "personH": 640,
+  "rim": "rgba(255,60,40,0.9)",
+  "circle": "img/thumb/oracle_circle.png",
+  "circlePos": "50% 50%",
+  "circleD": 300,
+  "lines": [
+   {
+    "t": "AI is over?"
+   },
+   {
+    "t": "-20%",
+    "box": true
+   }
+  ],
+  "size": 130
+ }
+]

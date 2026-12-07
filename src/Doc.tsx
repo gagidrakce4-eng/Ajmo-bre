@@ -461,7 +461,7 @@ const ChartShot: React.FC<{s: Shot}> = ({s}) => {
       <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={D.red} stopOpacity={0.35} /><stop offset="1" stopColor={D.red} stopOpacity={0} /></linearGradient>
         <filter id="lg"><feGaussianBlur stdDeviation="7" /></filter></defs>
       {ticks.map((v) => <g key={v}><line x1={X0} x2={X1} y1={py(v)} y2={py(v)} stroke="rgba(255,255,255,0.08)" strokeWidth={2} />
-        <text x={X0 - 18} y={py(v) + 9} textAnchor="end" fontFamily="Montserrat" fontWeight={700} fontSize={26} fill="rgba(244,245,242,0.5)">${v / 1000}K</text></g>)}
+        <text x={X0 - 18} y={py(v) + 9} textAnchor="end" fontFamily="Montserrat" fontWeight={700} fontSize={26} fill="rgba(244,245,242,0.5)">{s.tick === 'usd' ? `$${v}` : s.tick === 'k' ? `${(v / 1000).toLocaleString('en-US')}K` : `$${v / 1000}K`}</text></g>)}
       {(s.xt as [number, string][] | undefined)?.map(([i, t]) => <text key={t} x={px(i)} y={Y1 + 46} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={24} fill="rgba(244,245,242,0.5)">{t}</text>)}
       {pts.length > 1 && <path d={`${d} L${tip[0]},${Y1} L${X0},${Y1} Z`} fill="url(#ar)" />}
       {pts.length > 1 && <path d={d} fill="none" stroke={D.red} strokeWidth={14} opacity={0.45} filter="url(#lg)" />}

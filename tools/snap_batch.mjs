@@ -18,6 +18,8 @@ for (const key of Object.keys(byUrl)) {
   await page.setViewport({width: W, height: 1400, deviceScaleFactor: 2});
   try { await page.goto(url, {waitUntil: 'networkidle2', timeout: 60000}); } catch (e) { console.log('LOAD?', url, e.message); }
   await page.evaluate(() => document.querySelectorAll('header, .vector-header-container, #mw-head, .mw-cookiewarning-container, [class*=cookie], [id*=cookie], [class*=consent], [id*=consent], .vector-sticky-header, sup.reference, sup.noprint, [class*=banner], [class*=Banner], [class*=popup], [class*=modal], [class*=newsletter]').forEach((e) => e.remove()));
+  // iskačući prozori/zatamnjenja (npr. CNBC ponuda): ukloni fiksne slojeve i vrati skrol/filter
+  await page.evaluate(() => { for (const e of document.querySelectorAll('body *')) { const s = getComputedStyle(e); if ((s.position === 'fixed' || s.position === 'sticky') && e.offsetHeight > 40) e.remove(); } for (const e of [document.documentElement, document.body]) { e.style.overflow = 'visible'; e.style.filter = 'none'; } });
   for (const it of byUrl[key]) {
     console.log('..', it.id, new Date().toISOString().slice(11,19));
     let res; try { res = await page.evaluate((phrase) => {

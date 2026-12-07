@@ -1,0 +1,966 @@
+{
+ "sr": 24000,
+ "scenes": [
+  {
+   "file": "scene_000.flac",
+   "dur": 9.452,
+   "beats": [
+    {
+     "text": "AI is officially dead.",
+     "start": 0.0,
+     "end": 1.768
+    },
+    {
+     "text": "For three years, artificial intelligence was the biggest money machine on Earth.",
+     "start": 2.318,
+     "end": 6.731
+    },
+    {
+     "text": "But last week, the machine stopped.",
+     "start": 7.281,
+     "end": 9.252
+    }
+   ]
+  },
+  {
+   "file": "scene_001.flac",
+   "dur": 14.181,
+   "beats": [
+    {
+     "text": "OpenAI, the company behind ChatGPT, ended November at about fifty billion dollars a year.",
+     "start": 0.0,
+     "end": 6.125
+    },
+    {
+     "text": "According to The Wall Street Journal, that is almost twenty percent below its own target.",
+     "start": 6.675,
+     "end": 10.939
+    },
+    {
+     "text": "Worse, it hasn't grown since September.",
+     "start": 11.489,
+     "end": 13.981
+    }
+   ]
+  },
+  {
+   "file": "scene_002.flac",
+   "dur": 14.041,
+   "beats": [
+    {
+     "text": "After that report, Nvidia fell almost eight percent.",
+     "start": 0.0,
+     "end": 2.738
+    },
+    {
+     "text": "The Nasdaq dropped more than two percent.",
+     "start": 2.938,
+     "end": 5.152
+    },
+    {
+     "text": "Oracle crashed to its lowest point of the year.",
+     "start": 5.702,
+     "end": 8.026
+    },
+    {
+     "text": "Why Oracle? Because it's counting on OpenAI to pay a three hundred billion dollar contract.",
+     "start": 8.575,
+     "end": 13.841
+    }
+   ]
+  },
+  {
+   "file": "scene_003.flac",
+   "dur": 9.515,
+   "beats": [
+    {
+     "text": "So is the AI boom really dead?",
+     "start": 0.0,
+     "end": 2.09
+    },
+    {
+     "text": "Or is this exactly what happened right before the internet took over the world?",
+     "start": 3.04,
+     "end": 7.364
+    },
+    {
+     "text": "Let's find out.",
+     "start": 8.314,
+     "end": 9.315
+    }
+   ]
+  },
+  {
+   "file": "scene_004.flac",
+   "dur": 16.337,
+   "beats": [
+    {
+     "text": "To understand how far this could fall, you have to see how high it climbed.",
+     "start": 0.0,
+     "end": 4.009
+    },
+    {
+     "text": "In November twenty twenty-two, a small lab in San Francisco released a chatbot called ChatGPT.",
+     "start": 4.559,
+     "end": 10.653
+    },
+    {
+     "text": "It reached a hundred million users in about two months, faster than any app before it.",
+     "start": 11.203,
+     "end": 16.137
+    }
+   ]
+  },
+  {
+   "file": "scene_005.flac",
+   "dur": 9.56,
+   "beats": [
+    {
+     "text": "Today, OpenAI says more than one point two billion people use it every week.",
+     "start": 0.0,
+     "end": 4.651
+    },
+    {
+     "text": "But users were never the real story.",
+     "start": 5.201,
+     "end": 7.195
+    },
+    {
+     "text": "The real story was the money.",
+     "start": 7.395,
+     "end": 9.36
+    }
+   ]
+  },
+  {
+   "file": "scene_006.flac",
+   "dur": 12.783,
+   "beats": [
+    {
+     "text": "Nvidia, the company that makes the chips AI runs on, became one of the most valuable companies in history.",
+     "start": 0.0,
+     "end": 5.168
+    },
+    {
+     "text": "OpenAI itself is now trying to raise money at a valuation of more than a trillion dollars, without ever turning a profit.",
+     "start": 5.718,
+     "end": 12.583
+    }
+   ]
+  },
+  {
+   "file": "scene_007.flac",
+   "dur": 12.785,
+   "beats": [
+    {
+     "text": "So OpenAI went shopping.",
+     "start": 0.0,
+     "end": 1.881
+    },
+    {
+     "text": "According to the Financial Times, by late twenty twenty-five it had signed around one trillion dollars in deals for computing power.",
+     "start": 2.431,
+     "end": 9.429
+    },
+    {
+     "text": "Oracle alone signed up for three hundred billion.",
+     "start": 9.979,
+     "end": 12.585
+    }
+   ]
+  },
+  {
+   "file": "scene_008.flac",
+   "dur": 17.048,
+   "beats": [
+    {
+     "text": "In January twenty twenty-five, Sam Altman stood in the White House, next to the President, Oracle's Larry Ellison, plus SoftBank's Masayoshi Son.",
+     "start": 0.0,
+     "end": 9.261
+    },
+    {
+     "text": "They announced Stargate, a plan to spend up to five hundred billion dollars on AI data centers in America.",
+     "start": 9.811,
+     "end": 16.848
+    }
+   ]
+  },
+  {
+   "file": "scene_009.flac",
+   "dur": 12.618,
+   "beats": [
+    {
+     "text": "But here is the strange part.",
+     "start": 0.0,
+     "end": 1.363
+    },
+    {
+     "text": "Nvidia agreed to invest up to a hundred billion dollars in OpenAI.",
+     "start": 1.913,
+     "end": 5.844
+    },
+    {
+     "text": "OpenAI uses that money to build data centers.",
+     "start": 6.394,
+     "end": 9.322
+    },
+    {
+     "text": "Those data centers are filled with Nvidia chips.",
+     "start": 9.872,
+     "end": 12.418
+    }
+   ]
+  },
+  {
+   "file": "scene_010.flac",
+   "dur": 12.3,
+   "beats": [
+    {
+     "text": "Critics call it a circle.",
+     "start": 0.0,
+     "end": 1.349
+    },
+    {
+     "text": "The same dollars go around, so every company in the loop gets to report them as growth.",
+     "start": 1.549,
+     "end": 5.961
+    },
+    {
+     "text": "One analyst, Gil Luria, said OpenAI was in no position to make any of these commitments.",
+     "start": 6.511,
+     "end": 12.1
+    }
+   ]
+  },
+  {
+   "file": "scene_011.flac",
+   "dur": 16.594,
+   "beats": [
+    {
+     "text": "Even Sam Altman saw it.",
+     "start": 0.0,
+     "end": 1.373
+    },
+    {
+     "text": "In August twenty twenty-five, he told reporters that, in his opinion, investors as a whole were overexcited about AI.",
+     "start": 1.923,
+     "end": 8.393
+    },
+    {
+     "text": "That same month, a study from MIT found that ninety-five percent of companies testing generative AI were getting zero return.",
+     "start": 8.943,
+     "end": 16.394
+    }
+   ]
+  },
+  {
+   "file": "scene_012.flac",
+   "dur": 12.285,
+   "beats": [
+    {
+     "text": "As long as the circle keeps spinning, everybody wins.",
+     "start": 0.0,
+     "end": 3.008
+    },
+    {
+     "text": "But every circle needs someone in the middle who actually pays.",
+     "start": 3.558,
+     "end": 6.866
+    },
+    {
+     "text": "That someone is OpenAI. So what happens when OpenAI stops growing?",
+     "start": 7.416,
+     "end": 12.085
+    }
+   ]
+  },
+  {
+   "file": "scene_013.flac",
+   "dur": 9.574,
+   "beats": [
+    {
+     "text": "On the evening of December third, The Wall Street Journal published the report nobody on Wall Street wanted to read.",
+     "start": 0.0,
+     "end": 6.748
+    },
+    {
+     "text": "OpenAI's revenue had stopped growing.",
+     "start": 7.298,
+     "end": 9.374
+    }
+   ]
+  },
+  {
+   "file": "scene_014.flac",
+   "dur": 10.769,
+   "beats": [
+    {
+     "text": "At the end of September, it was running at about fifty billion dollars a year.",
+     "start": 0.0,
+     "end": 3.776
+    },
+    {
+     "text": "Two months later, it was still at fifty billion.",
+     "start": 4.326,
+     "end": 6.493
+    },
+    {
+     "text": "OpenAI's own plan said it should be almost twenty percent higher.",
+     "start": 7.043,
+     "end": 10.569
+    }
+   ]
+  },
+  {
+   "file": "scene_015.flac",
+   "dur": 11.854,
+   "beats": [
+    {
+     "text": "According to the Journal, a big reason was the weak reception of its newest model, GPT six point two.",
+     "start": 0.0,
+     "end": 6.63
+    },
+    {
+     "text": "This time, the new model didn't bring in the new customers OpenAI expected.",
+     "start": 7.18,
+     "end": 11.654
+    }
+   ]
+  },
+  {
+   "file": "scene_016.flac",
+   "dur": 11.561,
+   "beats": [
+    {
+     "text": "At the same time, the Financial Times reported that OpenAI cut its new fundraising goal to twenty billion dollars, at a lower valuation.",
+     "start": 0.0,
+     "end": 7.838
+    },
+    {
+     "text": "Even that round, the paper says, has been hard to fill.",
+     "start": 8.388,
+     "end": 11.361
+    }
+   ]
+  },
+  {
+   "file": "scene_017.flac",
+   "dur": 16.438,
+   "beats": [
+    {
+     "text": "Meanwhile, the bills keep coming.",
+     "start": 0.0,
+     "end": 1.766
+    },
+    {
+     "text": "Bloomberg has reported that OpenAI could burn through around forty-five billion dollars this year.",
+     "start": 2.316,
+     "end": 7.683
+    },
+    {
+     "text": "A company bringing in about fifty billion a year, burning tens of billions on top of that, while promising to pay for a trillion dollars of computers.",
+     "start": 8.233,
+     "end": 16.238
+    }
+   ]
+  },
+  {
+   "file": "scene_018.flac",
+   "dur": 6.009,
+   "beats": [
+    {
+     "text": "On its own, that would be OpenAI's problem.",
+     "start": 0.0,
+     "end": 3.021
+    },
+    {
+     "text": "But OpenAI is not alone in the circle.",
+     "start": 3.571,
+     "end": 5.809
+    }
+   ]
+  },
+  {
+   "file": "scene_019.flac",
+   "dur": 11.224,
+   "beats": [
+    {
+     "text": "On Friday morning, the selling started.",
+     "start": 0.0,
+     "end": 1.929
+    },
+    {
+     "text": "Nvidia fell almost eight percent, one of its worst days of the year.",
+     "start": 2.479,
+     "end": 5.997
+    },
+    {
+     "text": "That same day, a report said Nvidia would miss the deadline for its quarterly filing.",
+     "start": 6.547,
+     "end": 11.024
+    }
+   ]
+  },
+  {
+   "file": "scene_020.flac",
+   "dur": 9.236,
+   "beats": [
+    {
+     "text": "The Nasdaq closed down almost two and a half percent.",
+     "start": 0.0,
+     "end": 2.911
+    },
+    {
+     "text": "CoreWeave, a company that rents out AI chips, lost around twelve percent in a single day.",
+     "start": 3.461,
+     "end": 9.036
+    }
+   ]
+  },
+  {
+   "file": "scene_021.flac",
+   "dur": 10.549,
+   "beats": [
+    {
+     "text": "But the company everyone was watching was Oracle.",
+     "start": 0.0,
+     "end": 2.592
+    },
+    {
+     "text": "Its shares fell sharply, to a new low for the year.",
+     "start": 3.143,
+     "end": 6.208
+    },
+    {
+     "text": "Since January, Oracle has lost almost half of its value.",
+     "start": 6.758,
+     "end": 10.349
+    }
+   ]
+  },
+  {
+   "file": "scene_022.flac",
+   "dur": 13.155,
+   "beats": [
+    {
+     "text": "Why Oracle? Because Oracle borrowed to build for OpenAI.",
+     "start": 0.0,
+     "end": 3.991
+    },
+    {
+     "text": "Its debt has more than doubled, to around one hundred and sixty-nine billion dollars.",
+     "start": 4.541,
+     "end": 9.22
+    },
+    {
+     "text": "The cost of insuring that debt against default hit a record.",
+     "start": 9.77,
+     "end": 12.955
+    }
+   ]
+  },
+  {
+   "file": "scene_023.flac",
+   "dur": 9.615,
+   "beats": [
+    {
+     "text": "Then came a name that makes Wall Street nervous.",
+     "start": 0.0,
+     "end": 2.721
+    },
+    {
+     "text": "Michael Burry, the investor who predicted the two thousand eight housing crash.",
+     "start": 3.271,
+     "end": 7.113
+    },
+    {
+     "text": "The man from The Big Short.",
+     "start": 7.313,
+     "end": 9.415
+    }
+   ]
+  },
+  {
+   "file": "scene_024.flac",
+   "dur": 14.266,
+   "beats": [
+    {
+     "text": "Burry said Oracle is an icon of a company.",
+     "start": 0.0,
+     "end": 2.368
+    },
+    {
+     "text": "But the turn it has taken, he said, makes him think it could be the WorldCom of this cycle, in a few years.",
+     "start": 2.918,
+     "end": 8.385
+    },
+    {
+     "text": "He was clear that he is not accusing Oracle of fraud.",
+     "start": 8.935,
+     "end": 12.064
+    },
+    {
+     "text": "His warning is about the money.",
+     "start": 12.264,
+     "end": 14.066
+    }
+   ]
+  },
+  {
+   "file": "scene_025.flac",
+   "dur": 21.267,
+   "beats": [
+    {
+     "text": "WorldCom was a telecom giant that collapsed in two thousand two, right after the dot com boom.",
+     "start": 0.0,
+     "end": 5.368
+    },
+    {
+     "text": "Oracle isn't the only one borrowing either.",
+     "start": 5.918,
+     "end": 7.976
+    },
+    {
+     "text": "According to Reuters, five tech giants issued around two hundred and twenty billion dollars of bonds in a single year.",
+     "start": 8.526,
+     "end": 14.706
+    },
+    {
+     "text": "Alphabet, Amazon, Meta, Microsoft, plus Oracle.",
+     "start": 15.256,
+     "end": 18.716
+    },
+    {
+     "text": "All of it to build data centers.",
+     "start": 18.916,
+     "end": 21.067
+    }
+   ]
+  },
+  {
+   "file": "scene_026.flac",
+   "dur": 9.922,
+   "beats": [
+    {
+     "text": "If the AI money stops, the people holding that debt are not just billionaires.",
+     "start": 0.0,
+     "end": 4.272
+    },
+    {
+     "text": "Bonds like these sit inside pension funds, insurance companies, even retirement accounts.",
+     "start": 4.822,
+     "end": 9.722
+    }
+   ]
+  },
+  {
+   "file": "scene_027.flac",
+   "dur": 8.21,
+   "beats": [
+    {
+     "text": "Huge debt, endless hype, a few giant companies holding up the whole market.",
+     "start": 0.0,
+     "end": 4.559
+    },
+    {
+     "text": "If this sounds familiar, it's because we have seen it before.",
+     "start": 5.109,
+     "end": 8.011
+    }
+   ]
+  },
+  {
+   "file": "scene_028.flac",
+   "dur": 14.901,
+   "beats": [
+    {
+     "text": "It's March of the year two thousand.",
+     "start": 0.0,
+     "end": 2.198
+    },
+    {
+     "text": "The internet was going to change everything, so the company building it, Cisco, became a superstar.",
+     "start": 2.748,
+     "end": 8.068
+    },
+    {
+     "text": "For a few days, Cisco was the most valuable company on Earth, worth more than five hundred and fifty billion dollars.",
+     "start": 8.618,
+     "end": 14.701
+    }
+   ]
+  },
+  {
+   "file": "scene_029.flac",
+   "dur": 9.3,
+   "beats": [
+    {
+     "text": "So what happened next?",
+     "start": 0.0,
+     "end": 1.202
+    },
+    {
+     "text": "Two and a half years later, its stock had lost almost ninety percent.",
+     "start": 1.752,
+     "end": 5.451
+    },
+    {
+     "text": "It took Cisco twenty-five years to get back to that peak.",
+     "start": 6.001,
+     "end": 9.1
+    }
+   ]
+  },
+  {
+   "file": "scene_030.flac",
+   "dur": 9.102,
+   "beats": [
+    {
+     "text": "Pets dot com went public in February two thousand.",
+     "start": 0.0,
+     "end": 2.755
+    },
+    {
+     "text": "Its sock puppet mascot had starred in a Super Bowl ad.",
+     "start": 3.305,
+     "end": 6.482
+    },
+    {
+     "text": "By November, the company was gone.",
+     "start": 7.032,
+     "end": 8.902
+    }
+   ]
+  },
+  {
+   "file": "scene_031.flac",
+   "dur": 9.187,
+   "beats": [
+    {
+     "text": "Even Amazon wasn't safe.",
+     "start": 0.0,
+     "end": 1.577
+    },
+    {
+     "text": "Its stock fell from more than a hundred dollars a share to around six.",
+     "start": 2.127,
+     "end": 5.977
+    },
+    {
+     "text": "It lost more than ninety percent of its value.",
+     "start": 6.527,
+     "end": 8.987
+    }
+   ]
+  },
+  {
+   "file": "scene_032.flac",
+   "dur": 9.468,
+   "beats": [
+    {
+     "text": "But here is what most people forget.",
+     "start": 0.0,
+     "end": 2.217
+    },
+    {
+     "text": "The internet didn't die.",
+     "start": 2.767,
+     "end": 4.085
+    },
+    {
+     "text": "The bubble popped, the money vanished, yet the internet went on to take over the world.",
+     "start": 4.635,
+     "end": 9.268
+    }
+   ]
+  },
+  {
+   "file": "scene_033.flac",
+   "dur": 12.575,
+   "beats": [
+    {
+     "text": "The people who lost everything weren't wrong about the technology.",
+     "start": 0.0,
+     "end": 3.679
+    },
+    {
+     "text": "They were wrong about who would win.",
+     "start": 4.229,
+     "end": 6.025
+    },
+    {
+     "text": "So is AI the internet in two thousand?",
+     "start": 6.575,
+     "end": 9.292
+    },
+    {
+     "text": "To answer that, look at where the money is going right now.",
+     "start": 9.492,
+     "end": 12.375
+    }
+   ]
+  },
+  {
+   "file": "scene_034.flac",
+   "dur": 11.041,
+   "beats": [
+    {
+     "text": "While OpenAI stalled, another AI company did the opposite.",
+     "start": 0.0,
+     "end": 3.72
+    },
+    {
+     "text": "Anthropic, the maker of Claude, told investors its revenue was running at around sixty-five billion dollars a year by July.",
+     "start": 4.27,
+     "end": 10.841
+    }
+   ]
+  },
+  {
+   "file": "scene_035.flac",
+   "dur": 13.343,
+   "beats": [
+    {
+     "text": "By October, according to its IPO filing, it had passed eighty billion.",
+     "start": 0.0,
+     "end": 3.785
+    },
+    {
+     "text": "Last month, it went public at around one and a half trillion dollars.",
+     "start": 4.335,
+     "end": 8.176
+    },
+    {
+     "text": "A run rate is a projection, not money in the bank.",
+     "start": 8.726,
+     "end": 11.695
+    },
+    {
+     "text": "But the direction is clear.",
+     "start": 11.895,
+     "end": 13.143
+    }
+   ]
+  },
+  {
+   "file": "scene_036.flac",
+   "dur": 8.396,
+   "beats": [
+    {
+     "text": "ChatGPT, meanwhile, just passed one hundred million paid subscriptions.",
+     "start": 0.0,
+     "end": 4.392
+    },
+    {
+     "text": "People are not leaving AI.",
+     "start": 4.942,
+     "end": 6.514
+    },
+    {
+     "text": "They are paying for it.",
+     "start": 7.064,
+     "end": 8.196
+    }
+   ]
+  },
+  {
+   "file": "scene_037.flac",
+   "dur": 9.508,
+   "beats": [
+    {
+     "text": "So the technology isn't dying.",
+     "start": 0.0,
+     "end": 1.83
+    },
+    {
+     "text": "Something else is happening. The money is choosing.",
+     "start": 2.38,
+     "end": 5.317
+    },
+    {
+     "text": "On Wall Street, the new phrase is deflating, not bursting.",
+     "start": 5.867,
+     "end": 9.308
+    }
+   ]
+  },
+  {
+   "file": "scene_038.flac",
+   "dur": 16.727,
+   "beats": [
+    {
+     "text": "That is exactly what happened in two thousand.",
+     "start": 0.0,
+     "end": 2.688
+    },
+    {
+     "text": "The technology survived, but the weakest bets did not.",
+     "start": 3.238,
+     "end": 6.512
+    },
+    {
+     "text": "The question is which AI companies become this cycle's Amazon, and which become its Pets dot com.",
+     "start": 7.062,
+     "end": 13.494
+    },
+    {
+     "text": "The next few weeks could start to decide that.",
+     "start": 14.044,
+     "end": 16.527
+    }
+   ]
+  },
+  {
+   "file": "scene_039.flac",
+   "dur": 14.047,
+   "beats": [
+    {
+     "text": "So what happens next? Three dates matter.",
+     "start": 0.0,
+     "end": 2.818
+    },
+    {
+     "text": "On December ninth, Broadcom reports its results.",
+     "start": 3.368,
+     "end": 6.119
+    },
+    {
+     "text": "Broadcom builds custom AI chips, including for OpenAI.",
+     "start": 6.669,
+     "end": 10.602
+    },
+    {
+     "text": "If its numbers slip, the selling could spread.",
+     "start": 11.152,
+     "end": 13.847
+    }
+   ]
+  },
+  {
+   "file": "scene_040.flac",
+   "dur": 8.821,
+   "beats": [
+    {
+     "text": "Around the middle of December, Oracle reports.",
+     "start": 0.0,
+     "end": 2.606
+    },
+    {
+     "text": "Every analyst will be looking at one thing: how much of its future depends on OpenAI paying its bills.",
+     "start": 3.156,
+     "end": 8.621
+    }
+   ]
+  },
+  {
+   "file": "scene_041.flac",
+   "dur": 6.429,
+   "beats": [
+    {
+     "text": "The Federal Reserve also meets this month.",
+     "start": 0.0,
+     "end": 1.974
+    },
+    {
+     "text": "Higher interest rates would make all that borrowing even more expensive.",
+     "start": 2.524,
+     "end": 6.229
+    }
+   ]
+  },
+  {
+   "file": "scene_042.flac",
+   "dur": 11.682,
+   "beats": [
+    {
+     "text": "After that comes the biggest test of all.",
+     "start": 0.0,
+     "end": 2.13
+    },
+    {
+     "text": "OpenAI is reportedly preparing to go public in twenty twenty-seven.",
+     "start": 2.68,
+     "end": 6.874
+    },
+    {
+     "text": "But if its growth doesn't come back, who buys the shares at a trillion dollars?",
+     "start": 7.424,
+     "end": 11.482
+    }
+   ]
+  },
+  {
+   "file": "scene_043.flac",
+   "dur": 16.082,
+   "beats": [
+    {
+     "text": "But why should you care, if you don't own a single AI stock?",
+     "start": 0.0,
+     "end": 3.087
+    },
+    {
+     "text": "If you own an index fund or a retirement account, this matters to you too.",
+     "start": 3.637,
+     "end": 8.047
+    },
+    {
+     "text": "A handful of tech giants now make up a huge share of the entire stock market.",
+     "start": 8.597,
+     "end": 12.844
+    },
+    {
+     "text": "When they fall, almost everyone feels it.",
+     "start": 13.394,
+     "end": 15.882
+    }
+   ]
+  },
+  {
+   "file": "scene_044.flac",
+   "dur": 13.943,
+   "beats": [
+    {
+     "text": "So, is AI officially dead?",
+     "start": 0.0,
+     "end": 2.253
+    },
+    {
+     "text": "Not even close, because AI is used more than ever.",
+     "start": 3.203,
+     "end": 7.056
+    },
+    {
+     "text": "What may be dying is the idea that every company with AI in its name deserves to be worth a trillion dollars.",
+     "start": 7.606,
+     "end": 13.743
+    }
+   ]
+  },
+  {
+   "file": "scene_045.flac",
+   "dur": 11.808,
+   "beats": [
+    {
+     "text": "In two thousand, the internet survived the crash.",
+     "start": 0.0,
+     "end": 2.683
+    },
+    {
+     "text": "The question is who survives this one.",
+     "start": 3.233,
+     "end": 5.405
+    },
+    {
+     "text": "Tell me in the comments.",
+     "start": 5.955,
+     "end": 7.378
+    },
+    {
+     "text": "Is OpenAI the next Amazon, or the next Pets dot com?",
+     "start": 7.578,
+     "end": 11.608
+    }
+   ]
+  }
+ ]
+}
