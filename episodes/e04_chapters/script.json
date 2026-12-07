@@ -1,0 +1,29 @@
+{
+ "title": "e04 chapter announcements",
+ "scenes": [
+  {
+   "say": "Chapter one: The Money Machine.",
+   "robot": false
+  },
+  {
+   "say": "Chapter two: The Crack.",
+   "robot": false
+  },
+  {
+   "say": "Chapter three: The Dominoes.",
+   "robot": false
+  },
+  {
+   "say": "Chapter four: The Ghost of Two Thousand.",
+   "robot": false
+  },
+  {
+   "say": "Chapter five: The Twist.",
+   "robot": false
+  },
+  {
+   "say": "Chapter six: What Comes Next.",
+   "robot": false
+  }
+ ]
+}

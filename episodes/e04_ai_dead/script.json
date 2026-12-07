@@ -1,0 +1,189 @@
+{
+ "title": "AI Is Officially DEAD!",
+ "scenes": [
+  {
+   "say": "AI is officially dead. | For three years, artificial intelligence was the biggest money machine on Earth. | But last week, the machine stopped.",
+   "robot": false
+  },
+  {
+   "say": "OpenAI, the company behind ChatGPT, ended November at about fifty billion dollars a year. | According to The Wall Street Journal, that is almost twenty percent below its own target. | Worse, it hasn't grown since September.",
+   "robot": false
+  },
+  {
+   "say": "After that report, Nvidia fell almost eight percent. The Nasdaq dropped more than two percent. | Oracle crashed to its lowest point of the year. | Why Oracle? Because it's counting on OpenAI to pay a three hundred billion dollar contract.",
+   "robot": false
+  },
+  {
+   "say": "So is the AI boom really dead? || Or is this exactly what happened right before the internet took over the world? || Let's find out.",
+   "robot": false
+  },
+  {
+   "say": "To understand how far this could fall, you have to see how high it climbed. | In November twenty twenty-two, a small lab in San Francisco released a chatbot called ChatGPT. | It reached a hundred million users in about two months, faster than any app before it.",
+   "robot": false
+  },
+  {
+   "say": "Today, OpenAI says more than one point two billion people use it every week. | But users were never the real story. The real story was the money.",
+   "robot": false
+  },
+  {
+   "say": "Nvidia, the company that makes the chips AI runs on, became one of the most valuable companies in history. | OpenAI itself is now trying to raise money at a valuation of more than a trillion dollars, without ever turning a profit.",
+   "robot": false
+  },
+  {
+   "say": "So OpenAI went shopping. | According to the Financial Times, by late twenty twenty-five it had signed around one trillion dollars in deals for computing power. | Oracle alone signed up for three hundred billion.",
+   "robot": false
+  },
+  {
+   "say": "In January twenty twenty-five, Sam Altman stood in the White House, next to the President, Oracle's Larry Ellison, plus SoftBank's Masayoshi Son. | They announced Stargate, a plan to spend up to five hundred billion dollars on AI data centers in America.",
+   "robot": false
+  },
+  {
+   "say": "But here is the strange part. | Nvidia agreed to invest up to a hundred billion dollars in OpenAI. | OpenAI uses that money to build data centers. | Those data centers are filled with Nvidia chips.",
+   "robot": false
+  },
+  {
+   "say": "Critics call it a circle. The same dollars go around, so every company in the loop gets to report them as growth. | One analyst, Gil Luria, said OpenAI was in no position to make any of these commitments.",
+   "robot": false
+  },
+  {
+   "say": "Even Sam Altman saw it. | In August twenty twenty-five, he told reporters that, in his opinion, investors as a whole were overexcited about AI. | That same month, a study from MIT found that ninety-five percent of companies testing generative AI were getting zero return.",
+   "robot": false
+  },
+  {
+   "say": "As long as the circle keeps spinning, everybody wins. | But every circle needs someone in the middle who actually pays. | That someone is OpenAI. So what happens when OpenAI stops growing?",
+   "robot": false
+  },
+  {
+   "say": "On the evening of December third, The Wall Street Journal published the report nobody on Wall Street wanted to read. | OpenAI's revenue had stopped growing.",
+   "robot": false
+  },
+  {
+   "say": "At the end of September, it was running at about fifty billion dollars a year. | Two months later, it was still at fifty billion. | OpenAI's own plan said it should be almost twenty percent higher.",
+   "robot": false
+  },
+  {
+   "say": "According to the Journal, a big reason was the weak reception of its newest model, GPT six point two. | This time, the new model didn't bring in the new customers OpenAI expected.",
+   "robot": false
+  },
+  {
+   "say": "At the same time, the Financial Times reported that OpenAI cut its new fundraising goal to twenty billion dollars, at a lower valuation. | Even that round, the paper says, has been hard to fill.",
+   "robot": false
+  },
+  {
+   "say": "Meanwhile, the bills keep coming. | Bloomberg has reported that OpenAI could burn through around forty-five billion dollars this year. | A company bringing in about fifty billion a year, burning tens of billions on top of that, while promising to pay for a trillion dollars of computers.",
+   "robot": false
+  },
+  {
+   "say": "On its own, that would be OpenAI's problem. | But OpenAI is not alone in the circle.",
+   "robot": false
+  },
+  {
+   "say": "On Friday morning, the selling started. | Nvidia fell almost eight percent, one of its worst days of the year. | That same day, a report said Nvidia would miss the deadline for its quarterly filing.",
+   "robot": false
+  },
+  {
+   "say": "The Nasdaq closed down almost two and a half percent. | CoreWeave, a company that rents out AI chips, lost around twelve percent in a single day.",
+   "robot": false
+  },
+  {
+   "say": "But the company everyone was watching was Oracle. | Its shares fell sharply, to a new low for the year. | Since January, Oracle has lost almost half of its value.",
+   "robot": false
+  },
+  {
+   "say": "Why Oracle? Because Oracle borrowed to build for OpenAI. | Its debt has more than doubled, to around one hundred and sixty-nine billion dollars. | The cost of insuring that debt against default hit a record.",
+   "robot": false
+  },
+  {
+   "say": "Then came a name that makes Wall Street nervous. | Michael Burry, the investor who predicted the two thousand eight housing crash. The man from The Big Short.",
+   "robot": false
+  },
+  {
+   "say": "Burry said Oracle is an icon of a company. | But the turn it has taken, he said, makes him think it could be the WorldCom of this cycle, in a few years. | He was clear that he is not accusing Oracle of fraud. His warning is about the money.",
+   "robot": false
+  },
+  {
+   "say": "WorldCom was a telecom giant that collapsed in two thousand two, right after the dot com boom. | Oracle isn't the only one borrowing either. | According to Reuters, five tech giants issued around two hundred and twenty billion dollars of bonds in a single year. | Alphabet, Amazon, Meta, Microsoft, plus Oracle. All of it to build data centers.",
+   "robot": false
+  },
+  {
+   "say": "If the AI money stops, the people holding that debt are not just billionaires. | Bonds like these sit inside pension funds, insurance companies, even retirement accounts.",
+   "robot": false
+  },
+  {
+   "say": "Huge debt, endless hype, a few giant companies holding up the whole market. | If this sounds familiar, it's because we have seen it before.",
+   "robot": false
+  },
+  {
+   "say": "It's March of the year two thousand. | The internet was going to change everything, so the company building it, Cisco, became a superstar. | For a few days, Cisco was the most valuable company on Earth, worth more than five hundred and fifty billion dollars.",
+   "robot": false
+  },
+  {
+   "say": "So what happened next? | Two and a half years later, its stock had lost almost ninety percent. | It took Cisco twenty-five years to get back to that peak.",
+   "robot": false
+  },
+  {
+   "say": "Pets dot com went public in February two thousand. | Its sock puppet mascot had starred in a Super Bowl ad. | By November, the company was gone.",
+   "robot": false
+  },
+  {
+   "say": "Even Amazon wasn't safe. | Its stock fell from more than a hundred dollars a share to around six. | It lost more than ninety percent of its value.",
+   "robot": false
+  },
+  {
+   "say": "But here is what most people forget. | The internet didn't die. | The bubble popped, the money vanished, yet the internet went on to take over the world.",
+   "robot": false
+  },
+  {
+   "say": "The people who lost everything weren't wrong about the technology. | They were wrong about who would win. | So is AI the internet in two thousand? To answer that, look at where the money is going right now.",
+   "robot": false
+  },
+  {
+   "say": "While OpenAI stalled, another AI company did the opposite. | Anthropic, the maker of Claude, told investors its revenue was running at around sixty-five billion dollars a year by July.",
+   "robot": false
+  },
+  {
+   "say": "By October, according to its IPO filing, it had passed eighty billion. | Last month, it went public at around one and a half trillion dollars. | A run rate is a projection, not money in the bank. But the direction is clear.",
+   "robot": false
+  },
+  {
+   "say": "ChatGPT, meanwhile, just passed one hundred million paid subscriptions. | People are not leaving AI. | They are paying for it.",
+   "robot": false
+  },
+  {
+   "say": "So the technology isn't dying. | Something else is happening. The money is choosing. | On Wall Street, the new phrase is deflating, not bursting.",
+   "robot": false
+  },
+  {
+   "say": "That is exactly what happened in two thousand. | The technology survived, but the weakest bets did not. | The question is which AI companies become this cycle's Amazon, and which become its Pets dot com. | The next few weeks could start to decide that.",
+   "robot": false
+  },
+  {
+   "say": "So what happens next? Three dates matter. | On December ninth, Broadcom reports its results. | Broadcom builds custom AI chips, including for OpenAI. | If its numbers slip, the selling could spread.",
+   "robot": false
+  },
+  {
+   "say": "Around the middle of December, Oracle reports. | Every analyst will be looking at one thing: how much of its future depends on OpenAI paying its bills.",
+   "robot": false
+  },
+  {
+   "say": "The Federal Reserve also meets this month. | Higher interest rates would make all that borrowing even more expensive.",
+   "robot": false
+  },
+  {
+   "say": "After that comes the biggest test of all. | OpenAI is reportedly preparing to go public in twenty twenty-seven. | But if its growth doesn't come back, who buys the shares at a trillion dollars?",
+   "robot": false
+  },
+  {
+   "say": "But why should you care, if you don't own a single AI stock? | If you own an index fund or a retirement account, this matters to you too. | A handful of tech giants now make up a huge share of the entire stock market. | When they fall, almost everyone feels it.",
+   "robot": false
+  },
+  {
+   "say": "So, is AI officially dead? || Not even close, because AI is used more than ever. | What may be dying is the idea that every company with AI in its name deserves to be worth a trillion dollars.",
+   "robot": false
+  },
+  {
+   "say": "In two thousand, the internet survived the crash. | The question is who survives this one. | Tell me in the comments. Is OpenAI the next Amazon, or the next Pets dot com?",
+   "robot": false
+  }
+ ]
+}

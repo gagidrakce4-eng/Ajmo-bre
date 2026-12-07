@@ -210,3 +210,11 @@ Crvena slova na tamnoj pozadini u H.264 (4:2:0) dobijaju "stepenaste" ivice jer 
 - render u 1440p: `--scale=1.3333` + `--crf=15` (YouTube za 1440p+ daje VP9/AV1 i veći bitrate -> oštriji tekst i na 1080p).
 - ključne crvene reči: svetlija crvena (~#FF3B47) ili beli tekst na crvenoj kutiji (kao thumbnail) umesto čisto crvenog teksta.
 - pre isporuke: uveličati jedan kadar sa crvenim tekstom i proveriti ivice.
+
+## 17. Podešavanja kanala (2026-12-06; Dave Nick reel "5 settings", Instagram DfpFiIQBq83)
+- **Subscribe link:** `https://www.youtube.com/@TECHLEAKK?sub_confirmation=1` – klik otvara prozor "Subscribe?". Koristi ga u opisu svakog videa, pinovanom komentaru i Instagram biografiji.
+- **Made for kids = NE** – podesi u Settings → Channel → Advanced settings i u Upload defaults. Ako je "da", gube se personalizovani oglasi i notifikacije.
+- **Automatic dubbing** – uključi u Settings → Channel → Advanced settings (ako opcija postoji). Gledaoci na drugim jezicima tako dobijaju AI sinhronizaciju.
+- **Upload defaults** – podesi kategoriju Science & Technology, jezik engleski i TECHLEAK blok + subscribe link u opisu, da se ne kuca svaki put.
+- **Ad categories → Sensitive** (alkohol, kocka) – važi tek posle monetizacije. On tvrdi da se tako dobija veći RPM; to nije provereno, pa odluči tada.
+- **Vreme objave** – Analytics → Audience → "When your viewers are on YouTube". Objavi 1–2 h pre najtamnijeg (najaktivnijeg) dela grafikona. Sa malo pratilaca grafikon je prazan; tada ostaje 18h po srpskom vremenu (podne u New Yorku).
