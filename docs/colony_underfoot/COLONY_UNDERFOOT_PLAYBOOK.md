@@ -40,3 +40,9 @@ Ambijent staništa (vetar, pesak) i tiha minimalistička muzika. Prelazi imaju m
 Zabranjene fraze: „In the fascinating world of…“, „But that's not all…“, „Imagine a world where…“, „…will shock you“, „Nature never ceases to amaze“, „more than meets the eye“. Konkretno, proverljivo, 130–155 wpm. Svaka tvrdnja ima izvor u KNOWLEDGE_BASE.md, a svaki pasus ima vizuelni plan.
 
 ## Tok rada: BRIEF §32 (20 koraka). Kontrola kvaliteta: QUALITY_CHECKLIST.md plus `look.py` posle svakog rendera.
+
+## PRAVO > NACRTANO (korisnik 12.12.2026: „ovo je top bravo“ za kadar sa pravim odlivkom)
+- Kao profesionalci (Real Science, PBS Eons): ~85% pravi snimci/fotografije; grafika minimalna.
+- Podzemlje prikazuj PRAVIM predmetom: fotografija odlivka gnezda (otvoreni radovi, CC BY: PLOS ONE, J Insect Sci). Pozadina je prava tekstura tla (Poly Haven, CC0). Odlivak ceo u kadru, spor push-in, pločice sa linijom. Izvor i licenca u uglu.
+- Mravi: isečci sa PRAVIH fotografija (iNaturalist CC BY/CC0), animirani rigom (src/antPhoto.tsx). Vektorski nacrtani mravi i tuneli = „AI“, ne koristiti.
+- Izvori otvorenih slika: Europe PMC fullTextXML (licenca u <license>), PLOS slike: journals.plos.org/plosone/article/figure/image?size=original&id=10.1371/journal.pone.XXXXXXX.g00N
