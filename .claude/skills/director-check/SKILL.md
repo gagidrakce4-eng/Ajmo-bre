@@ -5,7 +5,7 @@ description: Režiserska provera PROOF MODE videa pre renderovanja i pre slanja 
 
 # Režiserska provera (pre rendera)
 
-Pročitaj `docs/PLAYBOOK.md` §1 (pravila korisnika, imaju prednost) i §18. Zatim prođi plan epizode i par renderovanih kadrova (still na ključnim rečima) i proveri:
+Pročitaj `docs/PLAYBOOK.md` §1 (pravila korisnika, imaju prednost), §18 i §19. Zatim prođi plan epizode i par renderovanih kadrova (still na ključnim rečima) i proveri:
 
 1. **Pet pitanja za svaki element:** ko govori/radi, gde je stvarno, ulazi tačno na svoju reč, izlazi sa svojom rečenicom (natpis + predmet zajedno), šta reaguje na izgovorenu reč.
 2. **Uzrok → posledica** u svakom pokretu (test stvarnog sveta).
@@ -17,5 +17,6 @@ Pročitaj `docs/PLAYBOOK.md` §1 (pravila korisnika, imaju prednost) i §18. Zat
 8. **Šale (ako ih ima):** postavka → isplata na reč, sopstveni trenutak, callback iz priče, bez tuđih klipova.
 9. **Završnica:** odgovor na hook + vraćeni početni kadar sa promenom ili jedna sažimajuća slika; pitanje publici.
 10. **Prava:** svaki preuzet materijal ima izvor, licencu i godinu u kreditima.
+11. **Da ne izgleda kao AI (PLAYBOOK §19):** pokreni `python3 -I .claude/skills/motionmaxxing/scripts/look.py out/<ep>_final.mp4 --out out/look_<ep>`; G2 i G3 moraju proći; pogledaj `sheet.jpg`; svaki mirni deo > 2 s dobija živ element; uporedi srednju promenu slike sa prethodnom epizodom (mora da raste). Prođi `.claude/skills/motionmaxxing/references/slop.md` Part 2.
 
 Za svaki prekršaj: popravi plan pa ponovo renderuj samo pogođene kadrove (still) pre punog rendera. U poruci korisniku navedi šta je provereno na gotovom fajlu, a šta nije.

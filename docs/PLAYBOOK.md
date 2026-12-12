@@ -250,3 +250,30 @@ Preneto samo ono što važi i za naše duge dokumentarce. Ako se nešto kosi sa 
 **Radni redosled (manje krugova ispravki):** kratak opis → numerisan storyboard gde za svaki kadar piše "šta gledalac razume za 3 s" → odobrenje → kod. Za element koji nikad nismo pravili: prvo 3 statične varijante (sigurna / smela / neočekivana), korisnik bira, pa tek onda animacija.
 
 **Tehnika:** fontovi lokalno (@fontsource), da render ne pada bez interneta; za svaki preuzet materijal u kredite ide izvor, licenca i godina; neslobodna licenca = ne koristi.
+
+## 19. Da ne izgleda kao AI (2026-12-12; skill motionmaxxing, Apache-2.0, + linkovi korisnika)
+Instalirani skillovi u `.claude/skills/`: **motionmaxxing** (pravila "AI slop vs profesionalac" + alat `look.py`), **remotion-best-practices** (zvanični Remotion), **video-design** i **ffmpeg** (digitalsamba, MIT), **watch** (bradautomates: video → kadrovi + transkript, za učenje iz tuđih videa; na serveru YouTube blokira, radi na PC-u), **director-check** (naš).
+§1 (pravila korisnika) i dalje ima prednost: ono što je korisnik odobrio ostaje, čak i ako ga motionmaxxing zove "AI znak".
+
+**Nikad (ako korisnik nije izričito tražio):** natpis brenda u ćošku i HUD, traka napretka, oznaka "01 · POGLAVLJE" na svakom kadru, "kicker" iznad naslova, slajd "veliki broj na sredini + sitan natpis" kao podrazumevani kadar, slogani ("Not just X. It's Y.", tri reči od po jedne rečenice), izmišljeni brojevi, mala kartica na praznoj pozadini, isti predmet zakucan na istom mestu kroz 3+ kadra, utapanje između svake scene, kružni "wipe"/preliv boje kao podrazumevani prelaz, naslov koji se kuca slovo po slovo.
+
+**Zanatska pravila:**
+- Svaki takt "kupuje" jedno uverenje: napiši "gledalac sad shvata ___" ili seci takt.
+- Prvo pokaži, pa reci: posle tvrdnje rez na pravi dokaz (dokument, slika, isečak), jedan konkretan slučaj.
+- Kadrovi se predaju: poslednji kadar takta N je prvi kadar takta N+1 (isti predmet nastavlja, prelaz počinje u A i završava u B). Rez u pokretu, nikad na mirovanju; scena počinje već u pokretu.
+- Ulazak usporava (većina puta u prvih 4–8 frejmova, pa dug rep, bez odskoka), izlazak ubrzava. Najviše jedan vidljiv "spring" po videu. Prosečan pokret ~10 frejmova.
+- Skoro ništa se ne utapa: stvari dolaze kretanjem, rezom, otkrivanjem maske ili izoštravanjem.
+- Dolazak se smanjuje iz prevelikog (logo 3,5×, ključna reč), ništa ne raste iz nule.
+- Nema mrtvog kadra: kadar koji stoji ima bar jednu živu stvar (spor drift/Ken Burns 3–4%, svetlo, zrno). Namerni predah 0,6–1,5 s pred otkriće je u redu.
+- Jedan sistem po videu: jedna vrsta zamućenja kretanja, jedan akcenat sa jednim značenjem, jedan font sistem.
+- Jedan glavni element po kadru (najviše 3); svaki kadar ima podlogu + svetlo + dubinu/teksturu.
+- Reči se pojavljuju u ritmu govora: cele reči 2–12 frejmova razmaka, ne slovo po slovo.
+- Brojač za tvrdnju staje na okruglu vrednost, za podatke na neokruglu (tačnu).
+
+**Merenje posle SVAKOG rendera (obavezno):**
+`python3 -I .claude/skills/motionmaxxing/scripts/look.py out/<ep>_final.mp4 --out out/look_<ep>` → pogledaj `sheet.jpg`.
+- G2: nema više od 3 uzastopna ravna/prazna frejma. G3: kraj stoji 0,6–1,4 s.
+- Pokret: ljudski filmovi imaju srednju promenu ~6,8/255 (IQR 4,4–9,8). **e01 je imao 0,3** i nepomičan deo od 24 s: dokumentarac sme da bude mirniji, ali svaki mirni deo > 2 s dobija živ element, i broj mora da raste iz epizode u epizodu.
+- Spisak "notice-it" pitanja: `.claude/skills/motionmaxxing/references/slop.md`, Part 2.
+
+**YouTube i AI:** monetizaciju ne gubi video zato što "liči na AI", već sadržaj koji YouTube vidi kao masovno pravljen i ponavljajući (politika neautentičnog sadržaja). Štiti nas: originalno istraživanje i komentar, različiti kadrovi i struktura od videa do videa, pravi izvori, i oznaka "altered or synthetic content" samo kad realistično prikazujemo nešto što se nije desilo.
