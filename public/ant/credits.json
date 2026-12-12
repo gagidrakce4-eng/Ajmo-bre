@@ -1,2 +1,22 @@
-{"nps_harvester.mp4": {"title": "Harvester ants at work (Capitol Reef National Park)", "artist": "NPS / Emily Van Ness", "license": "Public domain (US federal government work)", "page": "https://archive.org/details/nps-video-care-harvester-ants-at-work"},
- "fire_ants_matos.mp4": {"title": "Free Stock Footage: Fire Ants (Close-up)", "artist": "Mário J.R. Matos", "license": "CC BY 4.0", "page": "https://archive.org/details/royalty-free-stock-footage-fire-ants-close-up1"}}
+{
+ "nps_harvester.mp4": {
+  "title": "Harvester ants at work (Capitol Reef National Park)",
+  "artist": "NPS / Emily Van Ness",
+  "license": "Public domain (US federal government work)",
+  "page": "https://archive.org/details/nps-video-care-harvester-ants-at-work"
+ },
+ "fire_ants_matos.mp4": {
+  "title": "Free Stock Footage: Fire Ants (Close-up)",
+  "artist": "M\u00e1rio J.R. Matos",
+  "license": "CC BY 4.0",
+  "page": "https://archive.org/details/royalty-free-stock-footage-fire-ants-close-up1"
+ },
+ "harvest_badius.mp4": {
+  "title": "The Harvest",
+  "artist": "Bob Peterson",
+  "taxon": "Pogonomyrmex badius (Florida harvester ant), Juno Dunes, Florida",
+  "license": "CC BY 2.0",
+  "page": "https://archive.org/details/Flickr-6775862735",
+  "used": "clips/badius_crowd.mp4 (src 54.5-57.7s), clips/badius_worker.mp4 (src 63.75-66.45s); cropped to remove burned-in text, upscaled"
+ }
+}

@@ -46,3 +46,9 @@ Zabranjene fraze: „In the fascinating world of…“, „But that's not all…
 - Podzemlje prikazuj PRAVIM predmetom: fotografija odlivka gnezda (otvoreni radovi, CC BY: PLOS ONE, J Insect Sci). Pozadina je prava tekstura tla (Poly Haven, CC0). Odlivak ceo u kadru, spor push-in, pločice sa linijom. Izvor i licenca u uglu.
 - Mravi: isečci sa PRAVIH fotografija (iNaturalist CC BY/CC0), animirani rigom (src/antPhoto.tsx). Vektorski nacrtani mravi i tuneli = „AI“, ne koristiti.
 - Izvori otvorenih slika: Europe PMC fullTextXML (licenca u <license>), PLOS slike: journals.plos.org/plosone/article/figure/image?size=original&id=10.1371/journal.pone.XXXXXXX.g00N
+
+## v6 (12.12.) — SAMO PRAVI SNIMCI
+- Korisnik: bez Blendera, bez fotografija, samo pravi video + odlivak (odobren). Bez tamnih pločica: beo tekst + meka senka + tanka crvena linija.
+- Kinetički tekst (velike serif reči izranjaju iz maske) preko snimka da ne idu samo snimci.
+- Izvor: archive.org `Flickr-6775862735` "The Harvest", Bob Peterson, CC BY 2.0, P. badius (ista vrsta kao odlivak). Utisnut tekst u originalu → crop + lanczos upscale (720p izvor, malo mekano).
+- Videvo/Pexels/Commons API blokiraju automatsko preuzimanje — ne zaobilaziti; koristiti archive.org (radi) ili ručno skinute snimke od korisnika.
