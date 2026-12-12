@@ -7,6 +7,15 @@
     "social-media-skills@synced": false,
     "design@synced": false,
     "cartoon-audio-short@synced": false,
-    "token-shield@anthropic-plugin-directory": true
+    "token-shield@anthropic-plugin-directory": true,
+    "ponytail@ponytail": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
   }
 }
