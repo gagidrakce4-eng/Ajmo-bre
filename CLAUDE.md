@@ -1,3 +1,12 @@
+# >>> TRENUTNI KANAL: COLONY UNDERFOOT (mravi) — od 12.12.2026 <<<
+NAJVAŽNIJE: pre BILO KAKVOG rada na videu pročitaj `docs/colony_underfoot/COLONY_UNDERFOOT_PLAYBOOK.md`.
+Za detalje vidi i `docs/colony_underfoot/BRIEF.md` (doslovan brief korisnika; ima prednost).
+Učitaj samo deo koji ti treba (§ brojevi), ne ceo fajl svaki put.
+Održavaj kratkim: KNOWLEDGE_BASE.md (činjenice + izvor), SOURCE_INDEX.md, ASSET_REGISTRY.md (licence),
+PRODUCTION_LOG.md, QUALITY_CHECKLIST.md, TRAINING_PLAN.md (sve u docs/colony_underfoot/).
+Ne izgleda kao AI: bez Montserrat VERZALA i žutog karaoke titla, bez lažnog drmanja kamere na pravom snimku. Vrsta na snimku = vrsta u tekstu.
+Tekst ispod (PROOF MODE) je istorija starog tech kanala; tehnički pipeline i dalje važi.
+
 # Projekat: YouTube kanal "PROOF MODE" (radni naziv) — automatski animirani explainer
 
 Korisnik priča srpski: odgovaraj na srpskom. Želi da radiš samostalno, bez pitanja; sme sve da se

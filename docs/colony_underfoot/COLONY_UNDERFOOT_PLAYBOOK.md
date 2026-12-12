@@ -1,0 +1,35 @@
+# COLONY UNDERFOOT — Playbook (sažeto, trajno)
+Izvor: BRIEF.md (doslovan, ima prednost). I dalje važe naša ranija pravila iz docs/PLAYBOOK.md:
+vidljiva promena na 2–3 s, kvalitet, §18 režija, §19 anti-AI, §20 zanat, §22 analiza referenci.
+Gde se pravila sudare, prednost ima brief (npr. „nema mehaničkog reza na N sekundi“ kod divljih snimaka; promena može biti i unutar kadra).
+
+## Identitet: „terenska sveska prirodnjaka“ (naš, original)
+- Pravi snimci i fotografije su temelj. Grafika izgleda kao naučna ilustracija: tanka mastilo-linija na krem papiru, presek tla u tamnosmeđoj boji.
+- Paleta: smeđa tla #3a281e / #6b4a33, šumska zelena #3f5a3a, ugalj #1c1a18, krem #efe6d2, kontrolisani crveni akcenat #b8322a. Bez orange-teal korekcije i bez sjaja.
+- Tipografija (najviše 2 porodice):
+  - **Source Serif 4** za naslove i imena vrsta; rod i vrsta UVEK u italiku: *Pogonomyrmex*;
+  - **IBM Plex Sans** za titlove, etikete i izvore. Etikete su VERZAL sa razmakom 0.12em i malim slovima (16–22 px).
+  - NE: Montserrat 900 VERZAL, žuta karaoke reč, Permanent Marker („YouTube/AI“ izgled; korisnik odbio 12.12.2026).
+- Titl: rečenični oblik (velika i mala slova), 46–54 px, bela boja sa mekom senkom, 1–2 reda. Buduće reči su blago prigušene. Nema skakanja ni skaliranja reči.
+- Linije anotacija: mastilo, debljina 3–5 px pri 1080p, crtaju se potezom. Bez debelih flomaster crta.
+
+## Svaki vizual se klasifikuje (§25)
+REAL FOOTAGE / REAL PHOTOGRAPHY / 2D EXPLAINER / 3D RECONSTRUCTION / SIMULATION / GENERATED ILLUSTRATION.
+Rekonstrukcija ili simulacija dobija sitnu oznaku „Illustrative reconstruction“. Sintetika se nikad ne predstavlja kao snimak.
+
+## Vrsta = istina
+- Snimak mora biti iste vrste (bar istog roda) kao vrsta o kojoj se priča. Ako vrsta nije potvrđena, pišemo rod: *Pogonomyrmex* sp.
+- Činjenica jedne vrste se ne prenosi na drugu bez provere (npr. veličina kolonije *P. barbatus* nije pravilo za sve žeteoce).
+
+## Kamera (§12)
+- Na pravom snimku nema veštačkog drmanja. Dozvoljen je samo spor push-in ili nikakav pokret.
+- Prelaz sa površine pod zemlju je motivisan, glatko spušta kameru i usporava pri dolasku.
+- Bez beskrajnih zumova, lažne hromatske aberacije, odsjaja sočiva i crnih traka.
+
+## Zvuk (§20–21)
+Ambijent staništa (vetar, pesak) i tiha minimalistička muzika. Prelazi imaju meke teksture, a ne „bum“ i dramatične whoosh efekte. Mrav nikad nema glasne korake. Narator zvuči ljudski (Chatterbox, glas 4), a ne kao čitač vesti.
+
+## Pisanje (§17)
+Zabranjene fraze: „In the fascinating world of…“, „But that's not all…“, „Imagine a world where…“, „…will shock you“, „Nature never ceases to amaze“, „more than meets the eye“. Konkretno, proverljivo, 130–155 wpm. Svaka tvrdnja ima izvor u KNOWLEDGE_BASE.md, a svaki pasus ima vizuelni plan.
+
+## Tok rada: BRIEF §32 (20 koraka). Kontrola kvaliteta: QUALITY_CHECKLIST.md plus `look.py` posle svakog rendera.

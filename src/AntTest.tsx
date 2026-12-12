@@ -4,8 +4,11 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, OffthreadVideo, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
 import {CameraMotionBlur} from '@remotion/motion-blur';
 import {noise2D} from '@remotion/noise';
-import '@fontsource/montserrat/800.css';
-import '@fontsource/montserrat/900.css';
+import '@fontsource/fraunces/600.css';
+import '@fontsource/fraunces/600-italic.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+const SERIF = '"Fraunces", serif', SANS = '"IBM Plex Sans", sans-serif';
 import {Grain, MARKER, MarkerStroke, Paper, land, roughEllipse, roughLine, useHandheld} from './craft';
 import W from '../episodes/a00_red_ant_test/words.json';
 
@@ -55,8 +58,11 @@ const Underground: React.FC = () => {
         return <ellipse key={'a' + i} cx={x} cy={y} rx={7 * k} ry={4 * k} fill={RED} transform={`rotate(${noise2D('r' + i, f * 0.02, 0) * 90} ${x} ${y})`} />;
       })}
     </svg>
-    <div style={{position: 'absolute', left: 120, top: 80, fontFamily: 'Montserrat', fontWeight: 900, fontSize: 100, color: CREAM, letterSpacing: 2,
-      opacity: big, transform: `scale(${1.25 - 0.25 * big})`, transformOrigin: '0 50%', textShadow: '0 6px 24px rgba(0,0,0,0.5)'}}>THOUSANDS</div>
+    <div style={{position: 'absolute', left: 130, top: 70, fontFamily: SERIF, fontWeight: 600, fontStyle: 'italic', fontSize: 118, color: CREAM,
+      opacity: big, transform: `translateY(${(1 - big) * 18}px)`, textShadow: '0 4px 18px rgba(0,0,0,0.45)'}}>Thousands</div>
+    <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
+      <MarkerStroke pts={roughLine(140, 228, 520, 'thu')} at={at('Thousands') + 8} dur={9} color={RED} size={11} />
+    </svg>
     <div style={{position: 'absolute', left: 1310, top: 520, fontFamily: MARKER, fontSize: 84, color: CREAM, transform: 'rotate(-4deg)',
       opacity: interpolate(f, [boss, boss + 5], [0, 1], cl)}}>BOSS</div>
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
@@ -81,7 +87,7 @@ const Footage: React.FC = () => {
       opacity: interpolate(f, [door, door + 6], [0, 1], cl), textShadow: '0 3px 10px rgba(0,0,0,0.5)'}}>front door</div>}
     {f >= T2 && <div style={{position: 'absolute', left: 1240, top: 170, fontFamily: MARKER, fontSize: 260, color: CREAM, transform: 'rotate(8deg)',
       opacity: interpolate(f, [at('charge'), at('charge') + 5], [0, 1], cl), textShadow: '0 6px 20px rgba(0,0,0,0.5)'}}>?</div>}
-    {f < T1 && <div style={{position: 'absolute', left: 40, bottom: 30, fontFamily: 'Montserrat', fontWeight: 800, fontSize: 18, color: 'rgba(255,255,255,0.75)'}}>
+    {f < T1 && <div style={{position: 'absolute', left: 40, bottom: 30, fontFamily: SANS, fontWeight: 500, fontSize: 18, color: 'rgba(255,255,255,0.75)'}}>
       Footage: NPS, Capitol Reef (public domain)</div>}
   </AbsoluteFill>;
 };
@@ -107,10 +113,9 @@ const Captions: React.FC = () => {
     if (g.length >= 4 || !nx || nx.s - w.e > 0.25 || /^[A-Z]/.test(nx.w)) { groups.push(g); g = []; } });
   const cur = groups.find((gg, i) => t >= gg[0].s - 0.05 && t < (groups[i + 1]?.[0].s ?? 99) - 0.05);
   if (!cur) return null;
-  return <div style={{position: 'absolute', bottom: 110, width: '100%', textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 74,
-    color: 'white', textTransform: 'uppercase', WebkitTextStroke: '3px black', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,0.6)'}}>
-    {cur.map((w, i) => <span key={i} style={{margin: '0 14px', color: t >= w.s && t < w.e + 0.15 ? '#ffd23f' : 'white',
-      display: 'inline-block', transform: `scale(${t >= w.s && t < w.e + 0.15 ? 1.08 : 1})`}}>{w.w}</span>)}
+  return <div style={{position: 'absolute', bottom: 92, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 54,
+    letterSpacing: 0.2, textShadow: '0 2px 3px rgba(0,0,0,0.9), 0 0 22px rgba(0,0,0,0.55)'}}>
+    {cur.map((w, i) => <span key={i} style={{margin: '0 9px', color: t >= w.s - 0.03 ? '#ffffff' : 'rgba(255,255,255,0.72)'}}>{w.w}</span>)}
   </div>;
 };
 
