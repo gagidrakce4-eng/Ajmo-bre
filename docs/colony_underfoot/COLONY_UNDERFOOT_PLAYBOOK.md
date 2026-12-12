@@ -58,3 +58,15 @@ Zabranjene fraze: „In the fascinating world of…“, „But that's not all…
   (mapa mrava = unija kroz celo vreme dok tekst stoji; detekcija po boji/tamnoći jer se kamera trese).
   Ako nema mesta u kadru → tekst ide na sledeći kadar sa praznim prostorom (npr. jedna radnica na pesku).
 - Titl se NE utiskuje u sliku (prekriva mrave) → poseban `.srt` za YouTube CC: `python3 tools/srt.py words.json out/x.srt`.
+
+## v9 — POUKE IZ 53 DOKUMENTARCA (archive.org: Planet Earth I/II/III, Blue Planet I/II, Life on Earth, Trials of Life, BBC Ants 2016, NOVA, Nature, Wild Discovery…; `tools/doc_study_ia.py`, sirovo u research/docs50/, van gita)
+Merenje: prvih 6 min, rez = scene>0.32 (donja granica: pretapanja i slični kadrovi se ne broje).
+- Dužina kadra: medijan ASL 10.9 s (IQR 6.7–19.5); medijan kadra 6.1 s. Novi BBC (PE II/III, BP II) 4.9–8 s; stari (1979–1990) 12–20 s.
+- Oko 1/3 kadrova traje duže od 8 s: dugi kadrovi postoje uvek, za ključne trenutke.
+- NAŠE PRAVILO (uz BRIEF „promena svakih 2–3 s“, koji ima prednost): rez na 3–6 s. Promena unutar kadra (pokret životinje, spor zum, tekst) računa se kao promena. 1–2 duga kadra (8–12 s) po minuti, samo za vrhunac radnje.
+- Gramatika sekvence (PE II, ostrvlјenik): totalni plan iz vazduha → srednji → krupni → detalj (oči/čeljusti) → opet širi. Jedna životinja ostaje 8–15 kadrova zaredom; ne skače se na drugu vrstu posle svakog kadra.
+- Hladni uvod: najjači snimci i jedno pitanje PRE naslova. Kod njih naslov ide posle 1,5–2,5 min; kod nas, za YouTube 8–10 min, posle 20–40 s.
+- Naslovna kartica: tanka, razmaknuta verzalna slova, mala, centrirana u PRAZAN prostor (nebo, tama). Bez kutija, linija i boje.
+- TEKSTA SKORO NEMA: samo naslov, „Presented by“ i poneki natpis mesta. Sve ostalo nosi naracija. Kod nas tekst najviše 1 put na 30–45 s, samo kad dodaje činjenicu (ime vrste, mesto, broj). Uvek u praznom prostoru (freespace.py).
+- Kontekst i razmera: kadar druge životinje ili čoveka (medved kopa mravinjak, ruka sa mravima) daje razmeru. Za mrave: prst ili list u kadru.
+- Naracija uvodi (titlovi sa archive.org): uglavnom su to sponzorske poruke, pa za uvod narativa nema korisnih podataka. Ostaje pravilo iz §17.
