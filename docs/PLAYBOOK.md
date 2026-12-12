@@ -311,3 +311,36 @@ Već postoje: `@remotion/light-leaks`, `d3-geo`+`world-atlas` (prave karte).
   - Pexels i Pixabay (besplatna licenca, traže besplatan API ključ).
 - NE uzimamo klipove iz BBC, NatGeo, Netflix ili YouTube dokumentaraca, ni "samo 3 s". Content ID hvata i kratke isečke: preti claim, prihod ide njima ili video bude blokiran. Ako je zaštićeno, ne koristimo.
 - Okruženje: cloud okruženje "Ajmo-bre" ima otvoren internet (od korisnika odobreno 12.12.2026).
+
+## §22 Šta rade najbolji videi o mravima (analiza 17 videa, 12.12.2026)
+Korisnikova referenca: "Fire Ants – Most successful creature that has ever lived", Free High-Quality Documentaries, 48 min, 3M pregleda.
+Ostali: BBC Earth, NatGeo, Kurzgesagt, Real Science (faceless, 2.3M), ReYOUniverse (faceless, 4.2M), PBS Eons, Deep Look, TED-Ed,
+SLICE Earth, Terra Wild, The Ant Empire, Ants Terra, Bugs Buzz. Merenje je rađeno na prvih 10 minuta (`tools/analyze_ref.py`), sirovi brojevi su u `docs/ref_ants_report.json`.
+
+**Brojevi (medijana kadra / rezova u prvom minutu / reči u minuti):**
+- referenca: 5.3 s / 15 / 94 wpm (puno muzike i "disanja");
+- Real Science: 4.2 s / 17 / 167;
+- ReYOUniverse: 4.0 s / 22 / 115;
+- BBC: 3.2–4.1 s / 13 / 71–80;
+- PBS Eons: 5.7 s / 10 / 192;
+- AI-faceless kanali (Terra Wild, The Ant Empire): 5.6–8.2 s, ujednačeno bez varijacije, najduži kadar svega 10 s. To je "mašinski" ritam.
+
+**Pravila za nas:**
+1. **Kadrovi:** medijana 3.5–5 s, ali RAZLIČITE dužine. Brzi niz (2 s) za akciju, dugi kadar (10–30 s) za "disanje" uz muziku. Ujednačen ritam = AI.
+2. **Prvi minut:** 15–20 rezova. Udica traje 15–35 s i ima jedan od tri oblika:
+   - poetska tvrdnja + broj ("the most successful creature… 150 million years, 14,000 species");
+   - pitanje gledaocu sa kontrastom (kit, jaguar, ljudi, pa tek onda mrav);
+   - poređenje sa ljudskom civilizacijom (grad, autoput, poljoprivreda).
+3. **Od ljudskog sveta do mravljeg:** gužva ljudi, pa pločnik, pa mravi. Mrava upoređujemo sa novčićem, prstom ili rukom, da se oseti razmera.
+4. **Velika tipografija preko snimka** za ključne brojeve: "10 QUADRILLION", "14,218 SPECIES" sa podvlakom, poravnato, Montserrat 900. Broj mora biti iz izvora.
+5. **Mapa i globus:** zum sa planete na kontinent sa markerom ("odakle su došli"). Imamo d3-geo i world-atlas.
+6. **Infografike na krem pozadini** (vremenska linija u milionima godina sa crtežom mrava): to se uklapa u naš papir i flomaster stil iz §20.
+7. **Naslovi poglavlja:** tamna minimalna kartica ("THE COLONY STRUCTURE" sa crvenom podvlakom).
+8. **Presek gnezda / "rendgen":** tunel i komore nacrtani preko ili ispod snimka. Kamera se "spusti ispod zemlje". To je naš potpis (vidi a00).
+9. **Pripis izvora na ekranu** sitno dole levo ("Credit: …") kad je snimak tuđi pod CC BY. Isto ide i u opis.
+10. **Tempo glasa:** 130–160 wpm za faceless edukativni (Real Science, ReYOUniverse). Ispod 100 wpm samo ako imamo jaku muziku i snimke koji to nose.
+11. **Zvuk:** muzička podloga uvek, swoosh na prelazima, zvuk flomastera na crtanju, bas "rumble" kad idemo pod zemlju, pa loudnorm na −14 LUFS.
+
+**a00 test (crveni mravi, 9.7 s)** = `src/AntTest.tsx`. look.py: pokret **4.9/255, u ljudskom opsegu** (e01 je imao 0.3), −14.5 LUFS, G0/G2/G3 PASS.
+
+**YouTube preuzimanje za analizu:** `yt-dlp --js-runtimes deno:/opt/node22/bin/deno --cookies /root/.yt/cookies.txt`. Kolačići su od korisnika, sa posebnog naloga; NIKAD u repo. Skidamo samo za analizu, a tuđe kadrove ne stavljamo u naše videe.
