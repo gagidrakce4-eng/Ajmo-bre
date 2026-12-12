@@ -4,3 +4,10 @@
 - 12.12.2026 a00 (prva verzija): presek gnezda je bio NETAČAN: simetrične grane i jajaste komore. Ispravka po Tschinkel 2004: horizontalne komore, gornje veće.
 - 12.12.2026 Wikimedia vraća 429 sa cloud IP-a; Internet Archive radi (advancedsearch + licenseurl filter).
 - 12.12.2026 YouTube analiza: yt-dlp + korisnikovi kolačići (/root/.yt, nikad u repo) + deno.
+- 12.12.2026 a00 v2 (src/AntTest.tsx + src/ant2d.tsx), 10 s:
+  - kadrovi: REAL FOOTAGE (NPS) → 2D RECONSTRUCTION (presek po Tschinkel 2004, oznaka „Illustrative reconstruction“) → REAL FOOTAGE krupno;
+  - glas: Chatterbox, glas 4, CPU 5 min za 7.8 s; vreme reči iz faster-whisper small.en (izgovor je proveren transkriptom);
+  - 2D mrav: tronožac L1-R2-L3 / R1-L2-R3, faza = pređeni put / dužina koraka (bez klizanja stopala), zastoji, varijacija brzine i veličine;
+  - look.py: pokret 4.6/255 (u ljudskom opsegu), −14.9 LUFS, TP −1.3, G0/G2/G3 PASS, bez upozorenja.
+- NAUČENO (miks): sidechaincompress se završava sa signalom koji ga upravlja → glas za sidechain MORA imati apad=whole_dur, inače podloga utihne posle glasa.
+- NAUČENO (faster-whisper): verzija PyAV ne odgovara → zvuk dati kao numpy niz (ffmpeg f32le 16 kHz), ne kao putanju do fajla.
