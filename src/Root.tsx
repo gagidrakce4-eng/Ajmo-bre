@@ -8,6 +8,7 @@ import {Sample} from './Sample';
 import {CraftDemo} from './CraftDemo';
 import {AntTest, ANT_DUR} from './AntTest';
 import {AntLab} from './AntLab';
+import {AntPhotoLab, ANT_PHOTO_LAB_DUR} from './AntPhotoLab';
 import {TL} from './types';
 
 const demo: TL = {fps: 30, durationInFrames: 90, scenes: [{start: 0, end: 90, layout: 'col', els: [{t: 'title', at: 5, text: 'Hello world', hl: 'world'}]}]};
@@ -28,5 +29,6 @@ export const Root: React.FC = () => (
     <Composition id="CraftDemo" component={CraftDemo} width={1920} height={1080} fps={30} durationInFrames={250} />
     <Composition id="AntTest" component={AntTest} width={1920} height={1080} fps={30} durationInFrames={ANT_DUR} />
     <Composition id="AntLab" component={AntLab} width={1920} height={1080} fps={30} durationInFrames={60} />
+    <Composition id="AntPhotoLab" component={AntPhotoLab} width={1920} height={1080} fps={30} durationInFrames={ANT_PHOTO_LAB_DUR} />
   </>
 );

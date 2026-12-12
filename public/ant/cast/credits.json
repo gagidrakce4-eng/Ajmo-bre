@@ -1,0 +1,20 @@
+{
+ "pbadius_cast.png": {
+  "what": "Aluminum cast of a Pogonomyrmex badius (Florida harvester ant) nest, cut out from Fig. 4",
+  "source": "Tschinkel WR, Hanley N (2017) Vertical organization of the division of labor within nests of the Florida harvester ant, Pogonomyrmex badius. PLoS ONE 12(11): e0188630. https://doi.org/10.1371/journal.pone.0188630",
+  "license": "CC BY 4.0",
+  "credit_on_screen": "Nest cast: Tschinkel & Hanley 2017, PLOS ONE (CC BY 4.0)",
+  "modified": "cropped, background removed"
+ },
+ "brood_pile.png": {
+  "what": "Real Pogonomyrmex badius brood pile, brightness-keyed crop from Fig. 2B",
+  "source": "Tschinkel WR, Hanley N (2017) PLoS ONE 12(11): e0188630. https://doi.org/10.1371/journal.pone.0188630",
+  "license": "CC BY 4.0",
+  "modified": "cropped, background keyed out"
+ },
+ "soil_bg.jpg": {
+  "what": "Excavated Soil Wall texture, darkened",
+  "source": "https://polyhaven.com/a/excavated_soil_wall",
+  "license": "CC0 1.0"
+ }
+}

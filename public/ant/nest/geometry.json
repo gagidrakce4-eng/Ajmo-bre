@@ -9,7 +9,7 @@
   3840,
   2160
  ],
- "cavity_depth_px": 46.0,
+ "cavity_depth_px": 70.0,
  "note": "All coords in 1920x1080 panel px. floor = list of [x, y] where y is the bottom edge of the cavity (where an ant stands). floorY(x) ~= cy + ry*0.4*(1-u^2)^0.7, u=(x-cx)/rx, +/- 2 px.",
  "shaft": {
   "centerline": [

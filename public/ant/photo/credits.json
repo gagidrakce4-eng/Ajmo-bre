@@ -1,0 +1,25 @@
+{
+  "worker": {
+    "used_for": "public/ant/photo/worker/* (body layers head/meso/waist/gaster + leg/antenna strips femur/tibia/tibia2/tibia3/tarsus/funic), cut out, legs inpainted, mirrored",
+    "taxon": "Pogonomyrmex barbatus x rugosus (worker, lateral, pinned specimen)",
+    "author": "Jonghyun Park",
+    "license": "CC BY 4.0",
+    "attribution": "(c) Jonghyun Park, some rights reserved (CC BY)",
+    "photo": "https://www.inaturalist.org/photos/429264143",
+    "observation": "https://www.inaturalist.org/observations/240900436",
+    "file": "https://inaturalist-open-data.s3.amazonaws.com/photos/429264143/original.jpeg",
+    "modified": true
+  },
+  "queen": {
+    "used_for": "public/ant/photo/queen/* (body layers; wings removed digitally, gaster re-posed); legs/antennae reuse worker strips",
+    "taxon": "Pogonomyrmex occidentalis (alate queen, lateral, pinned specimen)",
+    "author": "Will Pearce",
+    "license": "CC BY 4.0",
+    "attribution": "(c) Will Pearce, some rights reserved (CC BY)",
+    "photo": "https://www.inaturalist.org/photos/606929353",
+    "observation": "https://www.inaturalist.org/observations/334237708",
+    "file": "https://inaturalist-open-data.s3.amazonaws.com/photos/606929353/original.jpg",
+    "modified": true
+  },
+  "credit_line": "Ant photos: Jonghyun Park (CC BY 4.0) and Will Pearce (CC BY 4.0) via iNaturalist; cut out and animated."
+}
