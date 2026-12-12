@@ -59,10 +59,14 @@ const chamberPts = ([cx, cy, rx, ry]: number[], seed: string) => {
 };
 const floorY = (c: number[], x: number) => { const u = Math.max(-1, Math.min(1, (x - c[0]) / c[2])); return c[1] + c[3] * 0.4 * Math.pow(1 - u * u, 0.7) - 1; };
 
+// kamera: posle spusta krece od povrsine, prati okno nadole (otkriva komore jednu po jednu), pa ulazi u komoru matice
+const lerp = (a: number, b: number, e: number) => a + (b - a) * e;
 const camera = (f: number) => {
+  const p = interpolate(f, [T1 + 10, P0 + 6], [0, 1], {...cl, easing: Easing.inOut(Easing.sin)});
   const e = interpolate(f, [P0, P1], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
-  const breathe = interpolate(f, [T1 + 10, P0], [0, 0.07], cl) * (1 - e) + interpolate(f, [P1, T2], [0, 0.22], cl); // spor stalan push (nema mrtvog kadra)
-  const k = 1 + e * 2.15 + breathe, cx = 960 + (Q[0] - 20 - 960) * e, cy = 540 + (Q[1] - 18 - 540) * e;
+  const breathe = interpolate(f, [P1, T2], [0, 0.22], cl);
+  const k0 = lerp(1.6, 1.42, p), cx0 = lerp(958, 940, p), cy0 = lerp(337, 520, p);
+  const k = lerp(k0, 3.15, e) + breathe, cx = lerp(cx0, Q[0] - 20, e), cy = lerp(cy0, Q[1] - 18, e);
   return {k, tx: 960 - cx * k, ty: 540 - cy * k};
 };
 
@@ -91,13 +95,17 @@ const Section: React.FC = () => {
     workers.push(<g key={sd} transform={`translate(${SX + (up ? 11 : -11)} ${y}) rotate(${up ? -90 : 90})`} opacity={fade * interpolate(f, [s0 + 6, s0 + 12], [0, 1], cl)}>
       <AntSide d={d} f={f} seed={sd} L={22} /></g>);
   }
-  const qa = P(Q[0] - 100, floorY(Q, Q[0] - 100) - 13), ba = P(Q[0] + 2, floorY(Q, Q[0]) - 7), ca = P(CH[0][0] + 120, CH[0][1] - 20);
+  const qa = P(Q[0] - 100, floorY(Q, Q[0] - 100) - 13), ba = P(Q[0] + 2, floorY(Q, Q[0]) - 7), ca = P(CH[2][0] + 95, CH[2][1] - 14);
   return <AbsoluteFill style={{top: 1080}}>
     <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transformOrigin: '0 0', transform: `translate(${cam.tx}px, ${cam.ty}px) scale(${cam.k})`}}>
       <div style={{position: 'absolute', left: -200, top: -60, width: 2320, height: 1300}}><Paper color="#4b3527" /></div>
       <div style={{position: 'absolute', left: -200, top: -60, width: 2320, height: 1300,
         background: 'linear-gradient(180deg, rgba(150,100,60,0.22) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0.14) 50%, rgba(0,0,0,0.34) 100%)'}} />
       <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+        {[[0, 40, 'rgba(176,104,74,0.55)'], [40, 150, 'rgba(140,82,56,0.28)'], [190, 230, 'rgba(90,58,40,0.22)'], [470, 260, 'rgba(70,44,30,0.25)'], [760, 400, 'rgba(40,26,18,0.3)']].map(([y, h, c], i) =>
+          <path key={'st' + i} fill={c as string} d={`M -200 ${(y as number) + (i ? 6 * Math.sin(i * 3) : 0)} ${Array.from({length: 24}, (_, j) => `L ${-200 + j * 101} ${(y as number) + (i ? 9 * Math.sin(j * 0.7 + i * 2) + (random('stj' + i + j) - 0.5) * 6 : 0)}`).join(' ')} L 2220 ${(y as number) + (h as number)} L -200 ${(y as number) + (h as number)} Z`} />)}
+        {Array.from({length: 90}, (_, i) => { const x = -100 + random('px' + i) * 2120, y = 4 + random('py' + i) * 30, r = 1.5 + random('pr' + i) * 4;
+          return <ellipse key={'pb' + i} cx={x} cy={y} rx={r} ry={r * 0.75} fill={random('pc' + i) > 0.5 ? 'rgba(214,170,140,0.55)' : 'rgba(70,35,22,0.5)'} />; })}
         {Array.from({length: 120}, (_, i) => { const x = random('sx' + i) * 1920, y = 10 + random('sy' + i) * 1060, r = 1.5 + random('sr' + i) * 5;
           return <g key={i}><ellipse cx={x} cy={y} rx={r} ry={r * 0.7} fill={`rgba(25,15,10,${0.3 + random('so' + i) * 0.35})`} />
             <ellipse cx={x - r * 0.25} cy={y - r * 0.25} rx={r * 0.4} ry={r * 0.22} fill="rgba(220,180,140,0.12)" /></g>; })}
@@ -121,11 +129,11 @@ const Section: React.FC = () => {
       </svg>
     </div>
     <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-      {f < P0 + 4 && <Leader x1={ca[0]} y1={ca[1]} x2={1330} y2={118} a={at('workers')} />}
+      {f < P0 + 4 && <Leader x1={ca[0]} y1={ca[1]} x2={ca[0] + 140} y2={ca[1] - 120} a={at('workers')} />}
       <Leader x1={qa[0]} y1={qa[1]} x2={qa[0] - 150} y2={qa[1] - 150} a={P1 + 2} />
       <Leader x1={ba[0]} y1={ba[1]} x2={ba[0] + 60} y2={ba[1] - 190} a={P1 + 8} />
     </svg>
-    {f < P0 + 4 && <Plate t="CHAMBERS" x={1330} y={98} a={at('workers')} />}
+    {f < P0 + 4 && <Plate t="CHAMBERS" x={ca[0] + 140} y={ca[1] - 142} a={at('workers')} />}
     <Plate t="QUEEN" x={qa[0] - 150} y={qa[1] - 172} a={P1 + 2} align="right" />
     <Plate t="BROOD" x={ba[0] + 60} y={ba[1] - 212} a={P1 + 8} />
     <div style={{position: 'absolute', left: 40, top: 34, background: 'rgba(14,11,9,0.7)', padding: '5px 10px', fontFamily: SANS, fontWeight: 500, fontSize: 15,
