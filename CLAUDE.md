@@ -7,6 +7,12 @@ PRODUCTION_LOG.md, QUALITY_CHECKLIST.md, TRAINING_PLAN.md (sve u docs/colony_und
 Ne izgleda kao AI: bez Montserrat VERZALA i žutog karaoke titla, bez lažnog drmanja kamere na pravom snimku. Vrsta na snimku = vrsta u tekstu.
 Tekst ispod (PROOF MODE) je istorija starog tech kanala; tehnički pipeline i dalje važi.
 
+## ŠTEDNJA TOKENA (korisnik traži minimalnu potrošnju)
+- Render+QC: `tools/rq.sh <Comp> out/x.mp4` (3 linije izlaza). Probni kadrovi: `tools/st.sh <Comp> 30 150 270` → `out/sheet.jpg` (480 px po kadru, pregledaj samo to).
+- Nikad ne čitaj ceo veliki fajl: `grep -n` pa `sed -n a,bp`. Izlaz komandi seci (`| tail -3`). Bez ponovnog čitanja posle izmene.
+- Isključeni nepotrebni dodaci (social-media-skills ~35k tok/sesiji): `.claude/settings.json`. Token Shield instaliran (/token-shield:advisor).
+- Odgovori korisniku kratki, na srpskom. Agenti samo kad baš treba (svaki kreće od nule = skupo).
+
 # Projekat: YouTube kanal "PROOF MODE" (radni naziv) — automatski animirani explainer
 
 Korisnik priča srpski: odgovaraj na srpskom. Želi da radiš samostalno, bez pitanja; sme sve da se
