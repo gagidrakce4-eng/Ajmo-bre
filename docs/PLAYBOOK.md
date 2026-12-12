@@ -218,3 +218,35 @@ Crvena slova na tamnoj pozadini u H.264 (4:2:0) dobijaju "stepenaste" ivice jer 
 - **Upload defaults** – podesi kategoriju Science & Technology, jezik engleski i TECHLEAK blok + subscribe link u opisu, da se ne kuca svaki put.
 - **Ad categories → Sensitive** (alkohol, kocka) – važi tek posle monetizacije. On tvrdi da se tako dobija veći RPM; to nije provereno, pa odluči tada.
 - **Vreme objave** – Analytics → Audience → "When your viewers are on YouTube". Objavi 1–2 h pre najtamnijeg (najaktivnijeg) dela grafikona. Sa malo pratilaca grafikon je prazan; tada ostaje 18h po srpskom vremenu (podne u New Yorku).
+
+## 18. Režiserska pravila iz drugog projekta (Point Roberts short, ocena 4 → 8,7; 2026-12-12)
+Preneto samo ono što važi i za naše duge dokumentarce. Ako se nešto kosi sa §1 (pravila korisnika), §1 ima prednost.
+
+**Pet pitanja za SVAKI element na ekranu** (svaka ispravka korisnika u tom projektu bila je jedno od njih):
+1. **Ko** to govori ili radi? (citat ima ime i izvor; oblačić izlazi iz pravog govornika)
+2. **Gde** je to stvarno? (slika/oznaka stoji na pravom mestu: firma na svom logu, grad na svojoj tački mape)
+3. **Kada** ulazi? Tačno na svoju izgovorenu reč, ne ranije.
+4. **Koliko** traje? Odlazi sa svojom rečenicom; natpis i ono na šta pokazuje ulaze i izlaze ZAJEDNO, istom animacijom.
+5. **Šta reaguje** na reč? Stvar koju narator pomene mora da se pomeri, osvetli ili označi.
+
+**Test stvarnog sveta (uzrok → posledica):** prvo uzrok pa posledica (linija se iscrta pa se tek onda boji; podaci stignu pa tek onda raste grafikon). Da li bi se to ovako desilo u stvarnosti?
+
+**Bez odsečenih ivica:** predmeti su celi (bez isečenih krajeva fotografije); linije počinju van kadra ili na izvoru, a završavaju se ispod predmeta ili na cilju, nikad u prazno; ništa ne prelazi preko natpisa, titlova ni granica oblika.
+
+**Rekvizit/slika (ček-lista pre rendera):** centriran u svom prostoru, ~20–35% njegove veličine; ulazi 0–1 s posle odlaska prethodnog elementa; izlazi zajedno sa svojim natpisom; najviše 1–2 slična predmeta odjednom, jedan pored drugog, nikad gomila.
+
+**Brojevi:** odbrojavanje kroz 1–3 međuvrednosti i staje TAČNO na izgovorenu reč; broj nikad ne ostaje zamrznut između dve vrednosti; dok broj stoji, nešto drugo se pomera. Na ekranu tačna vrednost iz izvora i kad narator zaokružuje ("just over 200" → 235). Završni broj u jedinici koju gledalac oseti (po osobi, po danu, "koliko plata").
+
+**Glas nikad ne čeka animaciju.** Animacija se uklapa u glas; pauze u glasu samo kad to traži priča (≤ 3 s).
+
+**Pokret:** ništa se ne kreće istom brzinom u istom smeru u isto vreme; sve ubrzava i usporava (ease). Promena tokom neprekidnog pokreta kamere se primeti, preko reza se izgubi. Isti efekat posle 2 ponavljanja slabi: ne treći put.
+
+**Stil slike nosi značenje:** arhivski/sepija grade = prošlost, plavi "blueprint" raster = poređenje veličina ili brojeva, ravan čist dijagram = kako nešto radi. Bira se po poglavlju, ne nasumično.
+
+**Šale (1–3 po videu, samo ako odgovaraju temi):** prvo postavka pa isplata; pada tačno na reč; ima svoj trenutak (muzika utihne, narator ćuti ~1 s); vraća nešto iz SAME priče (callback), nije opšta reakcija; više prikazana nego izgovorena (ozbiljan natpis sa smešnim detaljem, lažni trag: pogrešan odgovor se precrta pa udari pravi); ista šala nikad dvaput; seče se malo pre nego što gledalac očekuje. Tuđi mem-klipovi = rizik Content ID-a → ne u monetizovanom videu (vidi §7).
+
+**Završnica:** vrati početni kadar sa jednom promenom (odgovor na pitanje iz hooka) ILI jedna slika koja objašnjava celu priču. Najjači trenutak ide na kraj jer se kraj najbolje pamti.
+
+**Radni redosled (manje krugova ispravki):** kratak opis → numerisan storyboard gde za svaki kadar piše "šta gledalac razume za 3 s" → odobrenje → kod. Za element koji nikad nismo pravili: prvo 3 statične varijante (sigurna / smela / neočekivana), korisnik bira, pa tek onda animacija.
+
+**Tehnika:** fontovi lokalno (@fontsource), da render ne pada bez interneta; za svaki preuzet materijal u kredite ide izvor, licenca i godina; neslobodna licenca = ne koristi.

@@ -6,6 +6,8 @@ budi iskren o vremenu, meri pre nego što obećaš.
 Radimo u cloud sesiji; korisnikov PC je na drugom Claude nalogu (nema Remote Control), ali ima
 NVIDIA karticu i pokreće "glasovnu stanicu" (vidi dole). Gotov MP4 + thumbnail + opis šalješ kroz chat.
 
+**Pre svakog rendera nove epizode:** pokreni skill `director-check` (`.claude/skills/director-check/SKILL.md`) i poštuj `docs/PLAYBOOK.md` (§1 ima prednost, §18 = režiserska pravila).
+
 ## Stil (inspiracija: @PopTheoryAi — samo stil, ništa ne kopiramo)
 Jedno neprekidno tamno "platno" (tačkasta mreža, zrno), elementi se pojavljuju u ritmu naracije:
 kartice vesti (krem papir), citati sa markerom, pečati VERIFIED/REPORTED/UNPROVEN, vremenske linije,
