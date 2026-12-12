@@ -298,3 +298,16 @@ Već postoje: `@remotion/light-leaks`, `d3-geo`+`world-atlas` (prave karte).
 - Demo: kompozicija `CraftDemo` (`src/CraftDemo.tsx`). look.py: pokret **1.8/255** (e01: 0.3), nema zamrznutog dela, G2 PASS.
 - Pravilo: geometrijski savršene linije, kartice i ravne pozadine bez teksture = AI izgled. Svaki kadar dobija bar jedno od: zrno, drift kamere, ručni potez, papir/senku.
 - Fontovi samo lokalno (`@fontsource`). `@remotion/google-fonts` puca na cloud serveru, pa je `Sample.tsx` prebačen na `@fontsource/montserrat`.
+
+## §21 NOVA TEMA KANALA: mravi i mravlji svet (od 12.12.2026)
+- Kanal prelazi na dokumentarne priče o mravima. Sva pravila iznad važe, posebno §18–§20 (ručni zanat, kolaž, flomaster).
+- Glavni vizuel su PRAVI snimci i makro fotografije mrava. `tools/commons.py` pretražuje i skida sa Wikimedia Commons:
+  - uzima samo licence za komercijalnu upotrebu (PD, CC0, CC BY, CC BY-SA), a NC i ND odbacuje;
+  - webm/ogv pretvara u mp4;
+  - autora i licencu piše u `credits.json`, odakle idu u opis videa (CC BY je OBAVEZAN pripis).
+- Dobri izvori:
+  - Commons, pa i dodatni video materijali naučnih radova (PLOS, Nature Comms, CC BY): pravi eksperimenti;
+  - iNaturalist (samo CC0 i CC BY fotografije);
+  - Pexels i Pixabay (besplatna licenca, traže besplatan API ključ).
+- NE uzimamo klipove iz BBC, NatGeo, Netflix ili YouTube dokumentaraca, ni "samo 3 s". Content ID hvata i kratke isečke: preti claim, prihod ide njima ili video bude blokiran. Ako je zaštićeno, ne koristimo.
+- Okruženje: cloud okruženje "Ajmo-bre" ima otvoren internet (od korisnika odobreno 12.12.2026).
