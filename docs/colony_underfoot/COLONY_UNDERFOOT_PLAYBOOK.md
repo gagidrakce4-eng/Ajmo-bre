@@ -11,7 +11,14 @@ Gde se pravila sudare, prednost ima brief (npr. „nema mehaničkog reza na N se
   - **IBM Plex Sans** za titlove, etikete i izvore. Etikete su VERZAL sa razmakom 0.12em i malim slovima (16–22 px).
   - NE: Montserrat 900 VERZAL, žuta karaoke reč, Permanent Marker („YouTube/AI“ izgled; korisnik odbio 12.12.2026).
 - Titl: rečenični oblik (velika i mala slova), 46–54 px, bela boja sa mekom senkom, 1–2 reda. Buduće reči su blago prigušene. Nema skakanja ni skaliranja reči.
-- Linije anotacija: mastilo, debljina 3–5 px pri 1080p, crtaju se potezom. Bez debelih flomaster crta.
+- **OZNAKE (korisnik, 12.12.2026: krem tekst i krug su „užasni, loše se vide“):**
+  - Bele oznake na tamnoj pločici: rgba(14,11,9,.88), crvena leva ivica 4 px, IBM Plex Sans 600, **24 px**, VERZAL, razmak 0.07em. Pojavljuju se brisanjem sleva (9 kadrova).
+  - Linija oznake počinje belom tačkom NA objektu i završava se na IVICI pločice. Nikad ne prelazi tekst.
+  - Pokazivanje na objekat u pravom snimku radi se **čistom belom strelicom** (7 px, puni trougaoni vrh, senka). Crta se jednom i STOJI. Kadar je tada statičan (bez zuma), da cilj ne beži.
+  - NE: krugovi oko objekta, krem tekst bez podloge, sitan tekst (< 20 px).
+- Kartica vrste: tamna pločica gore levo; serifni naziv 40 px, ispod rod u italiku sa lokacijom 21 px.
+- Titl: Plex Sans 600, 50 px, čista bela sa jakom senkom, plus blagi tamni prelaz na dnu kadra.
+- Ilustrovani mravi: BOČNI pogled (`src/antSide.tsx`): IK noge, stopala zaključana, tronožac. Kamera ulazi u komoru da se mrav vidi izbliza (oko 100 px).
 
 ## Svaki vizual se klasifikuje (§25)
 REAL FOOTAGE / REAL PHOTOGRAPHY / 2D EXPLAINER / 3D RECONSTRUCTION / SIMULATION / GENERATED ILLUSTRATION.

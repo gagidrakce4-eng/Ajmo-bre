@@ -11,3 +11,8 @@
   - look.py: pokret 4.6/255 (u ljudskom opsegu), −14.9 LUFS, TP −1.3, G0/G2/G3 PASS, bez upozorenja.
 - NAUČENO (miks): sidechaincompress se završava sa signalom koji ga upravlja → glas za sidechain MORA imati apad=whole_dur, inače podloga utihne posle glasa.
 - NAUČENO (faster-whisper): verzija PyAV ne odgovara → zvuk dati kao numpy niz (ffmpeg f32le 16 kHz), ne kao putanju do fajla.
+- 12.12.2026 a00 v2 ocena korisnika **4/10**. Mane: loša boja i sitan tekst, „užasan“ krug, linije preko teksta.
+- 12.12.2026 a00 v3:
+  - uvedene pločice, statična bela strelica, bočni IK mrav (antSide.tsx), kamera ulazi u komoru matice, rez nazad na snimak;
+  - look.py: bez mrtvog kadra, −14.8 LUFS, pokret 3.9 (malo ispod 4.4: statičan prvi kadar i tamni presek).
+  - Reference viđene vizuelno (kontakt-listovi): PBS Eons (beli tekst na crnoj pločici dole levo, fotografije sa okvirom), Real Science (ilustrovani bočni mravi, jednostavne pune strelice, skala „~2 mm“).

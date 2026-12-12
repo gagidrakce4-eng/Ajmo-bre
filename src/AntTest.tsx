@@ -1,152 +1,196 @@
-// a00 — Colony Underfoot probni klip (10 s). Pravila: docs/colony_underfoot/COLONY_UNDERFOOT_PLAYBOOK.md
-// S1 REAL FOOTAGE (NPS, Pogonomyrmex sp.) -> S2 2D RECONSTRUCTION (presek gnezda po Tschinkel 2004) -> S3 REAL FOOTAGE (ulaz, krupno)
+// a00 v3 — Colony Underfoot probni klip (10 s). Pravila: docs/colony_underfoot/COLONY_UNDERFOOT_PLAYBOOK.md
+// S1 REAL FOOTAGE (NPS, Pogonomyrmex sp., statičan kadar) -> S2 2D RECONSTRUCTION (presek po Tschinkel 2004; kamera ulazi u komoru matice)
+// -> rez -> S3 REAL FOOTAGE (ulaz, bliže). Oznake: bele na tamnoj pločici; linija nikad ne prelazi tekst.
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, OffthreadVideo, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
 import {CameraMotionBlur} from '@remotion/motion-blur';
 import '@fontsource/source-serif-4/600.css';
-import '@fontsource/source-serif-4/400-italic.css';
 import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-sans/500-italic.css';
-import {Grain, MarkerStroke, Paper, land, roughEllipse} from './craft';
-import {Ant, walk} from './ant2d';
+import {Grain, MarkerStroke, Paper, land} from './craft';
+import {AntSide, roam} from './antSide';
 import W from '../episodes/a00_red_ant_test/words.json';
 
 const SERIF = '"Source Serif 4", serif', SANS = '"IBM Plex Sans", sans-serif';
-const INK = '#efe6d2', ANT = '#9c2f22', CAV = '#1a110c';
+const INK = '#efe6d2', CAV = '#140d09', RED = '#c0392b';
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const FPS = 30, fr = (s: number) => Math.round(s * FPS);
 const at = (w: string, n = 0) => fr(W.words.filter((x) => x.w.replace(/[.,]/g, '') === w)[n].s);
 export const ANT_DUR = fr(10);
-const T1 = at('Thousands') - 7, T2 = fr(W.words[W.words.length - 1].e) + 6; // spust / povratak
-const ink = 3;
-const SC = 1.5, TX = 960 - 960 * SC; // priblizen presek (mrav ~32 px)
+const T1 = at('Thousands') - 7;                       // spust pod zemlju
+const P0 = at('and') - 2, P1 = P0 + 22;               // kamera ulazi u komoru matice
+const T2 = fr(W.words[W.words.length - 1].e) + 5;     // rez nazad na pravi snimak
 
-// ---------- presek gnezda (koordinate panela 1920 x 1400; vrh = povrsina) ----------
-const SHAFT = [[960, 0], [955, 80], [962, 170], [956, 260], [963, 360], [955, 470], [961, 600], [954, 720], [959, 860]];
-// komore: [cx, cy, rx, ry] — najvece pri vrhu, razmak raste sa dubinom (Tschinkel 2004)
-const CH: number[][] = [[1040, 118, 250, 24], [880, 255, 215, 22], [1050, 420, 160, 20], [880, 620, 125, 19], [1020, 850, 95, 17]];
+// ---------- oznaka: tamna pločica, beli tekst, crvena ivica; otkriva se brisanjem ----------
+const Plate: React.FC<{t: string; x: number; y: number; a: number; size?: number; align?: 'left' | 'right'}> = ({t, x, y, a, size = 24, align = 'left'}) => {
+  const f = useCurrentFrame();
+  const k = interpolate(f, [a, a + 9], [0, 1], {...cl, easing: land});
+  if (k <= 0) return null;
+  return <div style={{position: 'absolute', left: align === 'left' ? x : undefined, right: align === 'right' ? 1920 - x : undefined, top: y,
+    background: 'rgba(14,11,9,0.88)', padding: '8px 16px 9px 13px', borderLeft: `4px solid ${RED}`, color: '#fff', fontFamily: SANS, fontWeight: 600,
+    fontSize: size, letterSpacing: '0.07em', whiteSpace: 'nowrap', clipPath: `inset(0 ${(1 - k) * 100}% 0 0)`, transform: `translateX(${(1 - k) * -10}px)`,
+    boxShadow: '0 4px 14px rgba(0,0,0,0.35)'}}>{t}</div>;
+};
+// linija oznake: tačka na objektu -> ivica pločice (crta se od objekta ka pločici)
+const Leader: React.FC<{x1: number; y1: number; x2: number; y2: number; a: number}> = ({x1, y1, x2, y2, a}) => {
+  const f = useCurrentFrame();
+  const k = interpolate(f, [a - 6, a + 2], [0, 1], {...cl, easing: land});
+  if (k <= 0) return null;
+  return <g style={{filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.7))'}}>
+    <circle cx={x1} cy={y1} r={5 * Math.min(1, k * 2)} fill="#fff" />
+    <line x1={x1} y1={y1} x2={x1 + (x2 - x1) * k} y2={y1 + (y2 - y1) * k} stroke="#fff" strokeWidth={2.2} />
+  </g>;
+};
+
+// ---------- presek gnezda (koordinate panela; vrh = površina) ----------
+const SX = 958;
+const SHAFT = [[SX, 0], [SX - 9, 70], [SX - 2, 150], [SX + 11, 230], [SX + 4, 330], [SX - 10, 430], [SX - 3, 520], [SX + 10, 610], [SX + 2, 700], [SX - 8, 790], [SX, 880]];
+const CH: number[][] = [[1050, 120, 250, 30], [870, 262, 215, 28], [1050, 430, 165, 25], [840, 630, 150, 32], [1020, 850, 100, 21]];
+const Q = CH[3];
 const chamberPts = ([cx, cy, rx, ry]: number[], seed: string) => {
   const top: number[][] = [], bot: number[][] = [];
-  for (let i = 0; i <= 24; i++) {
-    const u = -1 + (2 * i) / 24, j = (random(seed + i) - 0.5) * 3;
-    top.push([cx + u * rx, cy - ry * 1.5 * Math.pow(1 - u * u, 0.55) + j]);
-    bot.push([cx + u * rx, cy + ry * 0.35 * Math.pow(1 - u * u, 0.8) + j * 0.5]);
+  for (let i = 0; i <= 28; i++) {
+    const u = -1 + (2 * i) / 28, j = (random(seed + i) - 0.5) * 2.5;
+    top.push([cx + u * rx, cy - ry * 1.35 * Math.pow(1 - u * u, 0.5) + j]);
+    bot.push([cx + u * rx, cy + ry * 0.4 * Math.pow(1 - u * u, 0.7) + j * 0.4]);
   }
   return [...top, ...bot.reverse(), top[0]];
 };
-const off = (pts: number[][], dx: number) => pts.map(([x, y]) => [x + dx, y]);
+const floorY = (c: number[], x: number) => { const u = Math.max(-1, Math.min(1, (x - c[0]) / c[2])); return c[1] + c[3] * 0.4 * Math.pow(1 - u * u, 0.7) - 1; };
+
+const camera = (f: number) => {
+  const e = interpolate(f, [P0, P1], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
+  const breathe = interpolate(f, [T1 + 10, P0], [0, 0.07], cl) * (1 - e) + interpolate(f, [P1, T2], [0, 0.22], cl); // spor stalan push (nema mrtvog kadra)
+  const k = 1 + e * 2.15 + breathe, cx = 960 + (Q[0] - 20 - 960) * e, cy = 540 + (Q[1] - 18 - 540) * e;
+  return {k, tx: 960 - cx * k, ty: 540 - cy * k};
+};
 
 const Section: React.FC = () => {
   const f = useCurrentFrame();
-  const s0 = T1 + 4;
-  const lab = (t: string, x: number, y: number, a: number, lx?: number, ly?: number) => {
-    const k = interpolate(f, [a, a + 8], [0, 1], {...cl, easing: land});
-    return <g opacity={k}>
-      {lx !== undefined && <line x1={lx} y1={ly} x2={x - 8} y2={y - 6} stroke={INK} strokeWidth={1.1} strokeDasharray={`${k * 300} 300`} />}
-      <text x={x} y={y} fill={INK} style={{fontFamily: SANS, fontWeight: 600, fontSize: 14, letterSpacing: '0.14em'}}>{t}</text>
-    </g>;
-  };
-  // mravi: putanje po oknu i po podu komora; razlicita brzina, faza, velicina (varijacija, ne sinhronizacija)
-  const paths: {pts: number[][]; n: number; base: number}[] = [
-    {pts: SHAFT, n: 7, base: 2.2},
-    ...CH.slice(0, 3).map((c) => ({pts: [[c[0] - c[2] * 0.8, c[1] - 3], [c[0], c[1] - 1], [c[0] + c[2] * 0.8, c[1] - 3]], n: 3, base: 1.3})),
-    {pts: [[CH[4][0] - 60, CH[4][1] - 3], [CH[4][0] + 60, CH[4][1] - 3]], n: 2, base: 0.9},
-  ];
-  const Q = CH[3];
-  return <AbsoluteFill style={{top: 1080, height: 1700}}>
-    <Paper color="#4a3426" />
-    {/* slojevi tla: tamnije sa dubinom */}
-    <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(120,80,50,0.25) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.38) 100%)'}} />
-    <svg width={1920} height={1700} style={{position: 'absolute'}}><g transform={`translate(${TX} 0) scale(${SC})`}>
-      {/* kamencici i korenje (razmera: kamen par mm = par px) */}
-      {Array.from({length: 70}, (_, i) => <ellipse key={i} cx={random('sx' + i) * 1920} cy={20 + random('sy' + i) * 1300} rx={2 + random('sr' + i) * 6} ry={1.5 + random('sq' + i) * 4}
-        fill={`rgba(20,12,8,${0.25 + random('so' + i) * 0.3})`} />)}
-      <MarkerStroke pts={[[0, 2], [1920, 4]]} at={s0 - 4} dur={6} color={INK} size={ink} />
-      {/* okno: supljina + ivice mastilom */}
-      <polyline points={SHAFT.map((p) => p.join(',')).join(' ')} fill="none" stroke={CAV} strokeWidth={20} strokeLinejoin="round" strokeLinecap="round" />
-      <MarkerStroke pts={off(SHAFT, -9.5)} at={s0} dur={16} color={INK} size={ink} />
-      <MarkerStroke pts={off(SHAFT, 9.5)} at={s0 + 2} dur={16} color={INK} size={ink} />
-      {CH.map((c, i) => { const pts = chamberPts(c, 'ch' + i); const a = s0 + 4 + i * 4;
-        return <g key={i}><polygon points={pts.map((p) => p.join(',')).join(' ')} fill={CAV} opacity={interpolate(f, [a, a + 8], [0, 1], cl)} />
-          <MarkerStroke pts={pts} at={a} dur={14} color={INK} size={ink} /></g>; })}
-      {/* okno ponovo preko komora: ulaz iz okna u komoru ostaje otvoren */}
-      <polyline points={SHAFT.map((p) => p.join(',')).join(' ')} fill="none" stroke={CAV} strokeWidth={17} strokeLinejoin="round" strokeLinecap="round" />
-      {/* leglo pored matice (donja trecina gnezda) */}
-      {Array.from({length: 9}, (_, i) => <ellipse key={'b' + i} cx={Q[0] + 30 + i * 9 + random('bx' + i) * 4} cy={Q[1] - 4 - random('by' + i) * 6} rx={3.2} ry={2.2}
-        fill="#e9dcc0" opacity={interpolate(f, [s0 + 20, s0 + 26], [0, 0.95], cl)} />)}
-      {paths.map((p, pi) => Array.from({length: p.n}, (_, i) => {
-        const sd = `a${pi}-${i}`, w = walk(p.pts, f, sd, p.base * (0.8 + random(sd) * 0.4), 13, random(sd + 'o'));
-        const vis = interpolate(f, [s0 + 10 + random(sd + 't') * 12, s0 + 14 + random(sd + 't') * 12], [0, 1], cl);
-        return <g key={sd} opacity={vis}><Ant {...w} seed={sd} f={f} L={20 + random(sd + 'L') * 5} color={ANT} /></g>;
-      }))}
-      <g opacity={interpolate(f, [s0 + 18, s0 + 24], [0, 1], cl)}>
-        <Ant x={Q[0] - 25} y={Q[1] - 5} angle={-8} phase={0} seed="queen" f={f} L={30} color="#7d2519" queen />
-      </g>
-      {lab('CHAMBERS', 1310, 70, at('workers'), 1250, 104)}
-      {lab('QUEEN', 640, 575, at('not'), Q[0] - 48, Q[1] - 14)}
-      {lab('BROOD', 1080, 575, at('not') + 6, Q[0] + 72, Q[1] - 12)}
-    </g></svg>
+  const s0 = T1 + 4, cam = camera(f);
+  const P = (x: number, y: number) => [x * cam.k + cam.tx, y * cam.k + cam.ty];
+  const workers: React.ReactNode[] = [];
+  CH.forEach((c, ci) => {
+    const n = ci === 3 ? 2 : ci === 4 ? 2 : 5;
+    for (let i = 0; i < n; i++) {
+      const sd = `w${ci}-${i}`;
+      const r = roam(f, sd, c[0] - c[2] * 0.72, c[0] + c[2] * 0.72, (ci === 3 ? 0.55 : 0.9) * (0.8 + random(sd) * 0.45), random(sd + 's'));
+      const L = 23 + random(sd + 'L') * 5;
+      workers.push(<g key={sd} transform={`translate(${r.x} ${floorY(c, r.x)}) scale(${r.dir * r.sx} 1)`}
+        opacity={interpolate(f, [s0 + 8 + random(sd + 't') * 14, s0 + 12 + random(sd + 't') * 14], [0, 1], cl)}>
+        <AntSide d={r.d} f={f} seed={sd} L={L} /></g>);
+    }
+  });
+  // saobraćaj u oknu: gore uz desni zid, dole uz levi (petlja sa nestajanjem na krajevima)
+  for (let i = 0; i < 6; i++) {
+    const sd = `s${i}`, up = i % 2 === 0, span = 860;
+    let d = 0; for (let j = 0; j < f; j++) d += 1.3 * (0.75 + 0.35 * random(sd + Math.floor(j / 20)));
+    const u = (random(sd + 'o') * span + d) % span, y = up ? 880 - u : 20 + u;
+    const fade = Math.min(1, u / 60, (span - u) / 60);
+    workers.push(<g key={sd} transform={`translate(${SX + (up ? 11 : -11)} ${y}) rotate(${up ? -90 : 90})`} opacity={fade * interpolate(f, [s0 + 6, s0 + 12], [0, 1], cl)}>
+      <AntSide d={d} f={f} seed={sd} L={22} /></g>);
+  }
+  const qa = P(Q[0] - 100, floorY(Q, Q[0] - 100) - 13), ba = P(Q[0] + 2, floorY(Q, Q[0]) - 7), ca = P(CH[0][0] + 120, CH[0][1] - 20);
+  return <AbsoluteFill style={{top: 1080}}>
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transformOrigin: '0 0', transform: `translate(${cam.tx}px, ${cam.ty}px) scale(${cam.k})`}}>
+      <div style={{position: 'absolute', left: -200, top: -60, width: 2320, height: 1300}}><Paper color="#4b3527" /></div>
+      <div style={{position: 'absolute', left: -200, top: -60, width: 2320, height: 1300,
+        background: 'linear-gradient(180deg, rgba(150,100,60,0.22) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0.14) 50%, rgba(0,0,0,0.34) 100%)'}} />
+      <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
+        {Array.from({length: 120}, (_, i) => { const x = random('sx' + i) * 1920, y = 10 + random('sy' + i) * 1060, r = 1.5 + random('sr' + i) * 5;
+          return <g key={i}><ellipse cx={x} cy={y} rx={r} ry={r * 0.7} fill={`rgba(25,15,10,${0.3 + random('so' + i) * 0.35})`} />
+            <ellipse cx={x - r * 0.25} cy={y - r * 0.25} rx={r * 0.4} ry={r * 0.22} fill="rgba(220,180,140,0.12)" /></g>; })}
+        {[[300, 0, 40, 260], [1500, 0, -30, 330], [1720, 0, 25, 180]].map(([x, y0, b, h], i) =>
+          <path key={'r' + i} d={`M ${x} ${y0} C ${x + b} ${h * 0.3} ${x - b} ${h * 0.6} ${x + b * 0.5} ${h}`} stroke="rgba(30,18,12,0.55)" strokeWidth={3} fill="none" />)}
+        <MarkerStroke pts={[[-200, 2], [2120, 4]]} at={s0 - 4} dur={6} color={INK} size={3} />
+        <polyline points={SHAFT.map((p) => p.join(',')).join(' ')} fill="none" stroke={CAV} strokeWidth={30} strokeLinejoin="round" strokeLinecap="round" />
+        <MarkerStroke pts={SHAFT.map(([x, y]) => [x - 15, y])} at={s0} dur={14} color={INK} size={2.6} />
+        <MarkerStroke pts={SHAFT.map(([x, y]) => [x + 15, y])} at={s0 + 1} dur={14} color={INK} size={2.6} />
+        {CH.map((c, i) => { const pts = chamberPts(c, 'ch' + i); const a = s0 + 2 + i * 3;
+          return <g key={i}><polygon points={pts.map((p) => p.join(',')).join(' ')} fill={CAV} opacity={interpolate(f, [a, a + 8], [0, 1], cl)} />
+            <MarkerStroke pts={pts} at={a} dur={12} color={INK} size={2.6} /></g>; })}
+        <polyline points={SHAFT.map((p) => p.join(',')).join(' ')} fill="none" stroke={CAV} strokeWidth={27} strokeLinejoin="round" strokeLinecap="round" />
+        {/* leglo kod matice (donja trećina gnezda): larve (C-oblik) i lutke */}
+        {Array.from({length: 11}, (_, i) => { const x = Q[0] - 28 + (i % 6) * 10.5 + random('bx' + i) * 3, y = floorY(Q, x) - 3 - Math.floor(i / 6) * 6;
+          return <ellipse key={'b' + i} cx={x} cy={y} rx={i % 4 === 0 ? 5.5 : 4} ry={2.8} fill="#efe3c8" stroke="#b9a483" strokeWidth={0.5}
+            opacity={interpolate(f, [s0 + 14, s0 + 20], [0, 1], cl)} transform={`rotate(${(random('br' + i) - 0.5) * 50} ${x} ${y})`} />; })}
+        <g transform={`translate(${Q[0] - 92} ${floorY(Q, Q[0] - 92)})`} opacity={interpolate(f, [s0 + 12, s0 + 18], [0, 1], cl)}>
+          <AntSide d={0} f={f} seed="queen" L={33} queen base="#7a2e17" dark="#2c0f06" /></g>
+        {workers}
+      </svg>
+    </div>
+    <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+      {f < P0 + 4 && <Leader x1={ca[0]} y1={ca[1]} x2={1330} y2={118} a={at('workers')} />}
+      <Leader x1={qa[0]} y1={qa[1]} x2={qa[0] - 150} y2={qa[1] - 150} a={P1 + 2} />
+      <Leader x1={ba[0]} y1={ba[1]} x2={ba[0] + 60} y2={ba[1] - 190} a={P1 + 8} />
+    </svg>
+    {f < P0 + 4 && <Plate t="CHAMBERS" x={1330} y={98} a={at('workers')} />}
+    <Plate t="QUEEN" x={qa[0] - 150} y={qa[1] - 172} a={P1 + 2} align="right" />
+    <Plate t="BROOD" x={ba[0] + 60} y={ba[1] - 212} a={P1 + 8} />
+    <div style={{position: 'absolute', left: 40, top: 34, background: 'rgba(14,11,9,0.7)', padding: '5px 10px', fontFamily: SANS, fontWeight: 500, fontSize: 15,
+      letterSpacing: '0.1em', color: 'rgba(255,255,255,0.85)'}}>ILLUSTRATIVE RECONSTRUCTION · BASED ON NEST CASTS</div>
   </AbsoluteFill>;
 };
 
-const Footage: React.FC = () => {
+// ---------- strelica: čista, crta se jednom i STOJI (kadar je statičan) ----------
+const Arrow: React.FC<{a: number}> = ({a}) => {
   const f = useCurrentFrame();
-  const z = f < T2 ? interpolate(f, [0, T1], [1, 1.07], cl) : interpolate(f, [T2, ANT_DUR], [1.38, 1.44], {...cl, easing: land});
-  const hole = at('hole'), sp = at('harvester');
-  const q = interpolate(f, [sp, sp + 10], [0, 1], {...cl, easing: land});
-  const e = interpolate(f, [hole + 8, hole + 16], [0, 1], {...cl, easing: land});
-  return <AbsoluteFill>
-    <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '955px 500px'}}>
-      <OffthreadVideo src={staticFile('ant/nps_harvester.mp4')} muted style={{width: 1920, height: 1080, objectFit: 'cover', filter: 'saturate(0.9) contrast(1.04)'}} />
-      {f < T2 && <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
-        <MarkerStroke pts={roughEllipse(955, 500, 175, 92, 'hole')} at={hole} dur={14} color={INK} size={ink} />
-        <line x1={1105} y1={440} x2={1105 + 150 * e} y2={440 - 110 * e} stroke={INK} strokeWidth={1.8} />
-      </svg>}
-    </AbsoluteFill>
-    {f < T2 && <div style={{position: 'absolute', left: 1268, top: 300, opacity: e, fontFamily: SANS, fontWeight: 600, fontSize: 19, letterSpacing: '0.14em', color: INK,
-      textShadow: '0 1px 4px rgba(0,0,0,0.6)'}}>NEST ENTRANCE</div>}
-    {f < T2 && <div style={{position: 'absolute', left: 84, top: 66, opacity: q, transform: `translateY(${(1 - q) * 10}px)`, color: INK, textShadow: '0 1px 6px rgba(0,0,0,0.55)'}}>
-      <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 42}}>Harvester ants</div>
-      <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 20, marginTop: 2, opacity: 0.9}}><i>Pogonomyrmex</i> sp. · Capitol Reef, Utah</div>
-    </div>}
-    <div style={{position: 'absolute', right: 40, bottom: 26, fontFamily: SANS, fontWeight: 500, fontSize: 15, color: 'rgba(239,230,210,0.7)'}}>Footage: NPS (public domain)</div>
+  const k = interpolate(f, [a, a + 11], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+  if (k <= 0) return null;
+  const h = interpolate(f, [a + 8, a + 13], [0, 1], {...cl, easing: land});
+  return <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0, filter: 'drop-shadow(0 2px 5px rgba(0,0,0,0.75))'}}>
+    <path d="M 1318 268 C 1250 300, 1150 352, 1098 410" fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - k} />
+    <g transform={`translate(1092 417) rotate(132) scale(${h})`}><path d="M 0 0 L -26 -14 L -20 0 L -26 14 Z" fill="#fff" /></g>
+  </svg>;
+};
+
+const Footage: React.FC<{close?: boolean}> = ({close}) => {
+  const f = useCurrentFrame();
+  const z = close ? interpolate(f, [T2, ANT_DUR], [1.12, 1.17], cl) : 1;
+  return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '955px 500px'}}>
+    <OffthreadVideo src={staticFile('ant/nps_harvester.mp4')} muted style={{width: 1920, height: 1080, objectFit: 'cover', filter: 'saturate(0.9) contrast(1.05)'}} />
   </AbsoluteFill>;
 };
 
 const World: React.FC = () => {
   const f = useCurrentFrame();
   const down = interpolate(f, [T1, T1 + 12], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
-  const drift = interpolate(f, [T1 + 16, at('not') + 2], [0, 420], {...cl, easing: Easing.inOut(Easing.quad)}) + interpolate(f, [at('not') + 2, T2 + 10], [0, 55], cl); // putovanje kamere ka dubljim komorama
-  const up = interpolate(f, [T2, T2 + 10], [0, 1], {...cl, easing: Easing.inOut(Easing.cubic)});
-  const y = (down * 1080 + drift) * (1 - up);
-  return <AbsoluteFill style={{transform: `translateY(${-y}px)`}}>
+  return <AbsoluteFill style={{transform: `translateY(${-down * 1080}px)`}}>
     <Footage />
-    {f >= T1 - 2 && f < T2 + 12 && <Section />}
-    {f >= T1 - 2 && f < T2 + 12 && <div style={{position: 'absolute', top: 1080 + 22 + drift, left: 40, fontFamily: SANS, fontWeight: 500, fontSize: 15,
-      color: 'rgba(239,230,210,0.6)', letterSpacing: '0.08em'}}>ILLUSTRATIVE RECONSTRUCTION · after nest casts (Tschinkel 2004)</div>}
+    {f < T1 + 1 && <><Arrow a={at('hole') + 2} /><Plate t="NEST ENTRANCE" x={1330} y={226} a={at('hole') + 8} /></>}
+    {f >= T1 - 2 && <Section />}
   </AbsoluteFill>;
 };
 
-// dokumentarni titl: recenica po recenica (do 7 reci), buduce reci blago prigusene
+// ---------- titl: čist, beo, čitljiv (blagi tamni prelaz dole) ----------
 const Captions: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   const groups: typeof W.words[] = []; let g: typeof W.words = [];
   W.words.forEach((w, i) => { g.push(w); if (/[.,]$/.test(w.w) || g.length >= 7 || i === W.words.length - 1) { groups.push(g); g = []; } });
   const cur = groups.find((gg, i) => t >= gg[0].s - 0.1 && t < (groups[i + 1]?.[0].s ?? gg[gg.length - 1].e + 0.6) - 0.1);
   if (!cur) return null;
-  return <div style={{position: 'absolute', bottom: 70, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 46, lineHeight: 1.25,
-    textShadow: '0 1px 2px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.6)'}}>
-    {cur.map((w, i) => <span key={i} style={{color: t >= w.s - 0.04 ? '#fbf7ef' : 'rgba(251,247,239,0.68)'}}>{w.w}{i < cur.length - 1 ? ' ' : ''}</span>)}
+  return <div style={{position: 'absolute', bottom: 66, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 50, lineHeight: 1.25,
+    color: '#fff', textShadow: '0 2px 3px rgba(0,0,0,1), 0 0 14px rgba(0,0,0,0.85)'}}>
+    {cur.map((w, i) => <span key={i} style={{opacity: t >= w.s - 0.04 ? 1 : 0.78}}>{w.w}{i < cur.length - 1 ? ' ' : ''}</span>)}
   </div>;
 };
 
 export const AntTest: React.FC = () => {
   const f = useCurrentFrame();
-  const fast = (f >= T1 - 1 && f <= T1 + 13) || (f >= T2 - 1 && f <= T2 + 11);
+  const fast = f >= T1 - 1 && f <= T1 + 13;
+  const sp = at('harvester');
   return <AbsoluteFill style={{background: '#000'}}>
-    {fast ? <CameraMotionBlur shutterAngle={180} samples={12}><World /></CameraMotionBlur> : <World />}
-    <Grain amount={0.06} vignette={0.32} />
+    {f < T2 ? (fast ? <CameraMotionBlur shutterAngle={180} samples={12}><World /></CameraMotionBlur> : <World />) : <Footage close />}
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 72%, rgba(0,0,0,0.42) 100%)'}} />
+    <Grain amount={0.05} vignette={0.28} />
+    {f < T1 && <div style={{position: 'absolute', left: 64, top: 58, background: 'rgba(14,11,9,0.88)', borderLeft: `4px solid ${RED}`, padding: '12px 22px 14px 18px',
+      clipPath: `inset(0 ${(1 - interpolate(f, [sp, sp + 10], [0, 1], {...cl, easing: land})) * 100}% 0 0)`}}>
+      <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 40, color: '#fff', lineHeight: 1.1}}>Harvester ants</div>
+      <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 21, color: 'rgba(255,255,255,0.85)', marginTop: 4}}><i>Pogonomyrmex</i> sp. · Capitol Reef, Utah</div>
+    </div>}
+    {(f < T1 || f >= T2) && <div style={{position: 'absolute', right: 40, top: 40, background: 'rgba(14,11,9,0.7)', padding: '5px 10px', fontFamily: SANS, fontWeight: 500,
+      fontSize: 15, color: 'rgba(255,255,255,0.85)'}}>Footage: NPS · public domain</div>}
     <Captions />
     <Audio src={staticFile('ant/a00_mix.wav')} />
   </AbsoluteFill>;

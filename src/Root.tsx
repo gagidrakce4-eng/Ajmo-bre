@@ -7,6 +7,7 @@ import {Doc} from './Doc';
 import {Sample} from './Sample';
 import {CraftDemo} from './CraftDemo';
 import {AntTest, ANT_DUR} from './AntTest';
+import {AntLab} from './AntLab';
 import {TL} from './types';
 
 const demo: TL = {fps: 30, durationInFrames: 90, scenes: [{start: 0, end: 90, layout: 'col', els: [{t: 'title', at: 5, text: 'Hello world', hl: 'world'}]}]};
@@ -26,5 +27,6 @@ export const Root: React.FC = () => (
       calculateMetadata={({props}: any) => ({durationInFrames: Math.round(props.dur * 30)})} />
     <Composition id="CraftDemo" component={CraftDemo} width={1920} height={1080} fps={30} durationInFrames={250} />
     <Composition id="AntTest" component={AntTest} width={1920} height={1080} fps={30} durationInFrames={ANT_DUR} />
+    <Composition id="AntLab" component={AntLab} width={1920} height={1080} fps={30} durationInFrames={60} />
   </>
 );
