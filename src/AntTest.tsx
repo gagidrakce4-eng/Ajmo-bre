@@ -19,7 +19,7 @@ const at = (w: string, n = 0) => fr(W.words.filter((x) => x.w.replace(/[.,]/g, '
 export const ANT_DUR = fr(10);
 const T1 = at('harvester') - 8;                       // spust pod zemlju (odlivak ~3.6 s)
 const P0 = at('live') - 3;                            // rez na pravi snimak gužve (odlivak ~2.7 s)
-const Q2 = fr(7.75);                                  // rez na jednu radnicu
+const Q2 = fr(7.1);                                   // rez na jednu radnicu (prazan pesak levo = mesto za tekst)
 
 // ---------- oznaka: tamna pločica, beli tekst, crvena ivica; otkriva se brisanjem ----------
 const Plate: React.FC<{t: string; x: number; y: number; a: number; size?: number; align?: 'left' | 'right'}> = ({t, x, y, a, size = 30, align = 'left'}) => {
@@ -78,14 +78,14 @@ const Clip: React.FC<{src: string; from: number; z0: number; z1: number; o: stri
 // kinetički tekst: reč po reč izranja iz maske, tanka crvena linija
 const Kinetic: React.FC<{lines: [string, number][]}> = ({lines}) => {
   const f = useCurrentFrame();
-  return <div style={{position: 'absolute', left: 96, top: 330}}>
+  return <div style={{position: 'absolute', left: 50, top: 130}}>
         {lines.map(([t, a], i) => <div key={i} style={{fontFamily: SERIF, fontWeight: 600, fontSize: 100, lineHeight: '116px', color: '#fff',
       textShadow: '0 2px 6px rgba(0,0,0,0.55), 0 0 40px rgba(0,0,0,0.45)', ...docIn(f, a, 16)}}>{t}</div>)}
   </div>;
 };
-const Species: React.FC<{a: number; name: string; sci: string; where: string}> = ({a, name, sci, where}) => {
+const Species: React.FC<{a: number; name: string; sci: string; where: string; x?: number; y?: number}> = ({a, name, sci, where, x = 70, y = 56}) => {
   const f = useCurrentFrame();
-  return <div style={{position: 'absolute', left: 70, top: 56, textShadow: '0 1px 3px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)'}}>
+  return <div style={{position: 'absolute', left: x, top: y, textShadow: '0 1px 3px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)'}}>
     <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 44, color: '#fff', lineHeight: 1.1, ...docIn(f, a, 16)}}>{name}</div>
     <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 21, color: 'rgba(255,255,255,0.88)', marginTop: 6, ...docIn(f, a + 7, 16)}}><i>{sci}</i> · {where}</div>
   </div>;
@@ -119,32 +119,17 @@ const World: React.FC = () => {
   </AbsoluteFill>;
 };
 
-// ---------- titl: čist, beo, čitljiv (blagi tamni prelaz dole) ----------
-const Captions: React.FC = () => {
-  const t = useCurrentFrame() / FPS;
-  const groups: typeof W.words[] = []; let g: typeof W.words = [];
-  W.words.forEach((w, i) => { g.push(w); if (/[.,]$/.test(w.w) || g.length >= 7 || i === W.words.length - 1) { groups.push(g); g = []; } });
-  const cur = groups.find((gg, i) => t >= gg[0].s - 0.1 && t < (groups[i + 1]?.[0].s ?? gg[gg.length - 1].e + 0.6) - 0.1);
-  if (!cur) return null;
-  return <div style={{position: 'absolute', bottom: 66, width: '100%', textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 50, lineHeight: 1.25,
-    color: '#fff', textShadow: '0 2px 3px rgba(0,0,0,1), 0 0 14px rgba(0,0,0,0.85)'}}>
-    {cur.map((w, i) => <span key={i} style={{opacity: t >= w.s - 0.04 ? 1 : 0.78}}>{w.w}{i < cur.length - 1 ? ' ' : ''}</span>)}
-  </div>;
-};
-
 export const AntTest: React.FC = () => {
   const f = useCurrentFrame();
   const fast = f >= T1 - 1 && f <= T1 + 13;
     return <AbsoluteFill style={{background: '#000'}}>
-    {f < P0 ? (fast ? <CameraMotionBlur shutterAngle={180} samples={12}><World /></CameraMotionBlur> : <World />)  : <><Clip src="ant/clips/badius_crowd.mp4" from={P0} z0={1} z1={1.06} o="60% 45%" />
+    {f < P0 ? (fast ? <CameraMotionBlur shutterAngle={180} samples={12}><World /></CameraMotionBlur> : <World />)  : <><Clip src="ant/clips/badius_crowd.mp4" from={P0} z0={1} z1={1.03} o="60% 45%" />
       {f >= Q2 && <AbsoluteFill><Clip src="ant/clips/badius_worker.mp4" from={Q2} z0={1.02} z1={1.08} o="52% 50%" /></AbsoluteFill>}</>}
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 72%, rgba(0,0,0,0.42) 100%)'}} />
     <Grain amount={0.05} vignette={0.28} />
     {f < T1 && <Species a={12} name="Harvester ants" sci="Pogonomyrmex sp." where="Capitol Reef, Utah" />}
     {f < T1 && <Credit t="Footage: NPS · public domain" />}
-    {f >= P0 && <><Species a={P0 + 6} name="Florida harvester ants" sci="Pogonomyrmex badius" where="Juno Dunes, Florida" />
-      <Kinetic lines={[['No boss.', at('not')], ['No orders.', at('orders')]]} /><Credit t="Footage: Bob Peterson · CC BY 2.0" /></>}
-    <Captions />
+    {f >= P0 && <><Species a={P0 + 6} x={1296} y={760} name="Florida harvester ants" sci="Pogonomyrmex badius" where="Juno Dunes, Florida" />
+      {f >= Q2 && <Kinetic lines={[['No boss.', Q2 + 4], ['No orders.', Q2 + 15]]} />}<Credit t="Footage: Bob Peterson · CC BY 2.0" /></>}
     <Audio src={staticFile('ant/a00_mix.wav')} />
   </AbsoluteFill>;
 };

@@ -53,3 +53,8 @@ Zabranjene fraze: „In the fascinating world of…“, „But that's not all…
 - Izvor: archive.org `Flickr-6775862735` "The Harvest", Bob Peterson, CC BY 2.0, P. badius (ista vrsta kao odlivak). Utisnut tekst u originalu → crop + lanczos upscale (720p izvor, malo mekano).
 - Videvo/Pexels/Commons API blokiraju automatsko preuzimanje — ne zaobilaziti; koristiti archive.org (radi) ili ručno skinute snimke od korisnika.
 - v7: korisnik — crvene crtice uz tekst izgledaju AI. NIKAKVE ukrasne linije uz tekst. Tekst ulazi kao u dokumentarcima: meko iz zamućenja (blur 9px→0, opacity, 10px pomak, blago sužavanje razmaka) — `docIn()` u src/AntTest.tsx.
+- v8 PRAVILO (korisnik, apsolutno): TEKST NIKAD NE SME PREKO MRAVA. Svaki tekst ide u prazan prostor.
+  Pre postavljanja: `python3 -I tools/freespace.py <clip> <t0> <t1> <w> <h> --pref x,y` → x y overlap%; overlap MORA biti 0.0
+  (mapa mrava = unija kroz celo vreme dok tekst stoji; detekcija po boji/tamnoći jer se kamera trese).
+  Ako nema mesta u kadru → tekst ide na sledeći kadar sa praznim prostorom (npr. jedna radnica na pesku).
+- Titl se NE utiskuje u sliku (prekriva mrave) → poseban `.srt` za YouTube CC: `python3 tools/srt.py words.json out/x.srt`.
