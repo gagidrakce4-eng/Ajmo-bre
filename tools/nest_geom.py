@@ -3,7 +3,9 @@
 Run with system python (numpy + scipy + PIL):
     python3 tools/nest_geom.py
 then render with Blender (step 2):
-    /opt/blender-4.5.17-linux-x64/blender -b -P tools/blender_nest.py -- [--preview]
+    /opt/blender-4.5.17-linux-x64/blender -b -P tools/blender_nest.py -- [--preview] [--samples 40]
+then (step 3) flatten to JPG + downscaled preview:
+    python3 tools/nest_geom.py --post
 
 Produces (panel space = 1920x1080, surface at y=0):
   build/nest/height.npy      heightfield (panel px units, z<0 = carved into the cut face), 1 sample / panel px
@@ -22,12 +24,19 @@ OUT = os.path.join(ROOT, 'public', 'ant', 'nest')
 BUILD = os.path.join(ROOT, 'build', 'nest')
 os.makedirs(OUT, exist_ok=True); os.makedirs(BUILD, exist_ok=True)
 
+if '--post' in __import__('sys').argv:
+    im = Image.open(os.path.join(OUT, 'section.png')).convert('RGBA')
+    bg = Image.new('RGBA', im.size, (58, 40, 30, 255)); bg.alpha_composite(im)
+    bg.convert('RGB').save(os.path.join(OUT, 'section.jpg'), quality=93, subsampling=0, optimize=True)
+    bg.convert('RGB').resize((1280, 720), Image.LANCZOS).save(os.path.join(BUILD, 'section_preview.jpg'), quality=88)
+    print('wrote section.jpg + build/nest/section_preview.jpg'); raise SystemExit
+
 W, H, SS = 1920, 1080, 2          # panel size, supersample for mask
 SX = 958
 SHAFT = [[SX, -30], [SX, 0], [SX - 9, 70], [SX - 2, 150], [SX + 11, 230], [SX + 4, 330], [SX - 10, 430], [SX - 3, 520],
          [SX + 10, 610], [SX + 2, 700], [SX - 8, 790], [SX, 880]]
 CH = [[1050, 120, 250, 30], [870, 262, 215, 28], [1050, 430, 165, 25], [840, 630, 150, 32], [1020, 850, 100, 21]]
-DEPTH = 46.0                      # how far cavities go into the cut face (panel px)
+DEPTH = 70.0                      # how far cavities go into the cut face (panel px)
 rng = np.random.default_rng(7)
 
 
