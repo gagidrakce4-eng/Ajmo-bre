@@ -1,0 +1,14 @@
+{
+  "section.png": {
+    "what": "Photoreal cut-away soil profile with harvester-ant (Pogonomyrmex) nest; rendered in Blender 4.5 Cycles (CPU) by tools/nest_geom.py + tools/blender_nest.py",
+    "layout_reference": "Tschinkel 2004, J Insect Sci 4:21 (PMC528881) nest-cast descriptions, used as a structural reference only; no figures reused",
+    "label_required": "Illustrative reconstruction"
+  },
+  "textures": [
+    {"name": "Excavated Soil Wall", "id": "excavated_soil_wall", "source": "https://polyhaven.com/a/excavated_soil_wall", "author": "Poly Haven", "license": "CC0 1.0", "use": "main soil body (diffuse, displacement, normal, roughness, 4k)"},
+    {"name": "Red Mud Stones", "id": "red_mud_stones", "source": "https://polyhaven.com/a/red_mud_stones", "author": "Poly Haven", "license": "CC0 1.0", "use": "reddish top sand horizon"},
+    {"name": "Gravelly Sand", "id": "gravelly_sand", "source": "https://polyhaven.com/a/gravelly_sand", "author": "Poly Haven", "license": "CC0 1.0", "use": "gravel lenses / gravelly strata"}
+  ],
+  "procedural": "Pebbles, seeds, rootlets, strata grading and cavity carving are procedural (own work).",
+  "attribution_required": false
+}
