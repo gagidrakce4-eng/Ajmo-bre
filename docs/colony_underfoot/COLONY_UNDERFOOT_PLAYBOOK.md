@@ -52,3 +52,4 @@ Zabranjene fraze: „In the fascinating world of…“, „But that's not all…
 - Kinetički tekst (velike serif reči izranjaju iz maske) preko snimka da ne idu samo snimci.
 - Izvor: archive.org `Flickr-6775862735` "The Harvest", Bob Peterson, CC BY 2.0, P. badius (ista vrsta kao odlivak). Utisnut tekst u originalu → crop + lanczos upscale (720p izvor, malo mekano).
 - Videvo/Pexels/Commons API blokiraju automatsko preuzimanje — ne zaobilaziti; koristiti archive.org (radi) ili ručno skinute snimke od korisnika.
+- v7: korisnik — crvene crtice uz tekst izgledaju AI. NIKAKVE ukrasne linije uz tekst. Tekst ulazi kao u dokumentarcima: meko iz zamućenja (blur 9px→0, opacity, 10px pomak, blago sužavanje razmaka) — `docIn()` u src/AntTest.tsx.

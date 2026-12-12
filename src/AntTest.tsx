@@ -12,7 +12,7 @@ import {Grain, land} from './craft';
 import W from '../episodes/a00_red_ant_test/words.json';
 
 const SERIF = '"Source Serif 4", serif', SANS = '"IBM Plex Sans", sans-serif';
-const INK = '#efe6d2', CAV = '#140d09', RED = '#c0392b';
+
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const FPS = 30, fr = (s: number) => Math.round(s * FPS);
 const at = (w: string, n = 0) => fr(W.words.filter((x) => x.w.replace(/[.,]/g, '') === w)[n].s);
@@ -27,9 +27,11 @@ const Plate: React.FC<{t: string; x: number; y: number; a: number; size?: number
   const k = interpolate(f, [a, a + 10], [0, 1], {...cl, easing: land});
   if (k <= 0) return null;
   return <div style={{position: 'absolute', left: align === 'left' ? x : undefined, right: align === 'right' ? 1920 - x : undefined, top: y,
-    color: '#fff', fontFamily: SANS, fontWeight: 600, fontSize: size, letterSpacing: '0.09em', whiteSpace: 'nowrap', opacity: k,
-    transform: `translateY(${(1 - k) * 8}px)`, textShadow: '0 1px 2px rgba(0,0,0,0.9), 0 0 18px rgba(0,0,0,0.65)'}}>{t}</div>;
+    color: '#fff', fontFamily: SANS, fontWeight: 600, fontSize: size, whiteSpace: 'nowrap', ...docIn(f, a, 14), textShadow: '0 1px 2px rgba(0,0,0,0.9), 0 0 18px rgba(0,0,0,0.65)'}}>{t}</div>;
 };
+// dokumentarni ulaz teksta (Netflix/NatGeo): meko izranjanje iz zamućenja, blagi pomak, bez ukrasa
+const docIn = (f: number, a: number, d = 14) => { const k = interpolate(f, [a, a + d], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
+  return {opacity: k, filter: `blur(${(1 - k) * 9}px)`, transform: `translateY(${(1 - k) * 10}px)`, letterSpacing: `${0.02 + (1 - k) * 0.05}em`}; };
 const Credit: React.FC<{t: string}> = ({t}) => <div style={{position: 'absolute', right: 36, top: 32, fontFamily: SANS, fontWeight: 500, fontSize: 16,
   color: 'rgba(255,255,255,0.8)', textShadow: '0 1px 3px rgba(0,0,0,0.9)'}}>{t}</div>;
 // linija oznake: tačka na objektu -> ivica pločice (crta se od objekta ka pločici)
@@ -76,20 +78,16 @@ const Clip: React.FC<{src: string; from: number; z0: number; z1: number; o: stri
 // kinetički tekst: reč po reč izranja iz maske, tanka crvena linija
 const Kinetic: React.FC<{lines: [string, number][]}> = ({lines}) => {
   const f = useCurrentFrame();
-  const r = interpolate(f, [lines[0][1] - 4, lines[0][1] + 10], [0, 1], {...cl, easing: land});
   return <div style={{position: 'absolute', left: 96, top: 330}}>
-    <div style={{width: 90 * r, height: 3, background: RED, marginBottom: 18}} />
-    {lines.map(([t, a], i) => { const k = interpolate(f, [a, a + 11], [0, 1], {...cl, easing: land});
-      return <div key={i} style={{overflow: 'hidden', height: 112}}><div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 104, lineHeight: '112px', color: '#fff',
-        transform: `translateY(${(1 - k) * 112}px)`, textShadow: '0 2px 4px rgba(0,0,0,0.7), 0 0 30px rgba(0,0,0,0.55)'}}>{t}</div></div>; })}
+        {lines.map(([t, a], i) => <div key={i} style={{fontFamily: SERIF, fontWeight: 600, fontSize: 100, lineHeight: '116px', color: '#fff',
+      textShadow: '0 2px 6px rgba(0,0,0,0.55), 0 0 40px rgba(0,0,0,0.45)', ...docIn(f, a, 16)}}>{t}</div>)}
   </div>;
 };
 const Species: React.FC<{a: number; name: string; sci: string; where: string}> = ({a, name, sci, where}) => {
-  const f = useCurrentFrame(); const k = interpolate(f, [a, a + 12], [0, 1], {...cl, easing: land});
-  return <div style={{position: 'absolute', left: 70, top: 56, opacity: k, transform: `translateY(${(1 - k) * 8}px)`, textShadow: '0 1px 3px rgba(0,0,0,0.9), 0 0 18px rgba(0,0,0,0.6)'}}>
-    <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 44, color: '#fff', lineHeight: 1.1}}>{name}</div>
-    <div style={{width: 64 * k, height: 2, background: RED, margin: '10px 0 8px'}} />
-    <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 21, color: 'rgba(255,255,255,0.9)'}}><i>{sci}</i> · {where}</div>
+  const f = useCurrentFrame();
+  return <div style={{position: 'absolute', left: 70, top: 56, textShadow: '0 1px 3px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)'}}>
+    <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 44, color: '#fff', lineHeight: 1.1, ...docIn(f, a, 16)}}>{name}</div>
+    <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 21, color: 'rgba(255,255,255,0.88)', marginTop: 6, ...docIn(f, a + 7, 16)}}><i>{sci}</i> · {where}</div>
   </div>;
 };
 
@@ -142,12 +140,7 @@ export const AntTest: React.FC = () => {
       {f >= Q2 && <AbsoluteFill><Clip src="ant/clips/badius_worker.mp4" from={Q2} z0={1.02} z1={1.08} o="52% 50%" /></AbsoluteFill>}</>}
     <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 72%, rgba(0,0,0,0.42) 100%)'}} />
     <Grain amount={0.05} vignette={0.28} />
-    {f < T1 && (() => { const k = interpolate(f, [12, 24], [0, 1], {...cl, easing: land}); return <div style={{position: 'absolute', left: 70, top: 56, opacity: k,
-      transform: `translateY(${(1 - k) * 8}px)`, textShadow: '0 1px 3px rgba(0,0,0,0.9), 0 0 18px rgba(0,0,0,0.6)'}}>
-      <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 44, color: '#fff', lineHeight: 1.1}}>Harvester ants</div>
-      <div style={{width: 64 * k, height: 2, background: RED, margin: '10px 0 8px'}} />
-      <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 21, color: 'rgba(255,255,255,0.9)'}}><i>Pogonomyrmex</i> sp. · Capitol Reef, Utah</div>
-    </div>; })()}
+    {f < T1 && <Species a={12} name="Harvester ants" sci="Pogonomyrmex sp." where="Capitol Reef, Utah" />}
     {f < T1 && <Credit t="Footage: NPS · public domain" />}
     {f >= P0 && <><Species a={P0 + 6} name="Florida harvester ants" sci="Pogonomyrmex badius" where="Juno Dunes, Florida" />
       <Kinetic lines={[['No boss.', at('not')], ['No orders.', at('orders')]]} /><Credit t="Footage: Bob Peterson · CC BY 2.0" /></>}
