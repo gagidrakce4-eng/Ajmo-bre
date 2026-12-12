@@ -20,3 +20,5 @@ Pročitaj `docs/PLAYBOOK.md` §1 (pravila korisnika, imaju prednost), §18 i §1
 11. **Da ne izgleda kao AI (PLAYBOOK §19):** pokreni `python3 -I .claude/skills/motionmaxxing/scripts/look.py out/<ep>_final.mp4 --out out/look_<ep>`; G2 i G3 moraju proći; pogledaj `sheet.jpg`; svaki mirni deo > 2 s dobija živ element; uporedi srednju promenu slike sa prethodnom epizodom (mora da raste). Prođi `.claude/skills/motionmaxxing/references/slop.md` Part 2.
 
 Za svaki prekršaj: popravi plan pa ponovo renderuj samo pogođene kadrove (still) pre punog rendera. U poruci korisniku navedi šta je provereno na gotovom fajlu, a šta nije.
+
+12. **Ručni zanat (PLAYBOOK §20):** da li svaki kadar ima zrno, drift kamere ili ručni potez (`src/craft.tsx`)? Prave fotografije ljudi idu kao isečci (`tools/cutout.py`), a ne kao pravougaonici na praznom. Motion blur samo na brzim prelazima.

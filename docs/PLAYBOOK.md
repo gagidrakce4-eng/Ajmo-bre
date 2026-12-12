@@ -277,3 +277,24 @@ Instalirani skillovi u `.claude/skills/`: **motionmaxxing** (pravila "AI slop vs
 - Spisak "notice-it" pitanja: `.claude/skills/motionmaxxing/references/slop.md`, Part 2.
 
 **YouTube i AI:** monetizaciju ne gubi video zato što "liči na AI", već sadržaj koji YouTube vidi kao masovno pravljen i ponavljajući (politika neautentičnog sadržaja). Štiti nas: originalno istraživanje i komentar, različiti kadrovi i struktura od videa do videa, pravi izvori, i oznaka "altered or synthetic content" samo kad realistično prikazujemo nešto što se nije desilo.
+
+## §20 Ručni zanat: alati za ne-AI izgled (dodato 12.12.2026)
+Instalirano (sve besplatno, komercijalno dozvoljeno): `@remotion/transitions`, `@remotion/motion-blur`, `@remotion/noise`,
+`@remotion/paths`, `@remotion/shapes`, `@remotion/lottie`+`lottie-web`, `roughjs`, `perfect-freehand` (MIT),
+`@fontsource/permanent-marker` (Apache-2.0), Python `rembg` (MIT; model isnet-general-use se skida jednom sa GitHub-a).
+Već postoje: `@remotion/light-leaks`, `d3-geo`+`world-atlas` (prave karte).
+
+- **`tools/cutout.py ulaz.jpg izlaz.png`**: isecanje osobe/objekta sa PRAVE fotografije, sa belom papirnom ivicom (kolaž, dokumentarni stil). ~9 s po slici na CPU.
+- **`src/craft.tsx`** (koristi u Doc/Main):
+  - `Grain`: zrno koje živi svaki kadar, plus vinjeta (poslednji sloj, uvek);
+  - `useHandheld`: kamera "iz ruke" preko noise, ne sinusa;
+  - `Paper`: topla papirna pozadina;
+  - `MarkerStroke` sa `roughEllipse`/`roughLine`/`roughArrow`/`arrowHead`: krug, podvlaka i strelica flomasterom, nejednake debljine kao rukom; menja savršene geometrijske SVG linije;
+  - `Cutout`: isečena slika sleće iz prevelikog, senka se skuplja kad "legne";
+  - `Taped`: polaroid zalepljen trakom, sa natpisom flomasterom;
+  - `MarkerText`: reči flomasterom u ritmu govora;
+  - eksportovane krive `land`/`leave` (ulaz usporava, izlaz ubrzava).
+- **`CameraMotionBlur`** (iz `@remotion/motion-blur`) se uključuje SAMO dok kamera brzo putuje (rez u pokretu). Na celom videu bi render bio ~8× sporiji.
+- Demo: kompozicija `CraftDemo` (`src/CraftDemo.tsx`). look.py: pokret **1.8/255** (e01: 0.3), nema zamrznutog dela, G2 PASS.
+- Pravilo: geometrijski savršene linije, kartice i ravne pozadine bez teksture = AI izgled. Svaki kadar dobija bar jedno od: zrno, drift kamere, ručni potez, papir/senku.
+- Fontovi samo lokalno (`@fontsource`). `@remotion/google-fonts` puca na cloud serveru, pa je `Sample.tsx` prebačen na `@fontsource/montserrat`.

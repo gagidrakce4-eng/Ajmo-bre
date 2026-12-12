@@ -3,12 +3,15 @@ import {AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFr
 import '@fontsource/montserrat/600.css';
 import '@fontsource/montserrat/800.css';
 import '@fontsource/montserrat/900.css';
-import {loadFont} from '@remotion/google-fonts/Montserrat';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
+import '@fontsource/montserrat/800.css';
+import '@fontsource/montserrat/900.css';
 
 // Dokumentarni stil: crna / bela / prigušeno zelena / crveni akcenti. Ništa ne drhti: animacije su ulazi bez trzanja,
 // posle toga samo spor "Ken Burns" zum.
 // pravi Montserrat sa svim debljinama (sistemski nema 800/900 pa su naslovi bili tanji)
-const {fontFamily: MONT} = loadFont('normal', {weights: ['600', '700', '800', '900'], subsets: ['latin', 'latin-ext']});
+const MONT = '"Montserrat"'; // lokalni font (@fontsource), bez interneta
 export const D = {bg: '#0A0B0D', white: '#F4F5F2', muted: 'rgba(244,245,242,0.55)', green: '#7FD99A', red: '#E5484D', font: `${MONT}, sans-serif`};
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
