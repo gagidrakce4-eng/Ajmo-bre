@@ -200,7 +200,7 @@ def add_pebble(x, y, r, zc, squash=(1, 0.75, 0.6), jitter=0.3):
     v = v * np.array(squash, np.float32) * r
     R = np.array(Euler((random.uniform(0, 6.3), random.uniform(0, 6.3), random.uniform(0, 6.3))).to_matrix(), np.float32)
     v = v @ R.T + np.array([x, -y, zc], np.float32)
-    P_F.append(TF + sum(len(q) for q in P_V)); P_V.append(v)
+    P_V.append(v)
 
 n_peb = 0
 for _ in range(16000):
@@ -209,7 +209,7 @@ for _ in range(16000):
     yy = y / H; dens = 0.35 + 0.9 * math.exp(-((yy - 0.33) / 0.03) ** 2) + 0.8 * math.exp(-((yy - 0.70) / 0.03) ** 2) + 0.4 * (yy < 0.12)
     if random.random() > dens / 1.5: continue
     xi, yi = int(np.clip(x, 0, W - 1)), int(np.clip(y, 0, H - 1))
-    if cav_mask[max(0, yi - 6):yi + 7, max(0, xi - 6):xi + 7].any(): continue
+    if cav_mask[max(0, yi - 2):yi + 3, max(0, xi - 2):xi + 3].any(): continue      # grains may stick out of cavity rims
     r = min(14.0, 0.9 + rng.pareto(2.1) * 2.1)                         # mostly grain/ant-size, few larger stones
     add_pebble(x, y, r, hsample(x, y) - r * random.uniform(0.3, 0.7), (1, random.uniform(0.5, 0.9), random.uniform(0.4, 0.7)))
     n_peb += 1
@@ -219,7 +219,7 @@ for _ in range(60):
     add_pebble(x, random.uniform(1, 6), r, -r * 0.4)
 # harvester-ant granary: seed caches on the floors of the upper chambers
 geo = json.load(open(os.path.join(OUT, 'geometry.json')))
-n_seed = 0
+n_seed = 0; seed_start = len(P_V)
 for ch in geo['chambers'][:3]:
     fl = ch['floor']
     for cl in range(3):
@@ -229,12 +229,24 @@ for ch in geo['chambers'][:3]:
             x = fx + random.gauss(0, 9); y = fy - 2.2 - abs(random.gauss(0, 2.2))
             add_pebble(x, y, random.uniform(1.6, 2.4), hsample(x, y + 3) * random.uniform(0.35, 0.9), (1, 0.6, 0.55), 0.08)
             n_seed += 1
-pv = np.concatenate(P_V); pf = np.concatenate(P_F)
-pm = bpy.data.meshes.new('pebbles'); pm.vertices.add(len(pv)); pm.vertices.foreach_set('co', pv.ravel())
-pm.loops.add(pf.size); pm.loops.foreach_set('vertex_index', pf.ravel())
-pm.polygons.add(len(pf)); pm.polygons.foreach_set('loop_start', np.arange(0, pf.size, 3, dtype=np.int32))
-pm.update(calc_edges=True); pm.polygons.foreach_set('use_smooth', np.ones(len(pf), bool))
-pebbles = bpy.data.objects.new('pebbles', pm); sc.collection.objects.link(pebbles)
+# loose soil crumbs on every chamber floor (pebble material)
+crumbs = []
+for ch in geo['chambers']:
+    for _ in range(int(ch['rx'] * 0.15)):
+        fx, fy = random.choice(ch['floor'])
+        if abs(fx - 958) < 18: continue
+        crumbs.append((fx + random.uniform(-2, 2), fy - random.uniform(0.6, 2.2), random.uniform(0.7, 2.0)))
+for x, y, r in crumbs: add_pebble(x, y, r, hsample(x, y + 3) * random.uniform(0.55, 0.95))
+
+def build(name, verts):
+    pv = np.concatenate(verts); pf = np.concatenate([TF + i * len(TV) for i in range(len(verts))])
+    pm = bpy.data.meshes.new(name); pm.vertices.add(len(pv)); pm.vertices.foreach_set('co', pv.ravel())
+    pm.loops.add(pf.size); pm.loops.foreach_set('vertex_index', pf.ravel())
+    pm.polygons.add(len(pf)); pm.polygons.foreach_set('loop_start', np.arange(0, pf.size, 3, dtype=np.int32))
+    pm.update(calc_edges=True); pm.polygons.foreach_set('use_smooth', np.ones(len(pf), bool))
+    o = bpy.data.objects.new(name, pm); sc.collection.objects.link(o); return o
+pebbles = build('pebbles', P_V[:seed_start] + P_V[seed_start + n_seed:])
+seeds = build('seeds', P_V[seed_start:seed_start + n_seed])
 print('pebbles', n_peb, 'seeds', n_seed, f't={time.time() - t0:.1f}s')
 
 pmat, nt = mat_new('pebble')
@@ -243,16 +255,20 @@ pcol = ramp(nt, geo_n.outputs['Random Per Island'], [
     (0.00, (0.42, 0.37, 0.31)), (0.04, (0.40, 0.35, 0.29)), (0.05, (0.33, 0.21, 0.14)), (0.40, (0.30, 0.17, 0.10)),
     (0.41, (0.20, 0.17, 0.15)), (0.58, (0.25, 0.22, 0.19)), (0.59, (0.38, 0.27, 0.18)), (0.80, (0.34, 0.24, 0.16)),
     (0.81, (0.09, 0.075, 0.065)), (1.00, (0.12, 0.10, 0.085))])
-pn = N(nt, 'ShaderNodeTexNoise'); pn.inputs['Scale'].default_value = 0.6; pn.inputs['Detail'].default_value = 6
+pn = N(nt, 'ShaderNodeTexNoise'); pn.inputs['Scale'].default_value = 0.9; pn.inputs['Detail'].default_value = 6
 L(nt, tcp.outputs['Object'], pn.inputs['Vector'])
 pmr = N(nt, 'ShaderNodeMapRange'); L(nt, pn.outputs['Fac'], pmr.inputs[0]); pmr.inputs[3].default_value = 0.7; pmr.inputs[4].default_value = 1.2
 pc = mix_rgb(nt, 1.0, pcol, pmr.outputs[0], 'MULTIPLY')
 # dusty film of soil on the stones
-pc = mix_rgb(nt, 0.4, pc, (0.30, 0.18, 0.11, 1))
-pbs = N(nt, 'ShaderNodeBsdfPrincipled'); L(nt, pc, pbs.inputs['Base Color']); pbs.inputs['Roughness'].default_value = 0.62
-bump = N(nt, 'ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.35; L(nt, pn.outputs['Fac'], bump.inputs['Height'])
+pc = mix_rgb(nt, 0.55, pc, (0.27, 0.17, 0.10, 1))
+pbs = N(nt, 'ShaderNodeBsdfPrincipled'); L(nt, pc, pbs.inputs['Base Color']); pbs.inputs['Roughness'].default_value = 0.85
+bump = N(nt, 'ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.6; L(nt, pn.outputs['Fac'], bump.inputs['Height'])
 L(nt, bump.outputs[0], pbs.inputs['Normal']); L(nt, pbs.outputs[0], out.inputs['Surface'])
 pebbles.data.materials.append(pmat)
+smat, nt = mat_new('seed'); out = N(nt, 'ShaderNodeOutputMaterial'); sb = N(nt, 'ShaderNodeBsdfPrincipled')
+sg = N(nt, 'ShaderNodeNewGeometry')
+L(nt, ramp(nt, sg.outputs['Random Per Island'], [(0.0, (0.30, 0.20, 0.11)), (0.5, (0.40, 0.29, 0.16)), (1.0, (0.25, 0.17, 0.10))]), sb.inputs['Base Color'])
+sb.inputs['Roughness'].default_value = 0.55; L(nt, sb.outputs[0], out.inputs['Surface']); seeds.data.materials.append(smat)
 
 # ---------------- rootlets (top ~300 px) ----------------
 cd = bpy.data.curves.new('roots', 'CURVE'); cd.dimensions = '3D'; cd.bevel_depth = 1.0; cd.bevel_resolution = 2

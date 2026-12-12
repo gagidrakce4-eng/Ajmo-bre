@@ -72,12 +72,12 @@ const Q = [840, 630, 150, 32];
 const floorY = (c: number[], x: number) => { const u = Math.max(-1, Math.min(1, (x - c[0]) / c[2])); return c[1] + c[3] * 0.4 * Math.pow(1 - u * u, 0.7) - 1; };
 const QueenShot: React.FC = () => {
   const f = useCurrentFrame();
-  const k = interpolate(f, [P0, T2], [2.5, 2.78], {...cl, easing: Easing.out(Easing.quad)});
-  const cx = interpolate(f, [P0, T2], [Q[0] + 10, Q[0] - 25], cl), cy = Q[1] - 20;
+  const k = interpolate(f, [P0, T2], [3.3, 3.6], {...cl, easing: Easing.out(Easing.quad)});
+  const cx = interpolate(f, [P0, T2], [Q[0] - 10, Q[0] - 40], cl), cy = Q[1] - 20;
   const tx = 960 - cx * k, ty = 540 - cy * k, P = (x: number, y: number) => [x * k + tx, y * k + ty];
   const workers: React.ReactNode[] = [];
-  for (let i = 0; i < 3; i++) {
-    const sd = `q${i}`, r = roam(f, sd, Q[0] - 40, Q[0] + Q[2] * 0.75, 0.7 * (0.8 + random(sd) * 0.4), random(sd + 's'));
+  for (let i = 0; i < 2; i++) {
+    const sd = `q${i}`, r = roam(f, sd, Q[0] + 50, Q[0] + Q[2] * 0.8, 0.7 * (0.8 + random(sd) * 0.4), random(sd + 's'));
     workers.push(<g key={sd} transform={`translate(${r.x} ${floorY(Q, r.x)}) scale(${r.dir * r.sx} 1)`}><AntPhoto d={r.d} f={f} seed={sd} L={24 + random(sd + 'L') * 4} grade={0.35} /></g>);
   }
   for (let i = 0; i < 3; i++) {
@@ -91,7 +91,7 @@ const QueenShot: React.FC = () => {
       <svg width={1920} height={1080} style={{position: 'absolute', overflow: 'visible'}}>
         <defs><clipPath id="mound"><path d={`M ${Q[0] - 24} ${fy + 1} C ${Q[0] - 18} ${fy - 15}, ${Q[0] + 30} ${fy - 17}, ${Q[0] + 42} ${fy + 1} Z`} /></clipPath></defs>
         <image href={staticFile('ant/cast/brood_pile.png')} x={Q[0] - 26} y={fy - 40} width={70} height={93} clipPath="url(#mound)" preserveAspectRatio="xMidYMid slice" />
-        <g transform={`translate(${Q[0] - 92} ${floorY(Q, Q[0] - 92)})`}><AntPhoto d={0} f={f} seed="queen" L={34} queen /></g>
+        <g transform={`translate(${Q[0] - 92} ${floorY(Q, Q[0] - 92)})`}><AntPhoto d={0} f={f} seed="queen" L={42} queen /></g>
         {workers}
       </svg>
     </div>

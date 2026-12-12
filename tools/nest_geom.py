@@ -62,7 +62,7 @@ mask = np.zeros((H * SS, W * SS), np.float32)
 
 # shaft: distance to smooth polyline, half-width ~13-15 px, funnel/crater at the surface entrance
 sp = catmull(SHAFT)
-half = 13.5 + 1.6 * np.sin(sp[:, 1] / 37.0) + 1.0 * np.sin(sp[:, 1] / 13.0 + 1.3)
+half = 13.0 + 2.6 * np.sin(sp[:, 1] / 41.0) + 1.6 * np.sin(sp[:, 1] / 17.0 + 1.3) + 1.2 * np.sin(sp[:, 1] / 7.0 + 0.4)   # uneven width
 half += 11.0 * np.clip(1 - sp[:, 1] / 34.0, 0, 1) ** 2.2   # funnel-shaped entrance at the surface
 for (x0, y0), (x1, y1), h0 in zip(sp[:-1], sp[1:], half[:-1]):
     lo_y, hi_y = int(max(0, (min(y0, y1) - 40) * SS)), int(min(H * SS, (max(y0, y1) + 40) * SS))
@@ -94,7 +94,7 @@ def fnoise(shape, sigma, seed):
     n = np.random.default_rng(seed).standard_normal(shape).astype(np.float32)
     n = ndimage.gaussian_filter(n, sigma); return n / (n.std() + 1e-9)
 soft = ndimage.gaussian_filter(mask, 2.0 * SS)
-soft += 0.10 * fnoise(mask.shape, 3 * SS, 11) + 0.05 * fnoise(mask.shape, 1.0 * SS, 12)
+soft += 0.12 * fnoise(mask.shape, 3 * SS, 11) + 0.10 * fnoise(mask.shape, 1.0 * SS, 12) + 0.06 * fnoise(mask.shape, 0.5 * SS, 13)
 cav = soft > 0.5
 cav = ndimage.binary_opening(cav, iterations=1)
 lab, nlab = ndimage.label(cav)
@@ -130,7 +130,7 @@ def floor_line(c):
         pts.append([x, round(float(yf), 1)])
     return pts
 
-geo = dict(panel=[W, H], surface_y=0, image='section.jpg', image_size=[W * SS, H * SS], cavity_depth_px=DEPTH,
+geo = dict(panel=[W, H], surface_y=0, image='section.jpg', image_rgba='section.png', ao='ao.png', mask='cavity_mask.png', image_size=[W * SS, H * SS], cavity_depth_px=DEPTH,
            note='All coords in 1920x1080 panel px. floor = list of [x, y] where y is the bottom edge of the cavity (where an ant stands). '
                 'floorY(x) ~= cy + ry*0.4*(1-u^2)^0.7, u=(x-cx)/rx, +/- 2 px.',
            shaft=dict(centerline=[[round(float(x), 1), round(float(y), 1)] for x, y in sp[::4] if y >= 0],
