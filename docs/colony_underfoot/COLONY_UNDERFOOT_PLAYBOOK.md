@@ -70,3 +70,13 @@ Merenje: prvih 6 min, rez = scene>0.32 (donja granica: pretapanja i slični kadr
 - TEKSTA SKORO NEMA: samo naslov, „Presented by“ i poneki natpis mesta. Sve ostalo nosi naracija. Kod nas tekst najviše 1 put na 30–45 s, samo kad dodaje činjenicu (ime vrste, mesto, broj). Uvek u praznom prostoru (freespace.py).
 - Kontekst i razmera: kadar druge životinje ili čoveka (medved kopa mravinjak, ruka sa mravima) daje razmeru. Za mrave: prst ili list u kadru.
 - Naracija uvodi (titlovi sa archive.org): uglavnom su to sponzorske poruke, pa za uvod narativa nema korisnih podataka. Ostaje pravilo iz §17.
+
+## v9b — MONTAŽA (iz OpenMontage documentary-montage edit-director, AGPL; samo pravila, bez koda)
+- Trajanje kadra po tonu: miran/svečan 3.5 s (2–6), sanjiv 3 s (1.5–5.5), napet 1.2 s (0.5–2.5). Glavni kadar dobija maksimum; nikad ga ne skraćuj da se uklopi u trajanje.
+- Iz klipa uzmi najbolji podprozor (iz 12 s obično 3 s). Seci PRE kraja radnje (pogled, ne odlazak iz kadra). Ostavi 4–6 frejmova rezerve na oba kraja. Nikad zamrznut poslednji frejm; ako treba, uspori 0.5–0.75 samo statičan snimak.
+- Prelazi: skoro sve tvrdi rezovi. Pretapanje 0.5–1 s samo za protok vremena. Zatamnjenje samo između činova. ZABRANJENO: wipe, slide, zoom-blur, RGB split, light leak, glitch (jezik društvenih mreža).
+- Muzika: važni rezovi na udarac. JEDNOM po filmu ~2 s tišine u emotivnom centru. Muzika se gasi u poslednjih 3–5 s.
+- Ujednačen izgled: sav materijal isti odnos stranica i ista gradacija boje (LUT) preko celog filma.
+- Susedni kadrovi: ne isti objekat u istoj veličini (to je slajdšou). Menjaj paletu bar svakih 4 reza. Dva pana zaredom ne idu u istom smeru.
+- L-rez: zvuk izlaznog kadra (šuštanje, kiša) teče 0.5–1.5 s preko ulaznog. Koristi ga na 3–4 najteža prelaza.
+- Alati: `rea-video decompose` rastavlja referentni dokumentarac (VIDEO.md); `scenedetect` traži kadrove u dugom snimku; `earshot timeline x.wav --video x.mp4` je „uho“ za proveru zvučnih tačaka i ambijenta.
