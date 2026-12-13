@@ -8,6 +8,8 @@ import {Sample} from './Sample';
 import {CraftDemo} from './CraftDemo';
 import {AntTest, ANT_DUR} from './AntTest';
 import {AntA01, A01_DUR} from './AntA01';
+import {AntEp01, EP01_DUR} from './AntEp01';
+import EP01P from '../episodes/a01_no_boss/props.json';
 import {AntLab} from './AntLab';
 import {AntPhotoLab, ANT_PHOTO_LAB_DUR} from './AntPhotoLab';
 import {TL} from './types';
@@ -30,6 +32,7 @@ export const Root: React.FC = () => (
     <Composition id="CraftDemo" component={CraftDemo} width={1920} height={1080} fps={30} durationInFrames={250} />
     <Composition id="AntTest" component={AntTest} width={1920} height={1080} fps={30} durationInFrames={ANT_DUR} />
     <Composition id="AntA01" component={AntA01} width={1920} height={1080} fps={30} durationInFrames={A01_DUR} />
+    <Composition id="AntEp01" component={AntEp01} width={1920} height={1080} fps={30} durationInFrames={EP01_DUR} defaultProps={EP01P as any} />
     <Composition id="AntLab" component={AntLab} width={1920} height={1080} fps={30} durationInFrames={60} />
     <Composition id="AntPhotoLab" component={AntPhotoLab} width={1920} height={1080} fps={30} durationInFrames={ANT_PHOTO_LAB_DUR} />
   </>

@@ -1,0 +1,895 @@
+{
+ "total": 505.89,
+ "paras": [
+  {
+   "k": 0,
+   "src": [
+    0,
+    3.16
+   ],
+   "dst": 2.4,
+   "dur": 3.16,
+   "text": "Florida. A sand dune, just after sunrise."
+  },
+  {
+   "k": 1,
+   "src": [
+    3.62,
+    6.12
+   ],
+   "dst": 6.56,
+   "dur": 2.5,
+   "text": "The ground looks empty. It isn't."
+  },
+  {
+   "k": 2,
+   "src": [
+    6.4,
+    14.66
+   ],
+   "dst": 10.06,
+   "dur": 8.26,
+   "text": "Beneath your feet, a city is waking up. Thousands "
+  },
+  {
+   "k": 3,
+   "src": [
+    15.02,
+    16.6
+   ],
+   "dst": 19.32,
+   "dur": 1.58,
+   "text": "And here is the strange part."
+  },
+  {
+   "k": 4,
+   "src": [
+    16.86,
+    18.26
+   ],
+   "dst": 21.9,
+   "dur": 1.4,
+   "text": "Nobody is in charge."
+  },
+  {
+   "k": 5,
+   "src": [
+    18.6,
+    22.08
+   ],
+   "dst": 24.7,
+   "dur": 3.48,
+   "text": "No boss. No orders. No plan written anywhere."
+  },
+  {
+   "k": 6,
+   "src": [
+    22.46,
+    26.46
+   ],
+   "dst": 29.18,
+   "dur": 4.0,
+   "text": "So how does a colony of thousands... decide anythi"
+  },
+  {
+   "k": 7,
+   "src": [
+    26.8,
+    29.04
+   ],
+   "dst": 34.18,
+   "dur": 2.24,
+   "text": "This is Colony Underfoot."
+  },
+  {
+   "k": 8,
+   "src": [
+    29.5,
+    33.6
+   ],
+   "dst": 40.62,
+   "dur": 4.1,
+   "text": "These are Florida harvester ants. Pogonomyrmex bad"
+  },
+  {
+   "k": 9,
+   "src": [
+    33.9,
+    39.24
+   ],
+   "dst": 45.72,
+   "dur": 5.34,
+   "text": "They live in the sandy pine woods of the American "
+  },
+  {
+   "k": 10,
+   "src": [
+    39.56,
+    48.24
+   ],
+   "dst": 52.06,
+   "dur": 8.68,
+   "text": "Every grain they carry is a small bet on the futur"
+  },
+  {
+   "k": 11,
+   "src": [
+    48.5,
+    52.64
+   ],
+   "dst": 61.74,
+   "dur": 4.14,
+   "text": "So the workers go out, again and again, and bring "
+  },
+  {
+   "k": 12,
+   "src": [
+    52.92,
+    54.08
+   ],
+   "dst": 66.88,
+   "dur": 1.16,
+   "text": "But who sent them?"
+  },
+  {
+   "k": 13,
+   "src": [
+    54.32,
+    56.7
+   ],
+   "dst": 70.44,
+   "dur": 2.38,
+   "text": "Somewhere below this entrance lives the queen."
+  },
+  {
+   "k": 14,
+   "src": [
+    56.7,
+    61.86
+   ],
+   "dst": 73.82,
+   "dur": 5.16,
+   "text": "She is the only one here who lays eggs. Every work"
+  },
+  {
+   "k": 15,
+   "src": [
+    62.12,
+    68.04
+   ],
+   "dst": 79.98,
+   "dur": 5.92,
+   "text": "But the queen does not rule. She gives no commands"
+  },
+  {
+   "k": 16,
+   "src": [
+    68.34,
+    71.72
+   ],
+   "dst": 86.9,
+   "dur": 3.38,
+   "text": "Her job is simple. Lay eggs. Stay alive."
+  },
+  {
+   "k": 17,
+   "src": [
+    71.98,
+    80.54
+   ],
+   "dst": 91.28,
+   "dur": 8.56,
+   "text": "And she can stay alive for a very long time. In so"
+  },
+  {
+   "k": 18,
+   "src": [
+    80.8,
+    82.65
+   ],
+   "dst": 100.84,
+   "dur": 1.85,
+   "text": "Her workers live about a year."
+  },
+  {
+   "k": 19,
+   "src": [
+    82.68,
+    85.84
+   ],
+   "dst": 103.69,
+   "dur": 3.16,
+   "text": "So the colony outlives every ant inside it."
+  },
+  {
+   "k": 20,
+   "src": [
+    85.84,
+    90.46
+   ],
+   "dst": 109.45,
+   "dur": 4.62,
+   "text": "And every colony begins the same way. With one ant"
+  },
+  {
+   "k": 21,
+   "src": [
+    90.84,
+    96.46
+   ],
+   "dst": 115.07,
+   "dur": 5.62,
+   "text": "On a warm day in summer, the nest opens, and winge"
+  },
+  {
+   "k": 22,
+   "src": [
+    96.6,
+    100.28
+   ],
+   "dst": 121.69,
+   "dur": 3.68,
+   "text": "They mate once, in flight. The males die soon afte"
+  },
+  {
+   "k": 23,
+   "src": [
+    100.64,
+    105.58
+   ],
+   "dst": 126.37,
+   "dur": 4.94,
+   "text": "The new queen lands, breaks off her own wings, and"
+  },
+  {
+   "k": 24,
+   "src": [
+    105.74,
+    112.3
+   ],
+   "dst": 132.31,
+   "dur": 6.56,
+   "text": "She seals herself inside, and raises her first dau"
+  },
+  {
+   "k": 25,
+   "src": [
+    112.6,
+    114.32
+   ],
+   "dst": 139.87,
+   "dur": 1.72,
+   "text": "Most queens never make it."
+  },
+  {
+   "k": 26,
+   "src": [
+    114.32,
+    118.3
+   ],
+   "dst": 142.59,
+   "dur": 3.98,
+   "text": "But the few that do will start a city that can las"
+  },
+  {
+   "k": 27,
+   "src": [
+    118.72,
+    128.34
+   ],
+   "dst": 149.37,
+   "dur": 9.62,
+   "text": "Biologist Walter Tschinkel wanted to see what thes"
+  },
+  {
+   "k": 28,
+   "src": [
+    128.56,
+    130.44
+   ],
+   "dst": 159.99,
+   "dur": 1.88,
+   "text": "What came up was a sculpture."
+  },
+  {
+   "k": 29,
+   "src": [
+    130.72,
+    136.68
+   ],
+   "dst": 162.87,
+   "dur": 5.96,
+   "text": "A vertical shaft, more than two meters deep. Flat "
+  },
+  {
+   "k": 30,
+   "src": [
+    136.96,
+    139.76
+   ],
+   "dst": 169.83,
+   "dur": 2.8,
+   "text": "And the ants are not spread at random through thos"
+  },
+  {
+   "k": 31,
+   "src": [
+    140.02,
+    146.56
+   ],
+   "dst": 173.63,
+   "dur": 6.54,
+   "text": "The youngest workers live deep down, close to the "
+  },
+  {
+   "k": 32,
+   "src": [
+    146.88,
+    151.96
+   ],
+   "dst": 181.17,
+   "dur": 5.08,
+   "text": "The oldest workers live near the surface. And the "
+  },
+  {
+   "k": 33,
+   "src": [
+    152.36,
+    158.58
+   ],
+   "dst": 188.45,
+   "dur": 6.22,
+   "text": "Foraging is the most dangerous job in the colony. "
+  },
+  {
+   "k": 34,
+   "src": [
+    158.9,
+    162.34
+   ],
+   "dst": 195.67,
+   "dur": 3.44,
+   "text": "So the colony sends out the workers it can most af"
+  },
+  {
+   "k": 35,
+   "src": [
+    162.6,
+    165.36
+   ],
+   "dst": 200.11,
+   "dur": 2.76,
+   "text": "Nobody decided that. It simply happens."
+  },
+  {
+   "k": 36,
+   "src": [
+    165.52,
+    167.36
+   ],
+   "dst": 205.47,
+   "dur": 1.84,
+   "text": "Now, the real question."
+  },
+  {
+   "k": 37,
+   "src": [
+    167.7,
+    172.62
+   ],
+   "dst": 208.31,
+   "dur": 4.92,
+   "text": "Every morning, the colony has to make a choice. Ho"
+  },
+  {
+   "k": 38,
+   "src": [
+    172.8,
+    179.54
+   ],
+   "dst": 214.23,
+   "dur": 6.74,
+   "text": "Send too few, and food is missed. Send too many, a"
+  },
+  {
+   "k": 39,
+   "src": [
+    179.76,
+    188.7
+   ],
+   "dst": 221.97,
+   "dur": 8.94,
+   "text": "Stanford biologist Deborah Gordon spent more than "
+  },
+  {
+   "k": 40,
+   "src": [
+    189.02,
+    190.46
+   ],
+   "dst": 231.91,
+   "dur": 1.44,
+   "text": "Here is what she found."
+  },
+  {
+   "k": 41,
+   "src": [
+    190.82,
+    197.92
+   ],
+   "dst": 234.35,
+   "dur": 7.1,
+   "text": "In the morning, a small group goes out first. The "
+  },
+  {
+   "k": 42,
+   "src": [
+    198.14,
+    199.88
+   ],
+   "dst": 242.45,
+   "dur": 1.74,
+   "text": "Their return is the signal."
+  },
+  {
+   "k": 43,
+   "src": [
+    199.88,
+    207.9
+   ],
+   "dst": 245.19,
+   "dur": 8.02,
+   "text": "Ants talk mostly through smell and touch. When two"
+  },
+  {
+   "k": 44,
+   "src": [
+    208.06,
+    212.2
+   ],
+   "dst": 254.21,
+   "dur": 4.14,
+   "text": "A forager waiting inside the entrance doesn't know"
+  },
+  {
+   "k": 45,
+   "src": [
+    212.26,
+    213.76
+   ],
+   "dst": 259.35,
+   "dur": 1.5,
+   "text": "But it can count."
+  },
+  {
+   "k": 46,
+   "src": [
+    213.88,
+    221.38
+   ],
+   "dst": 261.85,
+   "dur": 7.5,
+   "text": "If returning ants keep bumping into it, quickly, o"
+  },
+  {
+   "k": 47,
+   "src": [
+    221.56,
+    224.12
+   ],
+   "dst": 270.35,
+   "dur": 2.56,
+   "text": "If returns are slow, it stays home."
+  },
+  {
+   "k": 48,
+   "src": [
+    224.32,
+    232.58
+   ],
+   "dst": 273.91,
+   "dur": 8.26,
+   "text": "No one counts the whole colony. No one sees the bi"
+  },
+  {
+   "k": 49,
+   "src": [
+    232.84,
+    237.3
+   ],
+   "dst": 283.17,
+   "dur": 4.46,
+   "text": "And together, those tiny decisions add up to somet"
+  },
+  {
+   "k": 50,
+   "src": [
+    237.58,
+    239.12
+   ],
+   "dst": 288.63,
+   "dur": 1.54,
+   "text": "Gordon found something else."
+  },
+  {
+   "k": 51,
+   "src": [
+    239.3,
+    244.98
+   ],
+   "dst": 291.17,
+   "dur": 5.68,
+   "text": "On dry days, some colonies hold back. They send ou"
+  },
+  {
+   "k": 52,
+   "src": [
+    245.16,
+    249.26
+   ],
+   "dst": 297.85,
+   "dur": 4.1,
+   "text": "And over the years, those careful colonies had mor"
+  },
+  {
+   "k": 53,
+   "src": [
+    249.5,
+    256.52
+   ],
+   "dst": 302.95,
+   "dur": 7.02,
+   "text": "The colony behaves like a single animal. But it ha"
+  },
+  {
+   "k": 54,
+   "src": [
+    256.52,
+    258.88
+   ],
+   "dst": 312.57,
+   "dur": 2.36,
+   "text": "Smell does more than count."
+  },
+  {
+   "k": 55,
+   "src": [
+    259.08,
+    267.1
+   ],
+   "dst": 315.93,
+   "dur": 8.02,
+   "text": "When an ant finds food, it can lay down a chemical"
+  },
+  {
+   "k": 56,
+   "src": [
+    267.26,
+    270.84
+   ],
+   "dst": 324.95,
+   "dur": 3.58,
+   "text": "A good trail gets stronger. A bad trail fades away"
+  },
+  {
+   "k": 57,
+   "src": [
+    271.1,
+    276.0
+   ],
+   "dst": 329.53,
+   "dur": 4.9,
+   "text": "The colony finds the best route the same way. Not "
+  },
+  {
+   "k": 58,
+   "src": [
+    276.36,
+    279.68
+   ],
+   "dst": 337.43,
+   "dur": 3.32,
+   "text": "These are fire ants. Solenopsis invicta."
+  },
+  {
+   "k": 59,
+   "src": [
+    279.74,
+    286.5
+   ],
+   "dst": 341.75,
+   "dur": 6.76,
+   "text": "They came from South America, and arrived in the U"
+  },
+  {
+   "k": 60,
+   "src": [
+    286.5,
+    289.28
+   ],
+   "dst": 349.51,
+   "dur": 2.78,
+   "text": "Today they cover much of the American south."
+  },
+  {
+   "k": 61,
+   "src": [
+    289.42,
+    293.7
+   ],
+   "dst": 353.29,
+   "dur": 4.28,
+   "text": "And when their home floods, they do something no s"
+  },
+  {
+   "k": 62,
+   "src": [
+    293.82,
+    295.52
+   ],
+   "dst": 358.57,
+   "dur": 1.7,
+   "text": "They grab onto each other."
+  },
+  {
+   "k": 63,
+   "src": [
+    295.62,
+    303.56
+   ],
+   "dst": 361.27,
+   "dur": 7.94,
+   "text": "Jaws to legs, legs to legs, thousands of bodies lo"
+  },
+  {
+   "k": 64,
+   "src": [
+    303.74,
+    306.72
+   ],
+   "dst": 370.21,
+   "dur": 2.98,
+   "text": "The raft floats. For days, if it has to."
+  },
+  {
+   "k": 65,
+   "src": [
+    306.9,
+    312.29
+   ],
+   "dst": 374.19,
+   "dur": 5.39,
+   "text": "When it touches dry land, the raft breaks apart. A"
+  },
+  {
+   "k": 66,
+   "src": [
+    312.32,
+    319.86
+   ],
+   "dst": 380.58,
+   "dur": 7.54,
+   "text": "Again, no one designed the raft. Each ant follows "
+  },
+  {
+   "k": 67,
+   "src": [
+    320.16,
+    321.84
+   ],
+   "dst": 391.12,
+   "dur": 1.68,
+   "text": "These are leafcutter ants."
+  },
+  {
+   "k": 68,
+   "src": [
+    321.96,
+    326.08
+   ],
+   "dst": 393.8,
+   "dur": 4.12,
+   "text": "They cut fresh leaves and carry them home, sometim"
+  },
+  {
+   "k": 69,
+   "src": [
+    326.3,
+    328.16
+   ],
+   "dst": 398.92,
+   "dur": 1.86,
+   "text": "But they don't eat the leaves."
+  },
+  {
+   "k": 70,
+   "src": [
+    328.44,
+    337.28
+   ],
+   "dst": 401.78,
+   "dur": 8.84,
+   "text": "Inside the nest, the leaves are chewed into a soft"
+  },
+  {
+   "k": 71,
+   "src": [
+    337.52,
+    338.88
+   ],
+   "dst": 411.62,
+   "dur": 1.36,
+   "text": "They are farmers."
+  },
+  {
+   "k": 72,
+   "src": [
+    339.34,
+    348.4
+   ],
+   "dst": 413.98,
+   "dur": 9.06,
+   "text": "Different workers do different jobs, and they even"
+  },
+  {
+   "k": 73,
+   "src": [
+    348.72,
+    353.68
+   ],
+   "dst": 424.04,
+   "dur": 4.96,
+   "text": "Ants were growing crops for millions of years befo"
+  },
+  {
+   "k": 74,
+   "src": [
+    353.96,
+    355.28
+   ],
+   "dst": 432.0,
+   "dur": 1.32,
+   "text": "Step back for a moment."
+  },
+  {
+   "k": 75,
+   "src": [
+    355.56,
+    359.82
+   ],
+   "dst": 434.32,
+   "dur": 4.26,
+   "text": "More than fourteen thousand species of ants have b"
+  },
+  {
+   "k": 76,
+   "src": [
+    360.0,
+    366.94
+   ],
+   "dst": 439.58,
+   "dur": 6.94,
+   "text": "A study in two thousand twenty two estimated there"
+  },
+  {
+   "k": 77,
+   "src": [
+    367.12,
+    369.56
+   ],
+   "dst": 447.52,
+   "dur": 2.44,
+   "text": "That's twenty thousand trillion."
+  },
+  {
+   "k": 78,
+   "src": [
+    369.91,
+    375.34
+   ],
+   "dst": 450.96,
+   "dur": 5.43,
+   "text": "Together, they weigh more than all the wild birds "
+  },
+  {
+   "k": 79,
+   "src": [
+    375.78,
+    381.42
+   ],
+   "dst": 457.39,
+   "dur": 5.64,
+   "text": "And almost all of them live like this. In colonies"
+  },
+  {
+   "k": 80,
+   "src": [
+    381.8,
+    383.1
+   ],
+   "dst": 466.23,
+   "dur": 1.3,
+   "text": "Look at the entrance again."
+  },
+  {
+   "k": 81,
+   "src": [
+    383.34,
+    389.28
+   ],
+   "dst": 468.53,
+   "dur": 5.94,
+   "text": "A worker comes out, carrying a seed she will never"
+  },
+  {
+   "k": 82,
+   "src": [
+    389.52,
+    391.4
+   ],
+   "dst": 475.47,
+   "dur": 1.88,
+   "text": "Not one of them knows the plan."
+  },
+  {
+   "k": 83,
+   "src": [
+    391.6,
+    392.84
+   ],
+   "dst": 478.35,
+   "dur": 1.24,
+   "text": "There is no plan."
+  },
+  {
+   "k": 84,
+   "src": [
+    393.04,
+    398.66
+   ],
+   "dst": 480.99,
+   "dur": 5.62,
+   "text": "Just thousands of small decisions, made by small a"
+  },
+  {
+   "k": 85,
+   "src": [
+    398.66,
+    399.86
+   ],
+   "dst": 487.61,
+   "dur": 1.2,
+   "text": "And it works."
+  },
+  {
+   "k": 86,
+   "src": [
+    400.06,
+    403.0
+   ],
+   "dst": 490.11,
+   "dur": 2.94,
+   "text": "It has worked for more than a hundred million year"
+  },
+  {
+   "k": 87,
+   "src": [
+    403.42,
+    405.28
+   ],
+   "dst": 494.05,
+   "dur": 1.86,
+   "text": "No boss. No orders."
+  },
+  {
+   "k": 88,
+   "src": [
+    405.54,
+    407.52
+   ],
+   "dst": 496.91,
+   "dur": 1.98,
+   "text": "Just the colony, underfoot."
+  }
+ ]
+}

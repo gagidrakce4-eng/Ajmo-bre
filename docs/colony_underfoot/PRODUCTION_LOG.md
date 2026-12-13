@@ -16,3 +16,7 @@
   - uvedene pločice, statična bela strelica, bočni IK mrav (antSide.tsx), kamera ulazi u komoru matice, rez nazad na snimak;
   - look.py: bez mrtvog kadra, −14.8 LUFS, pokret 3.9 (malo ispod 4.4: statičan prvi kadar i tamni presek).
   - Reference viđene vizuelno (kontakt-listovi): PBS Eons (beli tekst na crnoj pločici dole levo, fotografije sa okvirom), Real Science (ilustrovani bočni mravi, jednostavne pune strelice, skala „~2 mm“).
+
+## 13.12.2026 — a01 "No Boss" (8:26)
+Glas: ElevenLabs Drew (korisnik), 6:48 -> timeline.py (pauze) 8:26. Snimci archive.org originali (1080p; 4K samo AntLapse).
+edl.py: 109 kadrova, medijana 4.1 s, kodiranje podloge ~30 min (CPU 4 jezgra). Wikimedia Commons API: rate limit, nije korišćen.

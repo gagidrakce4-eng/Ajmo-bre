@@ -80,3 +80,10 @@ Merenje: prvih 6 min, rez = scene>0.32 (donja granica: pretapanja i slični kadr
 - Susedni kadrovi: ne isti objekat u istoj veličini (to je slajdšou). Menjaj paletu bar svakih 4 reza. Dva pana zaredom ne idu u istom smeru.
 - L-rez: zvuk izlaznog kadra (šuštanje, kiša) teče 0.5–1.5 s preko ulaznog. Koristi ga na 3–4 najteža prelaza.
 - Alati: `rea-video decompose` rastavlja referentni dokumentarac (VIDEO.md); `scenedetect` traži kadrove u dugom snimku; `earshot timeline x.wav --video x.mp4` je „uho“ za proveru zvučnih tačaka i ambijenta.
+
+## v10 — tekst i animacija (13.12.2026: tekstualni vodiči; YouTube je sa servera vraćao 403, video tutorijali nisu gledani)
+- Animacija teksta se oseća, ne primećuje: fade + pomak 10–40 px ili skala 98→100 %, UVEK easing (nikad linearno); jedan tip pokreta kroz ceo video.
+- Kartica sa imenom/vrstom: 3–5 s; naslovna kartica 2–4 s; što manje reči; čitljiv font; senka ili meka senka umesto kutije; u safe zoni.
+- Ilustracije gde nema snimka (odlivak gnezda, model susreta, splav, farma gljiva): mastilo na tamnom papiru, crtanje linijom, isti grade/zrno kao snimci, natpisi u razmaknutim malim slovima.
+- Muzika: sidechain na glas (diže se u pauzama), napeta podloga samo u delu opasnosti.
+- Glas ElevenLabs (Drew) ide ~165 reči/min: razmak između pasusa 1.0 s, između celina 2.2–3.2 s -> 6:48 glasa = 8:26 videa.
