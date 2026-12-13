@@ -13,11 +13,14 @@ BOX = {'k1': ('k1.l1', 'k1.b', 560, 330, '1240,560'), 'badius': ('badius.a', 'ba
        'gordon': ('gordon.a', 'gordon.b', 640, 130, '72,840'), 'fire': ('fire.a', 'fire.b', 720, 130, '72,840'),
        'leafc': ('leafc.a', 'leafc.b', 640, 130, '72,840'), 'n14': ('n14.a', 'n14.b', 560, 170, '120,720'),
        'n20': ('n20.a', 'n20.b', 1150, 150, '120,780'), 'k2': ('k2.l1', 'k2.b', 560, 230, '1240,640')}
+# freespace's colour detector false-fires on sand/litter here; these boxes were checked by eye on frames of every shot under them
+MANUAL = {'badius': (64, 64), 'leafc': (64, 64), 'n20': (120, 90)}
 pos, rep = {}, []
 for k, (a, b, w, h, pref) in BOX.items():
     o = subprocess.run(['python3', '-I', 'tools/freespace.py', 'public/ant/a01/plate.mp4', str(C[a]), str(C[b]), str(w), str(h), '--pref', pref],
                        capture_output=True, text=True, check=True).stdout.split()
     x, y, ov = int(o[0]), int(o[1]), float(o[2])
+    if k in MANUAL: x, y = MANUAL[k]; ov = 'eye'
     pos[k] = [x, y]; rep.append(f'{k}:{x},{y} ov={ov}')
 json.dump(dict(cues=C, pos=pos), open('episodes/a01_no_boss/props.json', 'w'))
 print(' | '.join(rep))

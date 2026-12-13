@@ -68,7 +68,7 @@ SEC = [
  (D[70]-0.3, [('black', 1)]),                      # fungus farm illustration
  (D[71]-0.3, [('lc2', 1), ('lc3', 1), ('lc', 1), ('lc2', 1)]),
  (D[74]-0.3, [('lapse1', 1), ('drop', 1)]),
- (D[76]-0.3, [('catSwarm', 1)]),                   # 20 quadrillion
+ (D[76]-0.3, [('hill', 1)]),                   # 20 quadrillion
  (D[78]-0.3, [('drop', 1), ('catFood', 1), ('formica', 1), ('aftM', 1), ('catSwarm', 1)]),
  (D[80]-0.3, [('nps', 1), ('bSand', 1), ('bWork', 1), ('bNest', 1)]),
  (D[84]-0.3, [('bNestZ', 1), ('hill', 1), ('lapse2', 1)]),
@@ -103,14 +103,17 @@ json.dump(dict(fps=FPS, total=END, shots=[dict(f0=s['f0'], nf=s['nf'], win=s['wi
 print(len(shots), 'shots; median', sorted(s['nf'] for s in shots)[len(shots)//2] / FPS, 's')
 if '--plan' in sys.argv: sys.exit()
 os.makedirs('build/a01', exist_ok=True)
+if '--seedkeys' in sys.argv:  # one-off: mark existing encodes as current
+    [open(f'build/a01/s{i:03d}.mp4.key', 'w').write(json.dumps(s, sort_keys=True)) for i, s in enumerate(shots)]; sys.exit()
 def enc(ix):
-    s = shots[ix]; o = f'build/a01/s{ix:03d}.mp4'
+    s = shots[ix]; o = f'build/a01/s{ix:03d}.mp4'; key = json.dumps(s, sort_keys=True)
+    if os.path.exists(o) and os.path.exists(o + '.key') and open(o + '.key').read() == key: return o  # unchanged shot
     if s['src'] is None:
         cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=1920x1080:r=30', '-frames:v', str(s['nf'])]
     else:
         cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(s['inp']), '-i', s['src'], '-vf', f"{s['flt']},{G},fps=30,format=yuv420p", '-frames:v', str(s['nf']), '-an']
     subprocess.run(cmd + ['-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-r', '30', o], check=True)
-    return o
+    open(o + '.key', 'w').write(key); return o
 with ThreadPoolExecutor(4) as ex:
     outs = list(ex.map(enc, range(len(shots))))
 open('build/a01/list.txt', 'w').write(''.join(f"file '{os.path.abspath(o)}'\n" for o in outs))
