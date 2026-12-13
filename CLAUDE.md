@@ -68,6 +68,8 @@ korisnik će praviti svog karaktera.
 - Muzika (originalna, generisana): `python3 tools/music.py assets/music/calm_01.wav 7 calm`
 - Hugging Face: `HF_HUB_DISABLE_XET=1`; mreža okruženja već dozvoljava HF i PyTorch hostove.
 - Chatterbox na serveru (samo test, spor ~RTF 4.7): `.venv-cb` + `setuptools<80` (zbog perth).
+- Analiza videa (besplatno, offline): `git clone --depth 1 https://github.com/JuneYaooo/rea-video ~/gh/rea-video`; `uv venv -p python3.12 ~/.venv-rea`; `VIRTUAL_ENV=~/.venv-rea uv pip install "~/gh/rea-video[ocr]" sherpa-onnx` pa ukloni `opencv-python` i ponovo instaliraj `opencv-python-headless`. Upotreba: `~/.venv-rea/bin/rea-video decompose x.mp4 -o out --no-vlm --lang en --ocr-lang en` → `out/ref/VIDEO.md`. Skill: `claude plugin marketplace add JuneYaooo/rea-video` + `claude plugin install rea-video@rea-video`.
+- Biranje kadrova iz dugih snimaka: `uv tool install "scenedetect[opencv-headless]"` (`scenedetect -i x.mp4 detect-adaptive list-scenes`); `uv tool install auto-editor`. video-use preskočen (traži plaćeni ElevenLabs).
 
 ## Izmereno
 Prva epizoda (e01, 8.2 min): glas Chatterbox na CPU 46 min, render 17.6 min (~14 fps), miks 1 min.
