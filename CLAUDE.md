@@ -7,6 +7,11 @@ PRODUCTION_LOG.md, QUALITY_CHECKLIST.md, TRAINING_PLAN.md (sve u docs/colony_und
 Ne izgleda kao AI: bez Montserrat VERZALA i žutog karaoke titla, bez lažnog drmanja kamere na pravom snimku. Vrsta na snimku = vrsta u tekstu.
 Tekst ispod (PROOF MODE) je istorija starog tech kanala; tehnički pipeline i dalje važi.
 
+## RENDER NA KORISNIKOVOJ NVIDIA (odluka 13.12.2026, važi za SVE sledeće epizode)
+Podlogu (ffmpeg, `-c:v h264_nvenc`) i Remotion render radi na korisnikovom PC-ju, ne na serveru.
+Na početku: `list_computer_folders` -> `request_computer_folder` (folder projekta na njegovom PC-ju, Remote Control u Claude desktop aplikaciji, isti nalog).
+Ako PC nije dostupan: reci korisniku jednom rečenicom i tek onda renderuj na serveru (podloga ~11 min, Remotion ~30 min za 8,5 min videa).
+
 ## ŠTEDNJA TOKENA (korisnik traži minimalnu potrošnju)
 - Render+QC: `tools/rq.sh <Comp> out/x.mp4` (3 linije izlaza). Probni kadrovi: `tools/st.sh <Comp> 30 150 270` → `out/sheet.jpg` (480 px po kadru, pregledaj samo to).
 - Nikad ne čitaj ceo veliki fajl: `grep -n` pa `sed -n a,bp`. Izlaz komandi seci (`| tail -3`). Bez ponovnog čitanja posle izmene.
