@@ -1,5 +1,5 @@
 # Ajmo-bre: one-time setup on the user's Windows PC (NVIDIA).
-# Put this file and every ajmo-bre-media-XX.zip in ONE folder (e.g. Downloads), then in PowerShell, in that folder:
+# Put this file and a01_zvuk.zip in ONE folder (e.g. Downloads), then in PowerShell, in that folder:
 #   powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
 # Project ends up in $HOME\Ajmo-bre. Safe to run again.
 $ErrorActionPreference = 'Stop'
@@ -16,21 +16,21 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [En
 Write-Host '2/6 Project from GitHub...'
 if (Test-Path (Join-Path $Dest '.git')) { git -C $Dest pull } else { git clone https://github.com/gagidrakce4-eng/Ajmo-bre.git $Dest }
 
-Write-Host '3/6 Media zips...'
-$zips = Get-ChildItem -Path $Here -Filter 'ajmo-bre-media-*.zip'
-if ($zips.Count -eq 0) { Write-Warning "No ajmo-bre-media-*.zip next to this script ($Here)." }
-foreach ($z in $zips) { Write-Host "  $($z.Name)"; Expand-Archive -Path $z.FullName -DestinationPath $Dest -Force }
-
-Write-Host '4/6 Re-joining split files (*.part01, *.part02...)...'
-Get-ChildItem -Path (Join-Path $Dest 'public') -Recurse -Filter '*.part01' | ForEach-Object {
-    $base = $_.FullName -replace '\.part01$', ''
-    $parts = Get-ChildItem -Path $_.DirectoryName -Filter ((Split-Path $base -Leaf) + '.part*') | Sort-Object Name
-    $out = [IO.File]::Create($base)
-    foreach ($p in $parts) { $in = [IO.File]::OpenRead($p.FullName); $in.CopyTo($out); $in.Close() }
-    $out.Close()
-    $parts | Remove-Item
-    Write-Host "  $base"
+Write-Host '3/6 Footage from archive.org (tools/ant_media.txt, ~3 GB, CC / public domain)...'
+foreach ($line in Get-Content (Join-Path $Dest 'tools\ant_media.txt')) {
+    $rel, $url = $line.Split('|', 2); $out = Join-Path $Dest $rel
+    if ((Test-Path $out) -and (Get-Item $out).Length -gt 0) { continue }
+    New-Item -ItemType Directory -Force -Path (Split-Path $out) | Out-Null
+    Write-Host "  $rel"; curl.exe -sSL --retry 3 -o $out $url
 }
+
+Write-Host '4/6 Voice + music (a01_zvuk.zip next to this script)...'
+$zv = Join-Path $Here 'a01_zvuk.zip'; $a01 = Join-Path $Dest 'public\ant\a01'
+if (Test-Path $zv) {
+    New-Item -ItemType Directory -Force -Path $a01 | Out-Null
+    Expand-Archive -Path $zv -DestinationPath $a01 -Force
+    Get-ChildItem $a01 -Filter '*.flac' | ForEach-Object { ffmpeg -v error -y -i $_.FullName ($_.FullName -replace '\.flac$', '.wav'); Remove-Item $_.FullName }
+} else { Write-Warning "a01_zvuk.zip not found in $Here (only needed to re-render episode 1)." }
 
 Write-Host '5/6 Node + Python packages...'
 Push-Location $Dest

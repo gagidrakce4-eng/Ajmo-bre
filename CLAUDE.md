@@ -10,7 +10,7 @@ Tekst ispod (PROOF MODE) je istorija starog tech kanala; tehnički pipeline i da
 ## RENDER NA KORISNIKOVOJ NVIDIA (odluka 13.12.2026, važi za SVE sledeće epizode)
 Rad se seli u sesiju na korisnikovom PC-ju: pročitaj `docs/colony_underfoot/HANDOFF.md` (sve iz prethodne sesije).
 Podloga: `set NVENC=1` pa `python -I episodes/<ep>/edl.py` (h264_nvenc). Remotion render lokalno, bez `--browser-executable`.
-Podešavanje novog PC-ja: `tools/setup_windows.ps1` (programi, repo, raspakivanje medija iz ajmo-bre-media-XX.zip).
+Podešavanje novog PC-ja: `tools/setup_windows.ps1` (programi, repo, snimci sa archive.org po tools/ant_media.txt, zvuk iz a01_zvuk.zip).
 Ako si ipak u cloud sesiji: `list_computer_folders` → `request_computer_folder`; ako PC nije dostupan, reci to i renderuj na serveru.
 
 ## ŠTEDNJA TOKENA (korisnik traži minimalnu potrošnju)

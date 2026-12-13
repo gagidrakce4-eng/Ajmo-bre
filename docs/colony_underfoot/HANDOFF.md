@@ -21,7 +21,7 @@ Ovo je sve što prethodna (cloud) sesija zna, sažeto. Čitaj ovim redom: `CLAUD
 - `src/AntEp01.tsx` – Remotion kompozicija `AntEp01` (zoom 1→1.04 po kadru, tekst, 4 SVG ilustracije, zvuk `ant/a01/mix.wav`). `src/Root.tsx` je registruje.
 - `tools/freespace.py` – traži prazno mesto za tekst (detektor po boji; **greši na pesku/lišću** → proveri okom). `tools/music.py` – originalna muzika (petlja 64 s). `tools/st.sh` – probni kadrovi. `tools/rq.sh` – render+QC.
 - `docs/colony_underfoot/` – BRIEF, PLAYBOOK (pravila v1–v10), ASSET_REGISTRY (licence), SOURCE_INDEX, KNOWLEDGE_BASE (činjenice + izvori), PRODUCTION_LOG, QUALITY_CHECKLIST.
-- Mediji (nisu na GitHubu, stižu u `ajmo-bre-media-XX.zip`, raspakuje `tools/setup_windows.ps1`): `public/ant/src/` (originali sa archive.org, CC), `public/ant/*.mp4`, `public/ant/clips/`, `public/ant/a01/` (glas `voice.mp3` = ElevenLabs „Drew“, `mix.wav`, `calm.wav`, `tense.wav`). `plate.mp4` i `voice_spaced.wav` se prave ponovo (vidi dole).
+- Mediji (nisu na GitHubu): snimke `setup_windows.ps1` skida sa archive.org po `tools/ant_media.txt`; glas i muzika a01 stižu u `a01_zvuk.zip` (FLAC → WAV). Spisak: `public/ant/src/` (originali sa archive.org, CC), `public/ant/*.mp4`, `public/ant/clips/`, `public/ant/a01/` (glas `voice.mp3` = ElevenLabs „Drew“, `mix.wav`, `calm.wav`, `tense.wav`). `plate.mp4` i `voice_spaced.wav` se prave ponovo (vidi dole).
 
 ## Tok jedne epizode (izmereno na a01)
 1. Glas: korisnik šalje ElevenLabs MP3 (glas Drew). Reči: faster-whisper `small`, word timestamps (daj mu sirov PCM preko numpy, `av` je pravio problem).
