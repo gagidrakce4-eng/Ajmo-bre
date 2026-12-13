@@ -8,9 +8,10 @@ Ne izgleda kao AI: bez Montserrat VERZALA i žutog karaoke titla, bez lažnog dr
 Tekst ispod (PROOF MODE) je istorija starog tech kanala; tehnički pipeline i dalje važi.
 
 ## RENDER NA KORISNIKOVOJ NVIDIA (odluka 13.12.2026, važi za SVE sledeće epizode)
-Podlogu (ffmpeg, `-c:v h264_nvenc`) i Remotion render radi na korisnikovom PC-ju, ne na serveru.
-Na početku: `list_computer_folders` -> `request_computer_folder` (folder projekta na njegovom PC-ju, Remote Control u Claude desktop aplikaciji, isti nalog).
-Ako PC nije dostupan: reci korisniku jednom rečenicom i tek onda renderuj na serveru (podloga ~11 min, Remotion ~30 min za 8,5 min videa).
+Rad se seli u sesiju na korisnikovom PC-ju: pročitaj `docs/colony_underfoot/HANDOFF.md` (sve iz prethodne sesije).
+Podloga: `set NVENC=1` pa `python -I episodes/<ep>/edl.py` (h264_nvenc). Remotion render lokalno, bez `--browser-executable`.
+Podešavanje novog PC-ja: `tools/setup_windows.ps1` (programi, repo, raspakivanje medija iz ajmo-bre-media-XX.zip).
+Ako si ipak u cloud sesiji: `list_computer_folders` → `request_computer_folder`; ako PC nije dostupan, reci to i renderuj na serveru.
 
 ## ŠTEDNJA TOKENA (korisnik traži minimalnu potrošnju)
 - Render+QC: `tools/rq.sh <Comp> out/x.mp4` (3 linije izlaza). Probni kadrovi: `tools/st.sh <Comp> 30 150 270` → `out/sheet.jpg` (480 px po kadru, pregledaj samo to).

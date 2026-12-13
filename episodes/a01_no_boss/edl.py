@@ -112,7 +112,8 @@ def enc(ix):
         cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=1920x1080:r=30', '-frames:v', str(s['nf'])]
     else:
         cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', str(s['inp']), '-i', s['src'], '-vf', f"{s['flt']},{G},fps=30,format=yuv420p", '-frames:v', str(s['nf']), '-an']
-    subprocess.run(cmd + ['-c:v', 'libx264', '-preset', 'fast', '-crf', '15', '-r', '30', o], check=True)
+    vc = ['-c:v', 'h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '16', '-b:v', '0'] if os.environ.get('NVENC') else ['-c:v', 'libx264', '-preset', 'fast', '-crf', '15']  # NVENC=1 on the user's NVIDIA PC
+    subprocess.run(cmd + vc + ['-r', '30', o], check=True)
     open(o + '.key', 'w').write(key); return o
 with ThreadPoolExecutor(4) as ex:
     outs = list(ex.map(enc, range(len(shots))))
