@@ -19,3 +19,12 @@ ishandutta2007/veo_prompts
 remotion-dev/template-tiktok
 remotion-dev/skills
 anthropics/skills
+MegaTroll222/VOX-COLLAGE-BROLL
+Jane-xiaoer/paper-collage-ad-codex
+HeyChengC/bighead-collage
+Barty-Bart/motion-graphics
+aaksa/facecammaxxing
+edenfunf/reelmimic
+sharon-laicc/viral-video-decomposer
+alexgreensh/anidoodle
+blixvip/MotionClone

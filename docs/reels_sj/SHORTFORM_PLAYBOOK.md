@@ -270,3 +270,43 @@ Fontovi (u `assets/fonts/`, svi OFL):
 
 Demo sva tri efekta: `python3 tools/kinetic_demo.py . isecak.png | ffmpeg -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - out.mp4`.
 Preko Flow klipa: učitaj frejm klipa kao RGBA podlogu umesto pune boje, pa pozovi iste funkcije.
+
+## 19. Isecanje i biranje slika (`tools/cutout.py`)
+
+- **Model:** osoba → `birefnet-portrait`, predmet → `birefnet-general`. **Nikad BRIA/RMBG** (nekomercijalna licenca). Za osobu u VIDEU: skill `object-separation` (SAM 2).
+- **Čišćenje maske:** izbaci ostrva < 3 % najvećeg dela, popuni rupe, skupi 1 px, meka ivica 0.8 px.
+- **Dekontaminacija** (pymatting `estimate_foreground_ml`): skida obojeni oreol stare pozadine sa kose i ivica. Bez nje isečak "svetli".
+- **Stefanov kolaž:** isečak crno-beli (`--bw`, autokontrast) + krem papirna ivica 6–10 px (`--edge 8`) + mekana senka. Boja samo na jednom akcentu.
+- **Odsečena ivica:** ako je subjekat u izvoru presečen (ruka, telo), ta strana se lepi UZ ivicu kadra. Presečen dole = poprsje, normalno. Presečen sa 3–4 strane = ne koristi.
+- **Biranje** (`cutout.py rank a.jpg b.jpg …`): rezolucija ≥ 2× veličine na ekranu, oštrina, jedan deo, čista ivica, nije presečen (−8 po strani osim dole). Ručno još: čista pozadina u izvoru, pogled ka tekstu, pravi foto (ne stock poza, ne AI glatkoća), svetlo sa iste strane kao u kadru.
+- Jedna slika po procesu (onnxruntime puni RAM → OOM); `rank` to već radi.
+
+```
+python3 tools/cutout.py cut ulaz.jpg izlaz.png --kind person --bw --edge 8
+python3 tools/cutout.py rank 1.jpg 2.jpg 3.jpg --kind person
+```
+
+## 20. Pouke iz repoa sa YouTube tutorijala (dec 2026)
+
+Video snimke sa YouTube-a server ne može da pusti (IP blok); pročitani su repoi koje ti videi prikazuju.
+
+**Pokret (facecammaxxing, izmereno na 30 fps; kopija `ref/facecam_motion_rules.md`):**
+- Ulaz usporava (većina puta u prvih 4–8 frejmova, `expo.out`), izlaz ubrzava (`power2.in`, ~8 fr). Medijana pokreta ~10 fr.
+- Kartice/čipovi ulaze iz **prevelikog** (scale ~1.45, −6°) za ~6 fr, nikad iz nule. Jedan vidljiv "spring" po videu.
+- Skoro ništa se ne fejduje: ulazi pomeranjem, otkrivanjem ili izoštravanjem; fejd max 2–4 fr skriven u pokretu.
+- Nema mrtvog kadra: uvek jedna živa stvar (spor push, drift).
+- Punch-in na ključnu reč: 1 → 1.06–1.08 za 5 fr, nazad ~24 fr. Jak punch 1 → 1.3 najviše jednom po rečenici.
+- Brojač: korak po frejmu 8–18 fr, staje TAČNO na vrednost. Glavni broj ≥ 4 % visine (≥ 77 px).
+- Zone: gore 0–250, dole 1536+, desno x>940 (y 864–1536) prazno; kartice ispod brade ili pored glave.
+- Efekat pada ~2 fr PRE svoje reči. Svaki efekat zapiši sa `buys` (šta gledalac poveruje) i `on` (reč).
+
+**Kolaž (VOX-COLLAGE-BROLL, paper-collage-ad, bighead-collage — sve MIT):**
+- Jedna rečenica = jedna metafora; subjekat od crno-belih halftone foto isečaka; svaki papir: oštra ivica, krem obrub, meka senka, zrno.
+- Pokret je **slaganje iz praznog** (komadi dolaze i lepe se), ne lebdenje ni spor zum.
+- Imenica → prava stvar na ekranu (broj → tabla/kartica, vreme → kalendar); glagol se mora DESITI (prodaje → novac odleti).
+- Svaka promena kadra nosi nešto iz prethodnog (isti predmet, ista osoba) — inače je PowerPoint.
+- Promena pada na reč usred rečenice, ne u pauzi između rečenica.
+- Isti način pojavljivanja teksta 3× zaredom = šablon; rotiraj (kucanje, blur-fejd, izdizanje, rastezanje).
+- Tok sa dve kapije: prvo metafora → odobrenje, pa statični kadar → odobrenje, tek onda video (štedi Flow kredite). Flow: zadnji frejm = odobrena slika (Frames-to-Video).
+
+**Zvuk (`.claude/skills/sound-effects`, CC0 kit u repou):** whoosh, click, pop, riser, impact, tick. Nikad sintetički bip. Efekti ≥ 7 dB ispod glasa. Merenje na izvezenom MP4.
