@@ -31,3 +31,21 @@ Saveti:
 - Isti lik kroz više klipova: u Flow → Ingredients ubaci istu sliku lica ili lika.
 - Ako ruka ili lice ispadnu čudno: generiši ponovo, nemoj da popravljaš.
 - Pravi proizvod nikad ne generiši AI-jem: slikaj ga telefonom, a pozadinu ću ja da isečem.
+
+## Čiča-gliša iz Flow-a + prava slika (odluka korisnika 20.12.2026)
+Flow pravi crtež na PRAVOM papiru, a ja na praznu stranu lepim pravu isečenu fotku (epruveta, analiza krvi, proizvod), sa senkom.
+7. **Doodle lekar:** Stop-motion animation of a simple black marker stick figure doctor drawn on real white paper, the doctor points to the right, real paper texture and slight paper wrinkles, filmed from above with an iPhone, natural daylight, slight hand-held wobble, figure on the left half of the frame, right half of the page empty, vertical 9:16, no text, no letters.
+8. **Doodle pacijent:** Stop-motion of a black marker stick figure girl drawn on pale pink paper, she scratches her head confused, question mark doodle above her, real paper texture, filmed from above with an iPhone, figure in the lower left, upper right of the page empty, vertical 9:16, no text, no letters.
+
+Prava slika za lepljenje (bez AI):
+- Najbolje: tvoja fotka telefonom (epruveta, nalaz, kesica).
+- Ili CC0/PD fotka sa Wikimedia Commons ili Openversea.
+  Danas su oba vratila 429; probaj ponovo kasnije jednim zahtevom, ne zaobilaziti.
+- Sečenje: `rembg i ulaz.jpg izlaz.png`.
+- Lepljenje: senka 25%, blur 12 px, ulaz za 8 frejmova, lagano ljuljanje ±1.5°.
+
+## Ritam reela (korisnik): promena na svake 2–2.5 s
+- Lice (snimak korisnika): krupni, srednji i široki kadar se smenjuju na 2–2.5 s.
+- Puna kartica (Flow + pravi isečak + naslov): 2–2.5 s, pa nazad na lice.
+- Titlovi preko celog snimka (Inter, mala slova, 2–3 reči, visina grudi).
+- Alat: plugin IT Reelsmaker (transcribe → cut → faces → visual_plan → ReelKit). Flow klipovi su B-roll projekta.
