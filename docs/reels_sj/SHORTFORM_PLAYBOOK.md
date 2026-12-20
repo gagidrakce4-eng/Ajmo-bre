@@ -175,4 +175,5 @@ Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).
 - `assets/fonts/` sadrži Inter 500/700 i Inter Tight 900 kao TTF (latinica + latin-ext; OFL). Woff podskupovi u ffmpeg-u daju kvadratiće.
 - `tools/split_hook.sh lice.mp4 grafika.mp4 "etiketa" 2.5 out.mp4`: hook raspored A sa žutom etiketom na spoju.
 - `tools/collage_card.py isecak.png assets/fonts`: kolaž kartica tipa C.
-- `tools/pastel_cards_demo.py assets/fonts`: pastelna kartica tipa B. Doodle iz nje NE koristiti (drhtav), umesto toga Flow ili čista SVG linija.
+- `tools/pastel_cards_demo.py assets/fonts`: pastelna kartica tipa B. Doodle iz nje NE koristiti (drhtav).
+- `tools/doodle_card.py assets/fonts out.png`: čist doodle u njegovom stilu (lekar + devojčica + oblačić), rezerva ako Flow ne da dobar crtež.
