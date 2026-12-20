@@ -170,3 +170,9 @@ Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).
 - Ubrzanje 1,05–1,1 po segmentu. Mikro-rezovi 0,1–0,4 s mrtvog vazduha unutar take-a, merenjem RMS-a.
 - Pre rendera: po jedan probni kadar za svaki tip (ulaz naslova, svaka grafika, svaki kadar, kraj). Tu se nađe 90% grešaka.
 - Hook dokaz: kolaž pravih postova ili brojeva (lajkovi, pregledi = dokaz) u gornjoj polovini.
+
+## 13. Alati u repou za ovaj stil
+- `assets/fonts/` sadrži Inter 500/700 i Inter Tight 900 kao TTF (latinica + latin-ext; OFL). Woff podskupovi u ffmpeg-u daju kvadratiće.
+- `tools/split_hook.sh lice.mp4 grafika.mp4 "etiketa" 2.5 out.mp4`: hook raspored A sa žutom etiketom na spoju.
+- `tools/collage_card.py isecak.png assets/fonts`: kolaž kartica tipa C.
+- `tools/pastel_cards_demo.py assets/fonts`: pastelna kartica tipa B. Doodle iz nje NE koristiti (drhtav), umesto toga Flow ili čista SVG linija.
