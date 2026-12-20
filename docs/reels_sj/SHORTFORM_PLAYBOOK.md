@@ -1,0 +1,123 @@
+# SHORT-FORM PLAYBOOK (reel kao referenca "Stefan" = talking head + kartice)
+Izvori:
+- Stefanova 2 reela, rasklopljena kadar po kadar (rea-video + tabla kadrova + transkript).
+- Google Veo prompt guide (deepmind + cloud blog).
+- Opus analiza 13,5M klipova, Opus vodič za talking head, CapCut vodič za hookove, captions.ai vodič za B-roll.
+- reel-studio broll-grammar (MIT).
+Brojevi prodavaca alata su orijentacioni, nisu nauka.
+Ograničenja istraživanja:
+- YouTube i Instagram blokiraju server (IpBlocked / 429), pa YT i IG tutorijale nisam mogao da gledam.
+- vidIQ ima 0 kredita do 1.1.
+
+## 1. Psihologija (zašto ljudi ostaju)
+- Odluka pada za 1,5–3 s. Prvi kadar i prva rečenica moraju da obećaju isto.
+- Smisao mora da se vidi i bez zvuka (titlovi + hook tekst).
+- Hook: problem gledaoca + konkretno obećanje + vreme. Primer: "Ako su glavobolje sastavni deo tvog života, daj mi 90 sekundi…"
+- Otvorena petlja: "A znaš šta ti neće reći?" pa "Znaš zašto?". Pitanje drži do odgovora.
+- Poznata muka ide pre rešenja: gledalac sebe prepozna u sceni.
+- Poređenje sa svakodnevnim predmetom za mehanizam (crevo za vodu, probušena guma).
+- Dokaz brojkama, svaka sa izvorom (univerzitet, godina, %).
+- Svaka promena slike resetuje pažnju. Prazan kadar duži od 2,5 s je rizik.
+- Izađi dok je energija u porastu. Kraj može da se veže za početak (loop).
+
+## 2. Scenario (Stefanova formula, 60–130 s)
+| deo | s | šta | slika |
+|---|---|---|---|
+| Hook | 0–7 | "Ako je X deo tvog života, daj mi N sekundi da objasnim zašto i kako da rešiš" | split ekran + žuta etiketa |
+| Muka | 7–25 | radnja koja se ponavlja (budiš se → lek → apoteka → lekar kaže stres) | lice + kartica sa proizvodom i listom |
+| Tajna | 25–40 | "A znaš šta ti neće reći…" + % + studija + "Znaš zašto?" | kartica sa naslovom |
+| Mehanizam | 40–90 | jedan uzrok + 2 poređenja | doodle kartice |
+| Dokaz | 90–117 | ustanova, %, nedelje, "već posle 14 dana" | kolaž kartice sa velikim brojem |
+| CTA | 117–end | "Ako je X postalo normalno, molim te nemoj…, već probaj…" | lice, krupni kadar |
+Jedna ideja po videu. Hook piši od reči do reči, ostatak po tačkama.
+
+## 3. Ritam (pravilo korisnika: promena na 2–2,5 s)
+Promena može biti:
+- rez,
+- skok kadra (široki → srednji → krupni, zoom 1,15–1,3),
+- kartica,
+- nov element na kartici (naslov → crtež → broj).
+
+Pravila:
+- Kod Stefana je kadar dug ~4,5 s, ali unutar njega titl se menja na ~0,5 s i elementi ulaze jedan po jedan. Mi idemo 2–2,5 s.
+- U B-roll se seče na imenicu ili broj, nazad na lice se vraća na poentu ili mišljenje.
+- Lice uvek ima hook, mišljenje i CTA.
+- Odnos: ~55% lice, ~45% kartice i B-roll. Isti vizuelni način ne duže od 10 s.
+- Skok kadra pokriva svaki rez u govoru (jump cut).
+
+## 4. Titlovi
+- Beli, mala slova, 2–3 reči, ~0,5 s po grupi.
+- Mesto: centar, visina grudi, ispod brade (y ≈ 1000–1250). Bez okvira i bez karaoke boje.
+- Font Inter 600, 46–54 px. Tanka meka senka je dozvoljena samo ako je pozadina svetla.
+- Na karticama nema titla preko velikog naslova: sakrij ga ili ga spusti ispod.
+- Hook: žuta etiketa (#F6E05E, crna slova, Inter 700) na spoju split ekrana.
+- Proveri imena i brojeve (Whisper greši: "Brufen", "magnezijum").
+- UI zone: gore 220 px, dole 420 px i desno 120 px prazno.
+
+## 5. Kartice: tri tipa (sve 1080x1920)
+A) **Doodle + pravi proizvod.** Pastel lavanda ili roze.
+   - Čiča-gliša: čista linija, okrugla glava, oči tačkice, ravna debljina linije. NIKAKO drhtava linija (korisnik odbio).
+   - Gliša stoji ili sedi na PRAVOJ isečenoj fotki proizvoda.
+   - Ispod lista "1.) … 2.) … 3.)" sa markerom preko ključne reči.
+B) **Doodle + veliki naslov.**
+   - Naslov ogroman, magenta #C25F98 ili ljubičasta, Inter Tight 900 (NEUROLOG, MAGNEZIJUM, PAD MAGNEZIJUMA).
+   - Iznad naslova crtež (lekar i devojčica, drvo krvnih sudova sa kantom), oblačić misli sa 2–3 reči.
+   - Zelena washi traka u ćošku, sitan tekst ispod naslova.
+C) **Kolaž kao iz časopisa** (najmanje liči na AI):
+   - Pozadina pun ton (crvena, krem, žuta) + papirna tekstura.
+   - Ogroman broj ili reč (3, 80%, 14 DANA, BERLINU).
+   - Isečene prave fotke (osoba, zgrada, ruka, proizvod), sa belom papirnom ivicom 6–10 px i senkom.
+   - Oblaci, pečat, zvezdasti stiker sa 2–3 reči, raster tačkice, sitna slova uz ivicu.
+Animacija:
+- Pozadina odmah.
+- Velika reč ulazi za 8–12 frejmova (skala 0,92 → 1, ease-out).
+- Isečci padaju jedan po jedan na ~6 frejmova razmaka, sa blagom rotacijom ±3°.
+- Stikeri "pop" na kraju.
+- Kamera lagano zumira 2–4% kroz celu karticu.
+
+## 6. Isecanje slika (pravi isečci)
+- `rembg i ulaz.jpg izlaz.png` (model u2net). Za kosu i ljude bolji je BiRefNet (gh/BiRefNet).
+- Izvor: korisnikova fotka telefonom, ili CC0/PD fotka (Wikimedia, Openverse) sa sačuvanom atribucijom.
+  - Ne koristiti tuđe kadrove iz reelova.
+  - Ne koristiti stock sa vodenim žigom.
+- Posle isecanja:
+  - zatvori rupe (morfologija 3 px),
+  - bela papirna ivica (dilate 8 px, belo),
+  - senka (offset 6/10, blur 14, 25%).
+- Ljudi iz videa (tekst iza osobe): RobustVideoMatting (gh, GPL; samo kao alat, kod ne kopiramo u repo).
+
+## 7. Google Flow / Veo / Nano Banana promptovi
+Formula: [kadar/kamera] + [subjekat sa detaljima] + [radnja] + [mesto, svetlo, vreme] + [stil].
+- Realno: "shot on iPhone, handheld, natural window light, real apartment, slight film grain, imperfect framing".
+- Opiši šta HOĆEŠ, ne šta nećeš: "a clean empty pale pink wall" umesto "no objects".
+  - Izuzetak: "no text, no letters, no logos" i dalje dodaj na kraju.
+- Lik: konkretno ("žena oko 25 godina, talasasta smeđa kosa, pegice") i isti opis u svakom klipu, ili Ingredients sa istom slikom.
+- Svetlo: izvor i smer ("warm lamp from the left").
+- Više kadrova u jednom klipu: "[00:00-00:02] close-up … [00:02-00:04] wide …".
+- Frames to Video: napravi početnu i krajnju sliku u Nano Banani, pa opiši pokret između njih.
+- Doodle u Flow-u: "flat 2D animation, simple clean black line stick figure with round head and dot eyes, uniform thin line, pale lavender background, figure in the lower left, empty space on the right".
+- Klip 8 s → uzimam 1–2 komada od 2–2,5 s. Ako ruke ili lice ispadnu čudno, generiši ponovo.
+
+## 8. Zvuk
+- Glas pre svega: highpass 80 Hz. Šum se uklanja samo ako je pod > −50 dBFS. Master −14 LUFS, vrh −1 dB.
+- Muzika tiha (−20 do −24 dB ispod glasa), spuštena ispod ključne rečenice.
+- SFX samo na ulazu kartica i stikera (tihi "pop" ili papir). Ako se primećuje, preglasno je.
+
+## 9. Provera pre slanja
+- [ ] Prvih 5 s ima smisla bez zvuka.
+- [ ] Nijedna slika ne stoji duže od 2,5 s bez promene.
+- [ ] Kartica izlazi na svoju reč (±2 frejma).
+- [ ] Titl ne pokriva lice ni naslov.
+- [ ] Brojevi imaju izvor iz govora.
+- [ ] Bez drhtavih linija, lebdećih predmeta i AI teksta u klipovima.
+- [ ] −14 LUFS.
+
+## 10. Alati (instalirano)
+Skillovi u `.claude/skills/` (MIT):
+- reel-studio (B-roll gramatika, split, titlovi),
+- video-pipeline (rez po rečima),
+- add-captions, create-short,
+- sj-reel (ovaj stil),
+- plugin IT Reelsmaker (ceo pipeline sa licem).
+
+Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).

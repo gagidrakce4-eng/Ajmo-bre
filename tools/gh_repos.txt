@@ -1,0 +1,21 @@
+# git clone --depth 1 https://github.com/<repo>   (alati za short-form; čitati, ne kopirati GPL kod u repo)
+danielgatis/rembg
+ZhengPeng7/BiRefNet
+PeterL1n/RobustVideoMatting
+pq-yang/MatAnyone
+Breakthrough/PySceneDetect
+m-bain/whisperX
+WyattBlue/auto-editor
+mifi/editly
+JuneYaooo/rea-video
+harper-carroll/reel-studio-skill
+kingbootoshi/video-alchemy
+DojoCodingLabs/remotion-superpowers
+vshukla7/remotion-captions-themes
+Fats403/remotion-captions-kit
+KazKozDev/auto-vertical-reframe
+Anil-matcha/AI-Youtube-Shorts-Generator
+ishandutta2007/veo_prompts
+remotion-dev/template-tiktok
+remotion-dev/skills
+anthropics/skills
