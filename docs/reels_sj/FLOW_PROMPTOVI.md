@@ -49,3 +49,16 @@ Prava slika za lepljenje (bez AI):
 - Puna kartica (Flow + pravi isečak + naslov): 2–2.5 s, pa nazad na lice.
 - Titlovi preko celog snimka (Inter, mala slova, 2–3 reči, visina grudi).
 - Alat: plugin IT Reelsmaker (transcribe → cut → faces → visual_plan → ReelKit). Flow klipovi su B-roll projekta.
+
+## TAČAN STIL NJEGOVIH LIKOVA (izmereno sa kadra, 20.12.2026)
+- Velika okrugla glava, popunjena belom (oko 1/3 visine lika), bez nosa i ušiju.
+- Lik gleda iz profila ili 3/4: jedno oko kao crna tačka, mali osmeh sa strane glave.
+- Tanka ravnomerna crna linija (~3 px na 1080). Bez senčenja, bez drhtanja.
+- Telo i odeća su beli sa detaljima: lekarski mantil, stetoskop, fascikla sa crtežom mozga, haljina, rep kose.
+- Oblačić je slobodno iscrtan rukom, ljubičast (#7A6AA8), tanka linija. Tekst u njemu je tanak i ljubičast (Inter 300).
+- Pozadina pastel lavanda #EFE4F0 ili roze, ravna, bez gradijenta.
+
+Nano Banana prompt (slika, pa u Flow kao Frames to Video):
+Minimalist flat cartoon illustration, two characters with big round white heads seen in side profile, a single black dot eye and a tiny smile, thin uniform black outlines, white filled bodies, no shading. Left: a doctor in a white lab coat with a stethoscope, holding a clipboard with a small brain doodle. Right: a young girl with a ponytail in a simple white dress. Flat pale lavender background, lots of empty space above their heads for a speech bubble, vertical 9:16, no text.
+Flow pokret: The doctor slowly nods and gestures with one hand, the girl tilts her head slightly, subtle simple 2D animation, static camera, same flat illustration style.
+Oblačić i tekst dodajem ja u montaži, jer AI kvari slova.
