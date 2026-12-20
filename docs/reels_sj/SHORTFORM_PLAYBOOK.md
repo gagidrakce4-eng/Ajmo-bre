@@ -122,3 +122,21 @@ Skillovi u `.claude/skills/` (MIT):
 - plugin IT Reelsmaker (ceo pipeline sa licem).
 
 Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).
+
+## 11. Drugi reel (kreatin, 168 s, 37 kadrova, prosek 4,55 s)
+- Format serije "MIT #1–#4". Svaki mit dobija istu karticu:
+  - koralna pozadina, ogroman crni "MIT #N",
+  - pravi proizvod (kesica),
+  - doodle sa izrazom lica (tužan, sa kapljicom),
+  - sitno pitanje ispod.
+  Ponavljanje istog šablona = gledalac zna gde je u videu.
+- Hook (split): gore lice, dole bedževi "MIT #1–#4" oko proizvoda + žuta etiketa "koja svaka žena veruje".
+- "Analiza krvi" kartica:
+  - epruveta sa nalepnicom "Creatinine – Test",
+  - 3 checkboxa (Snižen / Očekivan 1,2 mg/dL / Visok), štikla na Očekivan, crveni marker preko vrednosti.
+  - Pravimo je od prave fotke epruvete + kod za checkbox i marker.
+- Merdevine-grafikon (vrednosti mg/dL na lestvici, doodle se penje sa proizvodom).
+- Prozor browsera "ISTRAŽIVANJE iz 2023." sa isečenom osobom i proizvodom = dokaz.
+- Doodle ruka drži PRAVI proizvod (crtež + fotka zajedno).
+- Kraj: "SVAKI DAN 5g KREATINA" na breskvi sa zrakastim suncem = jasna doza kao CTA.
+- Lice: srednji ↔ krupni ↔ široki (noge na stolici), titl uvek isti.
