@@ -1,6 +1,8 @@
 # Stil "talking head + pastelne kartice" (referenca: 2 reela, analiza 20.12.2026)
 
-Merenja (ffmpeg scdet): 1080x1920, rez na ~5 s (24 reza / 126 s, 34 / 168 s).
+Merenja (ffmpeg scdet): 1080x1920, kod njega rez na ~5 s.
+NAŠE PRAVILO (korisnik): promena na svake 2–2.5 s. Promena je rez, promena kadra, nova kartica ili nov element.
+B-roll: Flow klipovi što realniji (vidi FLOW_PROMPTOVI.md). Nikakvi crteži čiča-glište.
 
 ## Struktura
 1. Hook 0–3 s: podeljen ekran, podcast gore, grafika dole, žuta etiketa ("daj mi 90 sekundi").

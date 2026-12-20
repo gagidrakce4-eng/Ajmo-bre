@@ -28,9 +28,23 @@ def draw_partial(d, strokes, p, w=9, col=(30, 30, 30)):
         left -= l
 
 def tape(im, x, y, w, h, ang, col):
-    t = Image.new('RGBA', (w, h), col + (215,)); td = ImageDraw.Draw(t)
-    for i in range(0, w, 14): td.line([(i, 0), (i + 6, 4)], fill=col + (150,), width=2)  # iscepana ivica
-    t = t.rotate(ang, expand=True, resample=Image.BICUBIC); im.alpha_composite(t, (x, y))
+    # "prava" washi traka: providna, vlakna papira, iscepani krajevi, meka senka
+    from PIL import ImageFilter
+    r = np.random.default_rng(x * 7 + y)
+    a = np.full((h, w), 165, np.float32)
+    a += r.normal(0, 10, (h, w)) + np.repeat(r.normal(0, 14, (1, w)), h, 0) * 0.6  # vlakna
+    for side in (0, 1):  # cik-cak pocepani kraj
+        for j in range(h):
+            k = int(abs(r.normal(0, 4)) + 3 * (j % 6 > 2))
+            if side == 0: a[j, :k] = 0
+            else: a[j, w - k:] = 0
+    rgb = np.zeros((h, w, 3), np.float32) + col
+    rgb *= (1 + r.normal(0, 0.025, (h, w, 1)))
+    t = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), np.clip(a, 0, 255)]).astype(np.uint8), 'RGBA')
+    t = t.rotate(ang, expand=True, resample=Image.BICUBIC)
+    sh = Image.new('RGBA', t.size, (0, 0, 0, 0)); sh.putalpha(t.getchannel('A').point(lambda v: v * 0.22))
+    sh = sh.filter(ImageFilter.GaussianBlur(6))
+    im.alpha_composite(sh, (x + 3, y + 7)); im.alpha_composite(t, (x, y))
 
 def text_c(d, y, s, font, col, spacing=0):
     if spacing:
