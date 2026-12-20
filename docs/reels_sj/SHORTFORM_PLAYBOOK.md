@@ -140,3 +140,33 @@ Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).
 - Doodle ruka drži PRAVI proizvod (crtež + fotka zajedno).
 - Kraj: "SVAKI DAN 5g KREATINA" na breskvi sa zrakastim suncem = jasna doza kao CTA.
 - Lice: srednji ↔ krupni ↔ široki (noge na stolici), titl uvek isti.
+
+## 12. Napredna pravila montaže (reel-studio podcast-edit + UGC analiza, MIT)
+- Snimak se ne smanjuje pre montaže: čuvaj ~1,5x veličine kadra zbog zoom-a (4K → 1620x2880).
+- Transkript: whisper small, vad_filter, condition_on_previous_text=False. Ponovljena rečenica = ponovljen take, uzmi poslednji. Komentare tipa "ajmo opet" iseci.
+- Rez: ulaz = prva reč −0,12 s, izlaz = poslednja reč +0,18 s. Uvek seci u tišini; Whisper greši ±100 ms.
+  Audio fade od 2 frejma samo na pravim rezovima.
+- Reč pripada segmentu po sredini reči. Reč koja se čuje nikad ne sme da nestane iz titla.
+- Veličina kadra:
+  - oči na ~20% od vrha u krupnom (punch-in 2,0–2,2x),
+  - široki ~1,55x,
+  - kadar sa naslovom drži oči na ~30%.
+- Ista veličina kadra se NIKAD ne ponavlja preko reza.
+  - Niz: široki → krupni → split.
+  - Kod dva split-a zaredom pomeri zoom malo (1,66 → 1,73 → 1,80).
+- Ken Burns +8–15% kroz segment. Duži krupni kadar (>8 s) dobija veći luk.
+- Titl po rasporedu kadra:
+  - krupni → centar (pada na grudi),
+  - široki → niže,
+  - split → na spoju, ili u visini grudi u donjem delu.
+- Sledeća reč u grupi od 2 stoji na 50% bele i posvetli kad se izgovori. Grupa se menja na 0,3–0,7 s.
+- Rasporedi:
+  - A) split 50/50, titl na spoju (hook),
+  - B) 16:9 traka + zamagljena pozadina + lice u zaobljenom PIP-u 620x408, radijus 24,
+  - C) snimak ekrana preko celog kadra + PIP,
+  - D) lice preko celog kadra za CTA (bliži kadar).
+- Raspored se menja na 1,5–3 s, uvek tvrdim rezom. Lice ispod teče neprekidno (osećaj uživo).
+- J-cut / freeze: grafika ostane 0,3–0,5 s dok sledeća rečenica već počinje.
+- Ubrzanje 1,05–1,1 po segmentu. Mikro-rezovi 0,1–0,4 s mrtvog vazduha unutar take-a, merenjem RMS-a.
+- Pre rendera: po jedan probni kadar za svaki tip (ulaz naslova, svaka grafika, svaki kadar, kraj). Tu se nađe 90% grešaka.
+- Hook dokaz: kolaž pravih postova ili brojeva (lajkovi, pregledi = dokaz) u gornjoj polovini.
