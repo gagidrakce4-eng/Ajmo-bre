@@ -28,3 +28,7 @@ edenfunf/reelmimic
 sharon-laicc/viral-video-decomposer
 alexgreensh/anidoodle
 blixvip/MotionClone
+pbakaus/impeccable
+iart-ai/motion-design-skills
+bangtutorial/bang-motion
+Leonxlnx/taste-skill
