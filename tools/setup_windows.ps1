@@ -1,5 +1,5 @@
 # Ajmo-bre: one-time setup on the user's Windows PC (NVIDIA).
-# Put this file and a01_zvuk.zip in ONE folder (e.g. Downloads), then in PowerShell, in that folder:
+# Put this file in a folder (a01_zvuk.zip is no longer needed: it comes with get_all.ps1) (e.g. Downloads), then in PowerShell, in that folder:
 #   powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
 # Project ends up in $HOME\Ajmo-bre. Safe to run again.
 $ErrorActionPreference = 'Stop'
@@ -16,6 +16,9 @@ $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [En
 Write-Host '2/6 Project from GitHub...'
 if (Test-Path (Join-Path $Dest '.git')) { git -C $Dest pull } else { git clone https://github.com/gagidrakce4-eng/Ajmo-bre.git $Dest }
 
+Write-Host '2b/6 Videi, radni fajlovi i referentni repoi (tools/get_all.ps1, ~3.5 GB)...'
+& (Join-Path $Dest 'tools\get_all.ps1')
+
 Write-Host '3/6 Footage from archive.org (tools/ant_media.txt, ~3 GB, CC / public domain)...'
 foreach ($line in Get-Content (Join-Path $Dest 'tools\ant_media.txt')) {
     $rel, $url = $line.Split('|', 2); $out = Join-Path $Dest $rel
@@ -25,7 +28,9 @@ foreach ($line in Get-Content (Join-Path $Dest 'tools\ant_media.txt')) {
 }
 
 Write-Host '4/6 Voice + music (a01_zvuk.zip next to this script)...'
-$zv = Join-Path $Here 'a01_zvuk.zip'; $a01 = Join-Path $Dest 'public\ant\a01'
+$zv = Join-Path $Here 'a01_zvuk.zip'
+$a01 = Join-Path $Dest 'public\ant\a01'
+if (-not (Test-Path $zv)) { $zv = Join-Path $Dest 'out\handoff\a01_zvuk.zip' }  # stigao preko get_all.ps1
 if (Test-Path $zv) {
     New-Item -ItemType Directory -Force -Path $a01 | Out-Null
     Expand-Archive -Path $zv -DestinationPath $a01 -Force

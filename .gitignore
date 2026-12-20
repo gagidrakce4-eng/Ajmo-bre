@@ -16,3 +16,6 @@ __pycache__/
 build/
 research/docs50/
 public/ant/src/
+_media/
+radni/
+slike_korisnika/
