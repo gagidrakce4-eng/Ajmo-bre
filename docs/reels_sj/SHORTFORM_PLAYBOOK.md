@@ -201,3 +201,10 @@ Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).
   - rečnička definicija sa markerom,
   - grafikon koji se crta,
   - dva telefona jedan pored drugog (pre/posle).
+
+## 15. Titlovi u praksi (izmereno uz njegov kadar)
+- `python3 tools/sj_captions.py snimak.mp4 titl.ass` pa `ffmpeg -vf "subtitles=titl.ass:fontsdir=assets/fonts"`.
+- Mere: Inter 66 px, beo, mala slova, centar, y=1100, 2 reda podeljena po dužini, najviše 3 reči i ~22 znaka.
+- Kratke reči (sa, u, i, da, na, je, se…) uvek idu uz sledeću reč ("budiš se / sa glavoboljom").
+- Na karticama i B-rollu titl se SKRIVA. Kod njega ga na karticama nema: preko kartice je smetao (proveren primer).
+- Whisper small greši u imenima i ređim rečima ("glavu obojom" = glavoboljom, "profen" = Brufen, "magnesium" = magnezijum). Pre rendera prođi .ass ručno.
