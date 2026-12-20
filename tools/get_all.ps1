@@ -8,16 +8,20 @@ $Url = git -C $Dest remote get-url origin
 Write-Host '1/2 Videi i radni fajlovi (grana media, ~3.5 GB)...'
 $M = Join-Path $Dest '_media'
 if (Test-Path (Join-Path $M '.git')) { git -C $M pull -q } else { git clone -q --depth 1 --single-branch --branch media $Url $M }
+$want = (Get-Content (Join-Path $M 'SHA256.txt')).Trim()
+$mark = Join-Path $M '.raspakovano'
+if ((Test-Path (Join-Path $Dest 'slike_korisnika')) -and -not (Test-Path $mark)) { Set-Content $mark $want }  # vec raspakovano ranije
+if ((Test-Path $mark) -and ((Get-Content $mark).Trim() -eq $want)) { Write-Host '  vec raspakovano, preskacem' } else {
 $tar = Join-Path $M 'sve.tar'
 $parts = Get-Content (Join-Path $M 'DELOVI.txt') | ForEach-Object { Join-Path $M $_ }
 $out = [IO.File]::Create($tar)
 foreach ($p in $parts) { $in = [IO.File]::OpenRead($p); $in.CopyTo($out); $in.Close() }
 $out.Close()
-$want = (Get-Content (Join-Path $M 'SHA256.txt')).Trim()
 $got = (Get-FileHash $tar -Algorithm SHA256).Hash.ToLower()
 if ($got -ne $want) { throw "Kontrolni zbir se ne slaze ($got) - pokreni ponovo." }
 tar -xf $tar -C $Dest   # out\, episodes\*\build, public\ant\..., radni\, slike_korisnika\
-Remove-Item $tar
+Remove-Item $tar; Set-Content $mark $want
+}
 Write-Host '  OK: out\ (svi videi), radni\ (isecci, CJ, analize), slike_korisnika\'
 
 Write-Host '2/2 Referentni repoi (tools\gh_repos.txt -> ..\gh)...'

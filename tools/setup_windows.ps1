@@ -2,6 +2,7 @@
 # Put this file in a folder (a01_zvuk.zip is no longer needed: it comes with get_all.ps1) (e.g. Downloads), then in PowerShell, in that folder:
 #   powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
 # Project ends up in $HOME\Ajmo-bre. Safe to run again.
+param([switch]$Mravi)   # -Mravi = i snimci/zvuk za kanal o mravima (podrazumevano NE)
 $ErrorActionPreference = 'Stop'
 $Here = $PSScriptRoot
 $Dest = Join-Path $HOME 'Ajmo-bre'
@@ -19,6 +20,7 @@ if (Test-Path (Join-Path $Dest '.git')) { git -C $Dest pull } else { git clone h
 Write-Host '2b/6 Videi, radni fajlovi i referentni repoi (tools/get_all.ps1, ~3.5 GB)...'
 & (Join-Path $Dest 'tools\get_all.ps1')
 
+if ($Mravi) {
 Write-Host '3/6 Footage from archive.org (tools/ant_media.txt, ~3 GB, CC / public domain)...'
 foreach ($line in Get-Content (Join-Path $Dest 'tools\ant_media.txt')) {
     $rel, $url = $line.Split('|', 2); $out = Join-Path $Dest $rel
@@ -36,6 +38,8 @@ if (Test-Path $zv) {
     Expand-Archive -Path $zv -DestinationPath $a01 -Force
     Get-ChildItem $a01 -Filter '*.flac' | ForEach-Object { ffmpeg -v error -y -i $_.FullName ($_.FullName -replace '\.flac$', '.wav'); Remove-Item $_.FullName }
 } else { Write-Warning "a01_zvuk.zip not found in $Here (only needed to re-render episode 1)." }
+
+} else { Write-Host '3-4/6 Mravi preskoceni (pokreni sa -Mravi ako zatrebaju).' }
 
 Write-Host '5/6 Node + Python packages...'
 Push-Location $Dest
