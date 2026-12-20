@@ -68,6 +68,7 @@ C) **Kolaž kao iz časopisa** (najmanje liči na AI):
    - Ogroman broj ili reč (3, 80%, 14 DANA, BERLINU).
    - Isečene prave fotke (osoba, zgrada, ruka, proizvod), sa belom papirnom ivicom 6–10 px i senkom.
    - Oblaci, pečat, zvezdasti stiker sa 2–3 reči, raster tačkice, sitna slova uz ivicu.
+Demo kolaža: `tools/collage_card.py isecak.png folder_sa_ttf | ffmpeg -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - ...`. Isečak mora da dodiruje ivicu kadra tamo gde je odsečen.
 Animacija:
 - Pozadina odmah.
 - Velika reč ulazi za 8–12 frejmova (skala 0,92 → 1, ease-out).
@@ -76,7 +77,7 @@ Animacija:
 - Kamera lagano zumira 2–4% kroz celu karticu.
 
 ## 6. Isecanje slika (pravi isečci)
-- `rembg i ulaz.jpg izlaz.png` (model u2net). Za kosu i ljude bolji je BiRefNet (gh/BiRefNet).
+- `rembg i -m birefnet-general ulaz.jpg izlaz.png` (MIT). PAŽNJA: rembg bez -m uzima BRIA RMBG 2.0 = nekomercijalna licenca, NE koristiti za reelove. Za kosu i ljude bolji je BiRefNet (gh/BiRefNet).
 - Izvor: korisnikova fotka telefonom, ili CC0/PD fotka (Wikimedia, Openverse) sa sačuvanom atribucijom.
   - Ne koristiti tuđe kadrove iz reelova.
   - Ne koristiti stock sa vodenim žigom.
