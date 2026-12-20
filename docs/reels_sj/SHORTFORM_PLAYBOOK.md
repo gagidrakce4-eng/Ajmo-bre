@@ -177,3 +177,26 @@ Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).
 - `tools/collage_card.py isecak.png assets/fonts`: kolaž kartica tipa C.
 - `tools/pastel_cards_demo.py assets/fonts`: pastelna kartica tipa B. Doodle iz nje NE koristiti (drhtav).
 - `tools/doodle_card.py assets/fonts out.png`: čist doodle u njegovom stilu (lekar + devojčica + oblačić), rezerva ako Flow ne da dobar crtež.
+
+## 14. Naslovi i grafike (reel-studio titles-and-graphics, MIT)
+- Sigurna zona za tekst: x 60–960, y 250–1600. Ništa ne sme da se seče: naslov, titl, kartice, lice.
+- Topliji, živ snimak: `saturate 1.18, contrast 1.07, brightness 1.03` + vrlo blaga topla preliv. Vinjeta 0.16. Zrno ~0.055.
+- NIKAD animirano zrno preko ravne pastelne pozadine: izgleda kao da se kartica trese. Zrno mora biti statično.
+- Ulaz naslova:
+  - reč počinje zamagljena 26 px, opacity 0 i skala 1.07,
+  - izoštri se za 0,6 s (ease-out),
+  - reči ulaze stepenasto na ~0,3–0,6 s,
+  - izlaz: blur + fade za 0,5 s.
+- Animacija PREMA ZNAČENJU: "raširi" → razmak slova raste, "pad" → reč pada, "kradu" → slova odlete.
+- Naslov iznad lica: meka crna senka od vrha (0,72 → 0 do 48% visine) umesto senke na slovima.
+- Lebdeća kartica preko lica (kad lice treba da ostane):
+  - zaobljena 26 px, velika meka senka, spring ulaz,
+  - lice se vidi ispod.
+- Kamera unutar grafike objašnjava: zoom na red ili stavku kad se izgovori, pa nazad na celinu za poentu.
+- Kvačice, čipovi i bedževi "pop" na svoju reč.
+- Prave institucije = pravi logo, a ne tekst u ovalu. Ne izmišljaj podatke koje govornik nije rekao.
+- Ideje za kasnije:
+  - polaroid kartice ±5–10°,
+  - rečnička definicija sa markerom,
+  - grafikon koji se crta,
+  - dva telefona jedan pored drugog (pre/posle).
