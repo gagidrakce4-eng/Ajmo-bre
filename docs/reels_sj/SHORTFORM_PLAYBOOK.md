@@ -238,3 +238,35 @@ Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).
   - posle greške samo ponovi rečenicu, ne prekidaj snimanje,
   - energija malo iznad normalnog razgovora, ruke slobodne (gestovi skrivaju rezove).
 - Pošalji ORIGINALNI fajl (ne iz WhatsApp-a, on kvari kvalitet): Google Drive ili kabl.
+
+## 18. TEKST KOJI SE POJAVLJUJE: izmereno frejm po frejm (30 fps)
+Opšte pravilo:
+- Doodle kartice i titlovi: tekst je tu ODMAH, od prvog frejma kartice, bez animacije. Titlovi se menjaju tvrdo.
+- Pokreće se samo crtež (Flow).
+- Kolaž kartice: tekst ulazi slovo po slovo. Sve je gotovo za 28–30 frejmova (~1 s), posle toga samo spori zoom.
+
+| efekat | gde kod njega | recept | `tools/kinetic.py` |
+|---|---|---|---|
+| kucanje + upadanje | "univerzitet u", "dana", "DR. Stickman", redovi liste | 4 fr prazno, pa 1 slovo/frejm (sitan tekst; mala slova, razmak +10 px). Svako slovo upada odozgo 3 fr | `type_drop(per=1, drop=3, tracking=10)` |
+| izranjanje iz zamućenja | "BERLINU" | počinje na fr 11 (dok se mali tekst još kuca). Slovo po slovo sleva udesno, razmak 1,5 fr, svako 8 fr: zamućenje 14 → 0, providnost 25% → 100% | `fade_blur(stagger=1.5, dur=8)` |
+| izlazak odozdo | "80%" | znak izlazi iza donje ivice sa zamućenjem od brzine. Početak: 8 → fr 0, 0 → fr +3, % → fr +11; svaki traje 10 fr | `rise(starts=[0,3,11], dur=10)` |
+| raširi se | "14" | iz uske trake (15% širine) do pune za 5 fr | `stretch_x(dur=5)` |
+| iskakanje | isečci ljudi, fotelja, zgrada, stiker | 0,2 → 1,04 → 1 za 10–12 fr; stiker poslednji | `pop(dur=10..12)` |
+| traženje fokusa | 14 dana | ceo kadar se zamuti pa izoštri, vrh u sredini, 8 fr | `rack(dur=8)` |
+| spori zoom | sve kolaž kartice | +4–6% kroz celu karticu | `push(amount=0.04..0.06)` |
+Redosled na kartici:
+1. podloga,
+2. mali tekst (kucanje),
+3. veliki tekst,
+4. isečak,
+5. stiker.
+Sve elemente pokreni na izgovorenu reč.
+
+Fontovi (u `assets/fonts/`, svi OFL):
+- `anton.ttf`: kondenzovani visoki naslovi i brojevi (BERLINU, 80%, 14). Ovo je njegov izgled.
+- `bebas-neue.ttf`: rezerva.
+- `inter-tight-900.ttf`: široki naslovi doodle kartica (NEUROLOG, MAGNEZIJUM).
+- `inter-500/700.ttf`: mali tekst i titlovi.
+
+Demo sva tri efekta: `python3 tools/kinetic_demo.py . isecak.png | ffmpeg -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - out.mp4`.
+Preko Flow klipa: učitaj frejm klipa kao RGBA podlogu umesto pune boje, pa pozovi iste funkcije.
