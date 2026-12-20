@@ -176,6 +176,7 @@ Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).
 - `tools/split_hook.sh lice.mp4 grafika.mp4 "etiketa" 2.5 out.mp4`: hook raspored A sa žutom etiketom na spoju.
 - `tools/collage_card.py isecak.png assets/fonts`: kolaž kartica tipa C.
 - `tools/pastel_cards_demo.py assets/fonts`: pastelna kartica tipa B. Doodle iz nje NE koristiti (drhtav).
+- `tools/lab_card.py assets/fonts [epruveta.png]`: kartica analize krvi (epruveta + lekar + radio lista + koralni čip). Prava fotka epruvete je bolja od nacrtane.
 - `tools/doodle_card.py assets/fonts out.png`: čist doodle u njegovom stilu (lekar + devojčica + oblačić), rezerva ako Flow ne da dobar crtež.
 
 ## 14. Naslovi i grafike (reel-studio titles-and-graphics, MIT)
