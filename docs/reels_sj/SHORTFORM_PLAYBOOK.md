@@ -208,3 +208,33 @@ Repoi u ~/gh (na PC-ju ponovo kloniraj, lista u `tools/gh_repos.txt`).
 - Kratke reči (sa, u, i, da, na, je, se…) uvek idu uz sledeću reč ("budiš se / sa glavoboljom").
 - Na karticama i B-rollu titl se SKRIVA. Kod njega ga na karticama nema: preko kartice je smetao (proveren primer).
 - Whisper small greši u imenima i ređim rečima ("glavu obojom" = glavoboljom, "profen" = Brufen, "magnesium" = magnezijum). Pre rendera prođi .ass ručno.
+
+## 16. Zvuk kod njega (izmereno, reel o migreni)
+- 17 efekata na 126 s (~1 na 7 s), 14 različitih. Uvek tiho, nikad na svaki rez.
+- "ding" (mek, visok): hook etiketa, glavni naslov kartice (NEUROLOG), prvi titl.
+- "pop": element kartice, stiker, broj (#1, BERLINU, 14 dana), ponekad rez na karticu.
+- Glas je čist (nema eha). Muzika jedva da postoji.
+- Naši CC0 efekti: wyzowl/sfx-kit i Kenney interface sounds (vidi CLAUDE.md). Stavljaju se na POČETAK zvuka, 12–18 dB ispod glasa.
+
+## 17. Kako da se snimaš (da izgleda kao njegov studio)
+- Kamera:
+  - telefon ili kamera vertikalno, 4K ako može (zbog zoom-a u montaži), 30 fps,
+  - visina očiju, 1,5–2 m od tebe,
+  - kadar od kolena do iznad glave (iz toga sečem srednji i krupni).
+- Svetlo:
+  - veliko meko svetlo SPREDA, iza kamere (prozor ispred tebe ili softbox/ring),
+  - toplo 3000–4000 K,
+  - pozadina tamnija od lica.
+- Pozadina:
+  - tamna (zavesa ili zid), 1–2 biljke, jedan predmet u boji (njegov crveni retro TV),
+  - pozadina 2+ m iza tebe da bude malo mutna.
+- Ti:
+  - sediš opušteno na fotelji, noga preko noge je ok,
+  - jednobojna svetla majica ili polo bez logotipa,
+  - mikrofon na stalku u kadru (podkast izgled) ili bubica.
+- Zvuk: soba sa tepihom i zavesama, mikrofon 10–15 cm od usta. Snimi 20 s tišine sobe.
+- Govor:
+  - hook izgovori 3 puta na različite načine (biramo najbolji),
+  - posle greške samo ponovi rečenicu, ne prekidaj snimanje,
+  - energija malo iznad normalnog razgovora, ruke slobodne (gestovi skrivaju rezove).
+- Pošalji ORIGINALNI fajl (ne iz WhatsApp-a, on kvari kvalitet): Google Drive ili kabl.
